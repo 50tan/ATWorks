@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "title": "ATWorks Product Services and Technologies Used",
+  "namespace": "ATWorksUI",
+  "sourceDigest": "18173a2d52d80127b23d8b6aad18ce944e8057f67d2510d67ec679be8199368a",
+  "files": [
+    {
+      "path": "project/README.md",
+      "sha256": "e2d4abc10686cfdc5c48cef1cf2d1b02e52c775dde89e2eaac3c3d25742c0cc3",
+      "size": 9132,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/AtworksRoot/README.md",
+      "sha256": "b242356d9b26809ec438955c759b91cef79c151ab6c515946dfa6a1aa1840256",
+      "size": 1211,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/AtworksRoot/preview.html",
+      "sha256": "24439f96da7631c193aea85a9ad3a2d090ad7fe5bbe5c1336b575bb7808377c6",
+      "size": 7903,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/Avatar/README.md",
+      "sha256": "a9c1efe9b48d2006e18f0a87f219be78b22fec69859f28f1c88e0688ae04fce6",
+      "size": 1088,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/Avatar/preview.html",
+      "sha256": "cad39e3e1091a3acdff7ed31a03f812877ab016bb990c700b8f9b9cedb019608",
+      "size": 7930,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/Button/README.md",
+      "sha256": "d46461f1a115b9df105961c9ac7079939c5ff2321564a27e5a712a2cd408f7c2",
+      "size": 1330,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/Button/preview.html",
+      "sha256": "620ebdfb7681d9ec89ee1f4e19dfcd627f952cfb416db84bf4f10262a34733df",
+      "size": 8318,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/Chip/README.md",
+      "sha256": "4c7033dc8555e7052eed530aa47da5a933ff3db6607c58f2de2571eed1393326",
+      "size": 836,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/Chip/preview.html",
+      "sha256": "67545e3a7a96d3db8b423da5ac842381dc8179e99b503f2db54b808fec5de251",
+      "size": 7643,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/ChoiceChip/README.md",
+      "sha256": "1e665d62ceaf74527769ba9cd6957a67b2622cfe459fbbc390e1f8238bedccac",
+      "size": 1783,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/ChoiceChip/preview.html",
+      "sha256": "c30a03f77a278e8fac7699022c333d95f45d9b6b79c236c03888691ae314eebd",
+      "size": 8843,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/DisplayHeading/README.md",
+      "sha256": "38ffa0323afb8e4d890f1d6309c075aa4a8c722ca50a8d0a755abe03cd6eb0b7",
+      "size": 942,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/DisplayHeading/preview.html",
+      "sha256": "7a5dc13aa48b9e27b8c350d615c775df611fc82d6c2dbcfda502cd379bebbbac",
+      "size": 7466,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/Eyebrow/README.md",
+      "sha256": "08ea9928e852b946cfae934e14a830b7873f30908aa6a2fbb334a619155cf51b",
+      "size": 887,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/Eyebrow/preview.html",
+      "sha256": "c9baed92dfeded2b05e66c0d2f19b795b4911ed69c04e055054e6b3102bbdf98",
+      "size": 7679,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/MemberCard/README.md",
+      "sha256": "861e8fba25aadc97f431777df02b82b37c05b003f4dc5595fdeeffb354639b2c",
+      "size": 1533,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/MemberCard/preview.html",
+      "sha256": "d7e71576eccd453743a73690b18a4cff7aa473e2c435de728b0e312c8906bfe8",
+      "size": 7497,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/ProjectCard/README.md",
+      "sha256": "9a7e8cd105857fe84a71acf9cd32f92fef4b63e3eef42c4ed8750bdbbf63878d",
+      "size": 1465,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/ProjectCard/preview.html",
+      "sha256": "da08640c0c51a91e9fa50857d9d2b4c5618520a835a352785e67925eaf3fdf53",
+      "size": 7834,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/Section/README.md",
+      "sha256": "8371be03ebc7c5a4e0f3cee724d939982679b2460d56d753d1a1572d0c299704",
+      "size": 1160,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/Section/preview.html",
+      "sha256": "2031dea4fc4a0415c672022435cb6f90bf7713510b79a6a48d339e3e59a2dfcb",
+      "size": 7498,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/SelectField/README.md",
+      "sha256": "205af356c31828efbabb65335f01d132f63ddea03b324984363d3a5490d226df",
+      "size": 1295,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/SelectField/preview.html",
+      "sha256": "8116be5601859b29c68c5f353ad9a17f71dbaa3231e252b28846602d2ebede44",
+      "size": 7868,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/ServiceCard/README.md",
+      "sha256": "313131e6b712dfa0a655f832fa71692e9c1bd481365309cc49da77f5e24f4598",
+      "size": 2297,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/ServiceCard/preview.html",
+      "sha256": "0c3f32e5a194c4bbded30e3366981abfcb727eaabf88cba5329fb62226d84538",
+      "size": 10068,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/Tag/README.md",
+      "sha256": "99b61e72a1738585b7a0bb96f0f6a64abb49fad15790ba5cd8048cb3a280cfa5",
+      "size": 779,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/Tag/preview.html",
+      "sha256": "3305f5475b109f1578d82fc003077ef4918eecce8bd39141f66fbfc88b9ffb0b",
+      "size": 7777,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/TagList/README.md",
+      "sha256": "657364a9b7322418c31b3d1c7fd943f56e567af28fcf14b3b78e55b838087809",
+      "size": 476,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/TagList/preview.html",
+      "sha256": "48e0a22e5d903d9daccf452d18d2615f41ab3c8b00542a8eee7dc1c58b92737c",
+      "size": 7079,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/Terminal/README.md",
+      "sha256": "be045d06de55d6eb878a871be929506f7fa5fbee9868e4ad6babaa3487414a86",
+      "size": 1085,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/Terminal/preview.html",
+      "sha256": "39f152127c25e110794be531776c3d894f8990deb8d5c501bf90d489065243eb",
+      "size": 7388,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/TextArea/README.md",
+      "sha256": "a6750f2912a9037759ce496c7cca357e36c11ea9903ed68e22b6bd6d1e41ecc8",
+      "size": 1259,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/TextArea/preview.html",
+      "sha256": "848422fbcf326d2fff82a2425dfad57f690ae7d291446b5c29b3f3d0d8c51c03",
+      "size": 7821,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/TextField/README.md",
+      "sha256": "b2a4a9c2b8dd3352c9782caeed256266780d083929caaca60eb04d7301e685ef",
+      "size": 1344,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/TextField/preview.html",
+      "sha256": "0f5ab85f0966e2df10a3ff1f81dc0425ce359fa13d8de540c3c671571bbe7969",
+      "size": 8142,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/Timeline/README.md",
+      "sha256": "a6409b22b92f3bbc76e72cfa8dd627588ae6358810aa2d0145acb56e8dd20051",
+      "size": 753,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/Timeline/preview.html",
+      "sha256": "efab584a0d86422e3d99c8e20ce09449077430e7d230eee92a6648d887f4466b",
+      "size": 7786,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/Window/README.md",
+      "sha256": "9914427b252e51c23855126c0a5ece962672958adae67f3fdedac18caa799dd2",
+      "size": 2245,
+      "contentType": "text/markdown"
+    },
+    {
+      "path": "project/components/Window/preview.html",
+      "sha256": "4c99af970422db066f1b5682a6977e63e258a29ba4bcda33f118ce662188856a",
+      "size": 8698,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/components/bundle.css",
+      "sha256": "dae563016db5c12e488c138caeafc5cf85aa6cd2bded887bd96e52151a5b27c7",
+      "size": 9771,
+      "contentType": "text/css"
+    },
+    {
+      "path": "project/components/bundle.js",
+      "sha256": "b87e2e77b8d8439db8953ddf9197dc7122699a7f880bb5302b90b3791040cfe7",
+      "size": 19279,
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "project/components/index.d.ts",
+      "sha256": "44f069a0efedc01adcf925fc1c3a327ee81e8320e9660e4a43463cd9d3088ce3",
+      "size": 10100,
+      "contentType": "text/plain"
+    },
+    {
+      "path": "project/tokens.css",
+      "sha256": "fb205f15b85041db76f54d6819a0bff53c16730c49d611ff7bc35de118b91717",
+      "size": 802,
+      "contentType": "text/css"
+    },
+    {
+      "path": "project/tokens.json",
+      "sha256": "179699cfd2485bebeeff10f6d92d9d8529cc297f78ce1c84a9e2731ac4d4f810",
+      "size": 2381,
+      "contentType": "application/json"
+    },
+    {
+      "path": "project/design-system.json",
+      "sha256": "6a1a533b9e67ffeceede4e034f25cd23bf56b3c15647394b13966cfc3432cb5e",
+      "size": 534,
+      "contentType": "application/json"
+    }
+  ],
+  "carriedInside": [
+    "_ds_bundle.css",
+    "_preview/AtworksRoot.js",
+    "_preview/Avatar.js",
+    "_preview/Button.js",
+    "_preview/Chip.js",
+    "_preview/ChoiceChip.js",
+    "_preview/DisplayHeading.js",
+    "_preview/Eyebrow.js",
+    "_preview/MemberCard.js",
+    "_preview/ProjectCard.js",
+    "_preview/Section.js",
+    "_preview/SelectField.js",
+    "_preview/ServiceCard.js",
+    "_preview/Tag.js",
+    "_preview/TagList.js",
+    "_preview/Terminal.js",
+    "_preview/TextArea.js",
+    "_preview/TextField.js",
+    "_preview/Timeline.js",
+    "_preview/Window.js",
+    "components/general/AtworksRoot/AtworksRoot.d.ts",
+    "components/general/Avatar/Avatar.d.ts",
+    "components/general/Button/Button.d.ts",
+    "components/general/Chip/Chip.d.ts",
+    "components/general/ChoiceChip/ChoiceChip.d.ts",
+    "components/general/DisplayHeading/DisplayHeading.d.ts",
+    "components/general/Eyebrow/Eyebrow.d.ts",
+    "components/general/MemberCard/MemberCard.d.ts",
+    "components/general/ProjectCard/ProjectCard.d.ts",
+    "components/general/Section/Section.d.ts",
+    "components/general/SelectField/SelectField.d.ts",
+    "components/general/ServiceCard/ServiceCard.d.ts",
+    "components/general/Tag/Tag.d.ts",
+    "components/general/TagList/TagList.d.ts",
+    "components/general/Terminal/Terminal.d.ts",
+    "components/general/TextArea/TextArea.d.ts",
+    "components/general/TextField/TextField.d.ts",
+    "components/general/Timeline/Timeline.d.ts",
+    "components/general/Window/Window.d.ts"
+  ],
+  "notPublished": [],
+  "react": {
+    "version": "18.3.1",
+    "published": false
+  },
+  "components": 19,
+  "floorCards": 0,
+  "tokens": {
+    "declared": 26,
+    "shown": 24,
+    "themes": [
+      "light"
+    ],
+    "notes": []
+  },
+  "fonts": 0,
+  "warnings": []
+}

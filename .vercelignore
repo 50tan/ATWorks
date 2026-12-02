@@ -1,0 +1,11 @@
+# only index.html, data.js (and img/ if added) are the live site; keep design tooling off atworks.co.in
+ui
+.ds-sync
+.design-sync
+ds-bundle
+Service Carousel Design
+.backup
+.github
+.impeccable
+skill-observations
+.playwright-mcp

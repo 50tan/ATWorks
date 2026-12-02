@@ -1,0 +1,9 @@
+{
+  "namespace": "ATWorksUI",
+  "source": "@atworks/ui@0.1.0",
+  "shape": "package",
+  "provider": null,
+  "componentCount": 19,
+  "skippedStoryIds": [],
+  "runtimeFontPrefixes": []
+}

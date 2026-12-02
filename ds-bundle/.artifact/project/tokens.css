@@ -1,0 +1,29 @@
+/* ATWorks Product Services and Technologies Used — generated from tokens.json */
+:root, [data-theme="light"] {
+  --atw-merino: #f5eedd;
+  --atw-paper: #fff8ea;
+  --atw-rock: #84b3ce;
+  --atw-mist: #9cc4d9;
+  --atw-venice: #16587b;
+  --atw-ink: #0f3d56;
+  --atw-danger: #b3261e;
+  --atw-light-red: #e5484d;
+  --atw-light-amber: #f5b83d;
+  --atw-light-green: #3dbb5c;
+}
+:root {
+  --atw-space-1: 4px;
+  --atw-space-2: 8px;
+  --atw-space-3: 12px;
+  --atw-space-4: 16px;
+  --atw-space-5: 24px;
+  --atw-space-6: 32px;
+  --atw-space-7: 48px;
+  --atw-space-8: 80px;
+  --atw-radius-pill: 999px;
+  --atw-border: 3px;
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-script: "Yellowtail", cursive;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+}

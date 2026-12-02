@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "c:/Users/gojet/Code Projects/ATWorks/index.html"
+        ],
+        "createdAt": "2026-12-02T16:05:58.940Z",
+        "reason": "Claude triage: flagged tracking is the .btn uppercase Bebas Neue label (0.06em) inside the empty-state paragraph, not body text"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "c:/Users/gojet/Code Projects/ATWorks/index.html"
+        ],
+        "createdAt": "2026-12-02T16:05:59.136Z",
+        "reason": "Claude triage: merino #F5EEDD is the existing brand palette from the user's original page, kept deliberately during rebrand"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "c:/Users/gojet/Code Projects/ATWorks/index.html"
+        ],
+        "createdAt": "2026-12-02T16:16:56.642Z",
+        "reason": "Claude triage: the 0.9 line-height belongs to the two-line display headline in the hero (h1 at 5-7.5rem); the .lead paragraph inherits body 1.55"
+      },
+      {
+        "rule": "monotonous-spacing",
+        "value": "*",
+        "files": [
+          "c:/Users/gojet/Code Projects/ATWorks/ds-bundle/_screenshots/.contact-sheet-1.html"
+        ],
+        "createdAt": "2026-12-02T18:11:02.690Z",
+        "reason": "Claude triage: generated design-sync contact sheet (local QA screenshot grid, rebuilt every sync, never published); uniform grid spacing is intentional"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "c:/Users/gojet/Code Projects/ATWorks/index.html"
+        ],
+        "createdAt": "2026-12-02T19:06:53.549Z",
+        "reason": "user request: hero terminal converted to glassmorphism from a supplied reference image showing a white inner rim glow; the glow is neutral white glass lighting, not a chromatic halo"
+      }
+    ]
+  }
+}

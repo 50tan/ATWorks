@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Yellowtail&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
+<style>
+body { margin: 0; background: #F5EEDD; color: #0f3d56; font-family: "Barlow", sans-serif; overflow-x: clip; }
+* { box-sizing: border-box; }
+a { color: #16587B; } a:hover { color: #0f3d56; }
+:focus-visible { outline: 3px dashed #16587B; outline-offset: 3px; }
+</style>
+</helmet>
+<div style="background: #F5EEDD; padding: 80px 0 72px; overflow: hidden;">
+  <div style="max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <span style="font-family: 'Yellowtail', cursive; font-size: 2rem; color: #16587B; line-height: 1.1;">What we do</span>
+      <h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; letter-spacing: .04em; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; color: #16587B;">Swipe through our services</h2>
+      <p style="margin: 10px 0 0; max-width: 52ch; font-size: 1.1rem; line-height: 1.55; text-wrap: pretty;">Drag the line either way. Everything is designed, built and launched by Tanishq and Anirudh.</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <span style="font-family: ui-monospace, Consolas, monospace; font-size: .85rem; letter-spacing: .04em; color: #16587B; min-width: 15ch; text-align: right;">{{ dirLabel }}</span>
+      <button aria-label="Swipe right to left" onClick="{{ swipeLeft }}" style="width: 52px; height: 52px; display: grid; place-items: center; background: #F5EEDD; color: #16587B; border: 2.5px solid #16587B; box-shadow: 4px 4px 0 #16587B; cursor: pointer; padding: 0; transition: transform .12s, box-shadow .12s;" style-hover="transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #16587B;" style-active="transform: translate(2px,2px); box-shadow: 1px 1px 0 #16587B;"><span ref="{{ iconLeft }}" style="display: grid; width: 26px; height: 26px;"></span></button>
+      <button aria-label="Swipe left to right" onClick="{{ swipeRight }}" style="width: 52px; height: 52px; display: grid; place-items: center; background: #16587B; color: #F5EEDD; border: 2.5px solid #16587B; box-shadow: 4px 4px 0 #84B3CE; cursor: pointer; padding: 0; transition: transform .12s, box-shadow .12s;" style-hover="transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #84B3CE;" style-active="transform: translate(2px,2px); box-shadow: 1px 1px 0 #84B3CE;"><span ref="{{ iconRight }}" style="display: grid; width: 26px; height: 26px;"></span></button>
+    </div>
+  </div>
+
+  <div ref="{{ stageRef }}" tabindex="0" aria-label="Services carousel. Drag or use arrow keys." onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onPointerCancel="{{ onUp }}" onKeyDown="{{ onKey }}" style="position: relative; height: 470px; margin-top: 36px; touch-action: pan-y; user-select: none; cursor: grab; outline-offset: -6px;">
+    <svg style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible;">
+      <path ref="{{ ropeRef }}" d="M0 40 Q 600 160 1200 40" fill="none" stroke="#16587B" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"></path>
+    </svg>
+    <sc-for list="{{ cards }}" as="c" hint-placeholder-count="6">
+      <div ref="{{ c.ref }}" onPointerEnter="{{ c.enter }}" onPointerLeave="{{ c.leave }}" style="position: absolute; left: 0; top: 0; width: 250px; transform-origin: 125px 0; will-change: transform; transform: translate(-400px, 40px);">
+        <div style="position: absolute; left: 111px; top: -14px; width: 28px; height: 38px; background: #16587B; border: 2.5px solid #0f3d56; z-index: 2; display: grid; place-items: center;">
+          <span style="width: 10px; height: 16px; background: #84B3CE; border: 2px solid #0f3d56;"></span>
+        </div>
+        <div style="margin-top: 14px; background: #F5EEDD; border: 3px solid #16587B; box-shadow: 6px 6px 0 #16587B;">
+          <div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 3px solid #16587B; background: #fff8ea;">
+            <i style="width: 13px; height: 13px; border-radius: 50%; background: #e5484d; flex: none;"></i>
+            <i style="width: 13px; height: 13px; border-radius: 50%; background: #f5b83d; flex: none;"></i>
+            <i style="width: 13px; height: 13px; border-radius: 50%; background: #3dbb5c; flex: none;"></i>
+            <b style="flex: 1; text-align: center; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.2rem; letter-spacing: .12em; color: #16587B; padding-right: 21px;">{{ c.exe }}</b>
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; height: 236px;">
+            <div style="width: 56px; height: 56px; display: grid; place-items: center; border: 2.5px solid #16587B; background: #84B3CE; color: #16587B;">
+              <span ref="{{ c.iconRef }}" style="display: grid; width: 30px; height: 30px;"></span>
+            </div>
+            <h3 style="margin: 4px 0 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.8rem; letter-spacing: .04em; line-height: 1; color: #0f3d56;">{{ c.title }}</h3>
+            <p style="margin: 0; font-size: .98rem; line-height: 1.5; text-wrap: pretty;">{{ c.text }}</p>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ showStrips }}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 28px;">
+      <div ref="{{ techWrap }}" aria-label="Technologies we use. Drag or scroll sideways." onPointerDown="{{ techDown }}" onPointerMove="{{ techMove }}" onPointerUp="{{ techUp }}" onPointerCancel="{{ techUp }}" style="cursor: grab; touch-action: pan-y; user-select: none; overflow: hidden; padding: 4px 0; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);">
+        <div ref="{{ rowA }}" style="display: flex; gap: 12px; width: max-content; will-change: transform;">
+          <sc-for list="{{ tagsA }}" as="t" hint-placeholder-count="12">
+            <span style="flex: none; font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; letter-spacing: .08em; padding: 6px 18px; border: 2.5px solid #16587B; border-radius: 999px; background: #F5EEDD; color: #0f3d56; white-space: nowrap; transition: background .15s, color .15s;" style-hover="background: #16587B; color: #F5EEDD;">{{ t }}</span>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;autoSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:45,&quot;min&quot;:0,&quot;max&quot;:200,&quot;step&quot;:5,&quot;unit&quot;:&quot;px/s&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;ropeSag&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:70,&quot;min&quot;:0,&quot;max&quot;:140,&quot;step&quot;:5,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Follow swipe&quot;,&quot;options&quot;:[&quot;Follow swipe&quot;,&quot;Ping-pong&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;showStrips&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const svc = [
+      { icon: "rocket", exe: "LANDING.EXE", title: "Landing Pages", text: "A fast single page that explains what you do and turns visitors into enquiries." },
+      { icon: "store", exe: "BUSINESS.EXE", title: "Business Websites", text: "Multi-page sites for shops, clinics, cafés and startups, built to look right on every phone." },
+      { icon: "palette", exe: "FOLIO.EXE", title: "Portfolios", text: "Show off your work, whether you are a photographer, artist, student or professional." },
+      { icon: "layout-dashboard", exe: "WEBAPP.EXE", title: "Web Apps", text: "Dashboards, booking systems, trackers and tools with logins and a real database." },
+      { icon: "wrench", exe: "FIX.EXE", title: "Redesign & Fixes", text: "Give an old or broken site a modern look, better speed and working forms." },
+      { icon: "globe", exe: "LAUNCH.EXE", title: "Domain & Hosting", text: "We connect your domain, set up hosting and SSL, and keep the site online." }
+    ];
+    this.cardEls = []; this.iconEls = [];
+    this.cards = [...svc, ...svc].map((s, i) => ({ ...s,
+      ref: el => { this.cardEls[i] = el; },
+      iconRef: el => { this.iconEls[i] = el; },
+      enter: () => { this.hover = true; }, leave: () => { this.hover = false; } }));
+    const a = ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Node.js"];
+    const b = ["Vercel", "Firebase", "MongoDB", "PostgreSQL", "Express", "Supabase", "Git", "Figma"];
+    this.tagsA = [...a, ...a, ...a, ...a];
+    this.tagsA = [...a, ...b, ...a, ...b];
+    this.tech = { off: 0, vel: 0, drag: false };
+    this.onWheel = e => {
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!d) return; e.preventDefault(); this.tech.vel -= d * 6;
+    };
+    this.swing = this.cards.map(() => ({ a: 0, v: 0 }));
+    this.sim = { offset: 0, vel: 0, prevVel: 0, dir: -1, drag: false, t: 0, flip: 0, rowA: 0, rowB: 0 };
+    this.W = 1200;
+    this.state = { dir: -1 };
+  }
+  setDir(d) { this.sim.dir = d; this.sim.flip = 0; if (this.state.dir !== d) this.setState({ dir: d }); }
+  componentDidMount() {
+    this.ro = new ResizeObserver(() => { if (this.stage) this.W = this.stage.clientWidth; this.drawRope(); });
+    if (this.stage) this.ro.observe(this.stage);
+    let last = performance.now();
+    const loop = now => { const dt = Math.min(0.05, (now - last) / 1000); last = now; this.tick(dt); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+    this.mountIcons();
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); this.ro && this.ro.disconnect(); clearTimeout(this.iconTimer); }
+  mountIcons() {
+    const L = window.lucide;
+    if (!L || !L.createElement) { this.iconTimer = setTimeout(() => this.mountIcons(), 150); return; }
+    const make = (el, name) => {
+      if (!el || el.firstChild) return;
+      const key = name.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join('');
+      const node = (L.icons && L.icons[key]) || L[key];
+      if (!node) return;
+      const svg = L.createElement(node);
+      svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%'); svg.setAttribute('stroke-width', '2.25');
+      el.appendChild(svg);
+    };
+    this.cards.forEach((c, i) => make(this.iconEls[i], c.icon));
+    make(this.leftIcon, 'arrow-left'); make(this.rightIcon, 'arrow-right');
+  }
+  drawRope() {
+    const sag = this.props.ropeSag ?? 70, W = this.W;
+    if (this.rope) this.rope.setAttribute('d', `M0 40 Q ${W / 2} ${40 + 2 * sag} ${W} 40`);
+  }
+  tick(dt) {
+    const s = this.sim, P = this.props;
+    const speed = P.autoSpeed ?? 45, sag = P.ropeSag ?? 70, W = this.W;
+    s.t += dt;
+    if ((P.motion ?? 'Follow swipe') === 'Ping-pong' && !s.drag) { s.flip += dt; if (s.flip > 7) this.setDir(-s.dir); }
+    if (!s.drag) {
+      const target = this.hover ? 0 : s.dir * speed;
+      s.vel += (target - s.vel) * (1 - Math.exp(-dt * 1.8));
+      s.offset += s.vel * dt;
+    }
+    const accel = Math.max(-4000, Math.min(4000, (s.vel - s.prevVel) / Math.max(dt, 0.001)));
+    s.prevVel = s.vel;
+    const S = 290, n = this.cards.length, Lp = n * S, cw = 250;
+    this.cards.forEach((c, i) => {
+      const el = this.cardEls[i]; if (!el) return;
+      let x = ((i * S + s.offset) % Lp + Lp) % Lp - S;
+      const t = Math.max(-0.3, Math.min(1.3, (x + cw / 2) / W));
+      const y = 40 + 4 * sag * t * (1 - t);
+      const ropeAng = Math.atan(4 * sag * (1 - 2 * t) / W) * 180 / Math.PI;
+      const sw = this.swing[i];
+      const k = 60 + (i % 3) * 8;
+      sw.v += (-k * sw.a - 3.2 * sw.v - accel * 0.012 - s.vel * 0.002) * dt;
+      sw.a += sw.v * dt;
+      const idle = Math.sin(s.t * 1.3 + i * 1.7) * 1.2;
+      const ang = ropeAng * 0.6 + Math.max(-28, Math.min(28, sw.a)) + idle;
+      el.style.transform = `translate(${x}px, ${y - 22}px) rotate(${ang}deg)`;
+    });
+    const tk = this.tech;
+    if (!tk.drag) { tk.off += tk.vel * dt; tk.vel *= Math.exp(-dt * 3); if (Math.abs(tk.vel) < 2) tk.vel = 0; }
+    if (this.rowAEl) { const h = this.rowAEl.scrollWidth / 2 || 1; this.rowAEl.style.transform = `translateX(${(((tk.off % h) + h) % h) - h}px)`; }
+  }
+  renderVals() {
+    const s = this.sim;
+    if (this.lastSag !== this.props.ropeSag) { this.lastSag = this.props.ropeSag; setTimeout(() => this.drawRope()); }
+    return {
+      cards: this.cards, tagsA: this.tagsA, tagsB: this.tagsB,
+      showStrips: this.props.showStrips ?? true,
+      dirLabel: this.state.dir > 0 ? 'LEFT → RIGHT' : 'RIGHT ← LEFT',
+      stageRef: el => { this.stage = el; if (el) { this.W = el.clientWidth; this.drawRope(); } },
+      ropeRef: el => { this.rope = el; this.drawRope(); },
+      rowA: el => { this.rowAEl = el; },
+      techWrap: el => {
+        if (this.techEl && this.techEl !== el) this.techEl.removeEventListener('wheel', this.onWheel);
+        this.techEl = el; if (el) el.addEventListener('wheel', this.onWheel, { passive: false });
+      },
+      techDown: e => { const tk = this.tech; tk.drag = true; tk.lx = e.clientX; tk.lt = performance.now(); tk.vel = 0; e.currentTarget.setPointerCapture(e.pointerId); e.currentTarget.style.cursor = 'grabbing'; },
+      techMove: e => {
+        const tk = this.tech; if (!tk.drag) return;
+        const now = performance.now(), dx = e.clientX - tk.lx, dtp = Math.max(1, now - tk.lt) / 1000;
+        tk.off += dx; tk.vel = tk.vel * 0.6 + (dx / dtp) * 0.4; tk.lx = e.clientX; tk.lt = now;
+      },
+      techUp: e => { const tk = this.tech; if (!tk.drag) return; tk.drag = false; e.currentTarget.style.cursor = 'grab'; if (performance.now() - tk.lt > 120) tk.vel = 0; },
+      iconLeft: el => { this.leftIcon = el; if (el) this.mountIcons(); },
+      iconRight: el => { this.rightIcon = el; },
+      swipeLeft: () => { this.setDir(-1); s.vel -= 1100; },
+      swipeRight: () => { this.setDir(1); s.vel += 1100; },
+      onKey: e => { if (e.key === 'ArrowLeft') { this.setDir(-1); s.vel -= 1100; } if (e.key === 'ArrowRight') { this.setDir(1); s.vel += 1100; } },
+      onDown: e => { s.drag = true; s.lx = e.clientX; s.lt = performance.now(); s.vel = 0; e.currentTarget.setPointerCapture(e.pointerId); e.currentTarget.style.cursor = 'grabbing'; },
+      onMove: e => {
+        if (!s.drag) return;
+        const now = performance.now(), dx = e.clientX - s.lx, dtp = Math.max(1, now - s.lt) / 1000;
+        s.offset += dx; s.vel = s.vel * 0.6 + (dx / dtp) * 0.4; s.lx = e.clientX; s.lt = now;
+      },
+      onUp: e => {
+        if (!s.drag) return; s.drag = false; e.currentTarget.style.cursor = 'grab';
+        if (performance.now() - s.lt > 120) s.vel *= 0.2;
+        if (Math.abs(s.vel) > 60) this.setDir(Math.sign(s.vel));
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

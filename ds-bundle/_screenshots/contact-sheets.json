@@ -1,0 +1,31 @@
+[
+  {
+    "sheet": 1,
+    "components": [
+      "AtworksRoot",
+      "Avatar",
+      "Button",
+      "Chip",
+      "ChoiceChip",
+      "DisplayHeading",
+      "Eyebrow",
+      "MemberCard",
+      "ProjectCard",
+      "Section",
+      "SelectField",
+      "ServiceCard",
+      "Tag",
+      "TagList",
+      "Terminal",
+      "TextArea"
+    ]
+  },
+  {
+    "sheet": 2,
+    "components": [
+      "TextField",
+      "Timeline",
+      "Window"
+    ]
+  }
+]

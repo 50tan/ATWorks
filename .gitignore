@@ -1,0 +1,11 @@
+# dependencies and build output
+node_modules/
+ui/dist/
+# local tool caches and logs
+.playwright-mcp/
+.design-sync/.cache/
+.impeccable/hook.cache.json
+skill-observations/
+.vercel/
+.DS_Store
+Thumbs.db

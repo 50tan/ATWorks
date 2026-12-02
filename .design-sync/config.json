@@ -1,0 +1,13 @@
+{
+  "pkg": "@atworks/ui",
+  "globalName": "ATWorksUI",
+  "shape": "package",
+  "buildCmd": "cd ui && npm run build",
+  "cssEntry": "dist/styles.css",
+  "readmeHeader": ".design-sync/conventions.md",
+  "overrides": {
+    "TextArea": { "cardMode": "column" },
+    "TextField": { "cardMode": "column" },
+    "Timeline": { "cardMode": "column" }
+  }
+}

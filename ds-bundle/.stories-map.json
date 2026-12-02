@@ -1,0 +1,184 @@
+{
+  "global": "ATWorksUI",
+  "pkg": "@atworks/ui",
+  "pkgDir": "C:\\Users\\gojet\\Code Projects\\ATWorks\\ui",
+  "extraEntries": [],
+  "exported": [
+    "AtworksRoot",
+    "Avatar",
+    "Button",
+    "Chip",
+    "ChoiceChip",
+    "DisplayHeading",
+    "Eyebrow",
+    "MemberCard",
+    "ProjectCard",
+    "Section",
+    "SelectField",
+    "ServiceCard",
+    "Tag",
+    "TagList",
+    "Terminal",
+    "TextArea",
+    "TextField",
+    "Timeline",
+    "Window"
+  ],
+  "storybookStatic": null,
+  "keyRecipe": 7,
+  "cfgSliceGlobal": "a139d95ad8ab0a8ba08b44a258c54602e36090304087f48fe923c61aa5a8ae08",
+  "components": [
+    {
+      "name": "AtworksRoot",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "71e42c09f2b7a08e",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Avatar",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "918d3df4dd1f8131",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Button",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "8e2f8fae505fe231",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Chip",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "25d276a49ccc0c21",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "ChoiceChip",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "6d5c52b09bfa6d7d",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "DisplayHeading",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "8b10fa5b9c792434",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Eyebrow",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "699e7a79adb17e6f",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "MemberCard",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "fe982826c040a1dc",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "ProjectCard",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "d8498331f2c8ea3a",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Section",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "6c46fb82543a84d0",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "SelectField",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "ca8cf324cc93c4d9",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "ServiceCard",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "8b817a25fe8c0977",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Tag",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "bcb317015f1b348f",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "TagList",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "d558fefc2dee2271",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Terminal",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "77919abf8643c7e4",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "TextArea",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "0e484f86836857ac",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "TextField",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "1ee55843eafe7e97",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Timeline",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "41ae158775b0c590",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    },
+    {
+      "name": "Window",
+      "group": "general",
+      "srcSha": null,
+      "sourceKey": "4137e1db9735daba",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": []
+    }
+  ]
+}

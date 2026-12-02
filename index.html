@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en" class="glass">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATWorks — Websites by Tanishq &amp; Anirudh</title>
+<meta name="description" content="ATWorks is a two-person web studio. Tell us what you need, and we design, build and launch your website, portfolio or web app.">
+<link rel="canonical" href="https://atworks.co.in/">
+<meta name="theme-color" content="#16587B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ATWorks">
+<meta property="og:title" content="ATWorks — Websites by Tanishq & Anirudh">
+<meta property="og:description" content="Send us your requirements. We design, build and launch it.">
+<meta property="og:url" content="https://atworks.co.in/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='%23F5EEDD' stroke='%2316587B' stroke-width='6'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%2316587B'%3EAT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Yellowtail&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="data.js"></script>
+<script src="https://unpkg.com/lucide@1.86.0/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --merino: #F5EEDD;
+    --rock: #84B3CE;
+    --venice: #16587B;
+    --ink: #0f3d56;
+    --paper: #fff8ea;
+    --shadow: 6px 6px 0 var(--venice);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+  body { font-family: "Barlow", sans-serif; background: var(--merino); color: var(--ink); line-height: 1.55; overflow-x: clip; /* 3D transforms widen scroll area */ }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  :focus-visible { outline: 3px dashed var(--venice); outline-offset: 3px; }
+  .sr { position: absolute; left: -9999px; }
+  .script { font-family: "Yellowtail", cursive; font-weight: 400; }
+  .ind { font-family: "Bebas Neue", sans-serif; letter-spacing: .04em; font-weight: 400; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  /* stacked lockup: script "AT" sits on top of "WORKS", overlapping slightly */
+  .logo { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; line-height: .8; }
+  .logo .script { font-size: 2.9rem; color: var(--ink); position: relative; z-index: 1; }
+  .logo b { font: 400 2.7rem "Bebas Neue"; letter-spacing: .03em; color: var(--venice); margin-top: -.3em; }
+  nav ul { display: flex; gap: 28px; list-style: none; font-weight: 600; }
+  nav ul a { text-decoration: none; }
+  .btn { display: inline-block; font-family: "Bebas Neue"; font-size: 1.25rem; letter-spacing: .06em; padding: 10px 22px;
+         background: var(--venice); color: var(--merino); border: 2px solid var(--venice); box-shadow: 4px 4px 0 var(--rock);
+         text-decoration: none; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+  .btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--rock); }
+  .btn.alt { background: var(--merino); color: var(--venice); box-shadow: 4px 4px 0 var(--venice); }
+  .btn.sm { font-size: 1.05rem; padding: 6px 14px; }
+
+  /* retro window */
+  .win { background: var(--merino); border: 3px solid var(--venice); box-shadow: var(--shadow); }
+  .win-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 3px solid var(--venice); background: var(--paper); }
+  .win-bar i { width: 13px; height: 13px; border-radius: 50%; display: inline-block; flex: none; }
+  .win-bar i:nth-child(1) { background: #e5484d; } .win-bar i:nth-child(2) { background: #f5b83d; } .win-bar i:nth-child(3) { background: #3dbb5c; }
+  .win-bar b { flex: 1; text-align: center; font-family: "Bebas Neue"; font-size: 1.4rem; letter-spacing: .12em; color: var(--venice); font-weight: 400; }
+  .win-body { padding: 24px; }
+  .win.blue { background: var(--venice); color: var(--merino); }
+  .win.blue .win-bar { background: var(--rock); }
+
+  /* 3D tilt: JS sets --rx/--ry from pointer position */
+  .tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d;
+          transition: transform .25s ease-out; will-change: transform; }
+
+  /* hero */
+  .hero { position: relative; padding: 0 0 100px;
+          background: linear-gradient(var(--rock) 0 62%, #9cc4d9 62% 100%); border-bottom: 3px solid var(--venice); overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: auto 0 0 0; height: 38%;
+          background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(22,88,123,.08) 22px 24px); }
+  #swarm { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero > .wrap { position: relative; }
+  .hero-grid { transition: opacity .9s ease; }
+  .hero.intro .hero-grid { opacity: .1; }   /* while the "AT" monogram is on screen */
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: start; padding-top: 30px; }
+  .hero h1 { line-height: .9; color: var(--venice); }
+  .hero h1 .script { display: block; font-size: clamp(3rem, 6vw, 5rem); color: var(--ink); }
+  .hero h1 .ind { display: block; font-size: clamp(4rem, 9vw, 7.5rem); }
+  .hero p.lead { font-size: 1.2rem; max-width: 36ch; margin: 18px 0 28px; font-weight: 500; }
+  .hero .btns { display: flex; gap: 18px; flex-wrap: wrap; }
+  .dotted { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 32px; font-family: "Bebas Neue"; font-size: 1.1rem; letter-spacing: .08em; }
+  .dotted .line { flex: 0 0 50px; border-top: 3px dotted var(--venice); }
+
+  /* hero card sits still; depth comes from two sheets stacked behind it, and the active flow step lifting out of the card */
+  .stack { position: relative; isolation: isolate; margin-bottom: 24px; }   /* sheets hang off the right/bottom edge, so the card keeps its full width */
+  .stack::before, .stack::after { content: ""; position: absolute; inset: 0; z-index: -1; border: 3px solid var(--venice); }
+  .stack::after { translate: 12px 12px; background: var(--rock); }
+  .stack::before { translate: 24px 24px; background: var(--paper); }
+  .studio { box-shadow: none; }
+  .studio h2 { font-size: 2.2rem; line-height: 1; margin-bottom: 14px; }
+  /* hero flow: 4 steps on a dashed rail; JS moves .on down the list, earlier steps get .done */
+  .flow { position: relative; list-style: none; display: grid; gap: 6px; }
+  .flow::before { content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px; border-left: 2px dashed rgba(245,238,221,.45); }
+  .flow li { position: relative; display: flex; align-items: center; gap: 14px; padding: 7px 12px 7px 0; border-radius: 14px; opacity: .55;
+             transition: opacity .4s, transform .4s, background .4s; }
+  .flow li.on, .flow li.done { opacity: 1; }
+  .flow li.on { transform: translateX(6px); background: rgba(255,255,255,.12);
+                box-shadow: 0 10px 22px rgba(8,36,52,.35), inset 0 1px 0 rgba(255,255,255,.25); }
+  .flow .fi { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; position: relative;
+              background: var(--venice); border: 2px solid rgba(245,238,221,.6); color: var(--merino); transition: background .4s, color .4s, box-shadow .4s; }
+  .flow li.on .fi { background: var(--merino); color: var(--venice); box-shadow: 0 0 0 6px rgba(245,238,221,.2); }
+  .flow b { display: block; font: 400 1.4rem "Bebas Neue"; letter-spacing: .05em; line-height: 1.1; }
+  .flow small { font-size: .93rem; opacity: .85; }
+  .founders { display: flex; gap: 12px; margin-top: 16px; }
+  .founders span { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .founders b { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--merino); color: var(--venice);
+                font: 400 1.3rem "Bebas Neue"; border: 2px solid var(--rock); }
+  .note { text-align: right; font-size: 1.6rem; color: var(--venice); margin-top: 18px; }
+
+  /* sections */
+  section { padding: 80px 0; }
+  .eyebrow { font-size: 2rem; color: var(--venice); }
+  h2.ind { font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; margin-bottom: 32px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px; }
+  .svc .win-body { display: flex; flex-direction: column; gap: 10px; height: calc(100% - 32px); }
+  .lucide { width: 1.2em; height: 1.2em; vertical-align: -.2em; stroke-width: 2.25; flex: none; }
+  .svc .ico { width: 56px; height: 56px; display: grid; place-items: center; border: 2.5px solid var(--venice); background: var(--rock); color: var(--venice); }
+  .svc .ico .lucide { width: 30px; height: 30px; }
+  .contact .lucide { width: 1.4em; height: 1.4em; }
+  .svc h3, .proj h3 { font-family: "Bebas Neue"; font-weight: 400; font-size: 1.8rem; letter-spacing: .04em; line-height: 1; }
+  .svc p { flex: 1; }
+
+  /* services carousel: cards sit on a 3D cylinder; JS writes each card's transform every frame.
+     The stage clips and fades (both flatten 3D), so the 3D context lives one level down on .sc-ring */
+  #services { padding: 80px 0 72px; overflow: hidden; }
+  .sc-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .sc-head h2.ind { margin-bottom: 0; color: var(--venice); }
+  .sc-head .intro { max-width: 52ch; margin-top: 10px; font-size: 1.1rem; }
+  .sc-stage { position: relative; height: 440px; margin-top: 36px; overflow: hidden; perspective: 1250px; perspective-origin: 50% 45%;
+              cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline-offset: -6px;
+              -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+                      mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%); }
+  .sc-ring { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .sc-card { position: absolute; left: 50%; top: 50%; width: min(250px, 66vw); will-change: transform, opacity;
+             backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: translate(-50%, -50%) translateZ(-2000px); }
+  .sc-card .win { border-radius: 10px; overflow: hidden; box-shadow: calc(4px + 6px * var(--d, 0)) calc(4px + 8px * var(--d, 0)) 0 var(--venice); }
+  .sc-card .win-bar b { font-size: 1.2rem; padding-right: 21px; }
+  .sc-card .win-body { padding: 20px; height: 236px; }
+  .sc-card h3 { margin-top: 4px; color: var(--ink); }
+  .sc-card p { font-size: .98rem; line-height: 1.5; }
+  .tech { margin-top: 28px; padding: 4px 0; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+          -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+                  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); }
+  .tech > div { display: flex; width: max-content; will-change: transform; }
+  /* margin instead of flex gap, so the row is exactly two equal halves and the wrap has no seam */
+  .tech .chip { flex: none; margin-right: 12px; font-size: 1.25rem; padding: 6px 18px; white-space: nowrap; cursor: inherit; transition: background .15s, color .15s; }
+  .sc-stage.drag, .tech.drag { cursor: grabbing; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .chip { font: 400 1.05rem "Bebas Neue"; letter-spacing: .08em; padding: 6px 16px; border: 2.5px solid var(--venice);
+          border-radius: 999px; background: var(--merino); color: var(--ink); cursor: pointer; }
+  .chip[aria-pressed="true"], .chip:hover { background: var(--venice); color: var(--merino); }
+  .proj { cursor: pointer; text-align: left; font: inherit; color: inherit; padding: 0; width: 100%; }
+  .proj .thumb { aspect-ratio: 16/10; border-bottom: 3px solid var(--venice); background: var(--rock); display: grid; place-items: center; overflow: hidden; }
+  .proj .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .proj .thumb .ph { font: 400 3.4rem "Bebas Neue"; color: var(--venice); letter-spacing: .06em; }
+  .proj .win-body { display: flex; flex-direction: column; gap: 8px; }
+  .proj small { opacity: .75; font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font-size: .8rem; font-weight: 600; padding: 2px 10px; border: 2px solid var(--venice); border-radius: 999px; }
+  .next { border-style: dashed; box-shadow: none; display: grid; place-items: center; text-align: center; min-height: 260px; }
+  .next p { font-size: 1.7rem; color: var(--venice); }
+
+  .how { background: var(--venice); color: var(--merino); border-block: 3px solid var(--ink); }
+  .how .eyebrow { color: var(--merino); }
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .timeline::before { content: ""; position: absolute; top: 14px; left: 0; right: 4%; border-top: 3px dashed var(--rock); }
+  .step { position: relative; padding-top: 44px; }
+  .step::before { content: ""; position: absolute; top: 4px; left: 0; width: 20px; height: 20px; border-radius: 50%;
+                  background: var(--merino); border: 3px solid var(--rock); }
+  .step b { font-family: "Bebas Neue"; font-size: 1.1rem; letter-spacing: .1em; font-weight: 400; }
+  .step h3 { font-family: "Bebas Neue"; font-weight: 400; font-size: 1.9rem; letter-spacing: .04em; }
+
+  .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; max-width: 760px; }
+  .member .win-body { display: flex; gap: 18px; align-items: center; }
+  .member .face { width: 76px; height: 76px; flex: none; border: 3px solid var(--venice); border-radius: 50%; background: var(--rock);
+                  display: grid; place-items: center; font: 400 2.2rem "Bebas Neue"; color: var(--venice); }
+  .member h3 { font: 400 2rem "Bebas Neue"; letter-spacing: .04em; line-height: 1; }
+
+  /* requirements form */
+  .start-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: start; }
+  .req form { display: grid; gap: 18px; }
+  .req fieldset { border: 0; display: grid; gap: 10px; }
+  .req legend, .req label { font-weight: 600; }
+  .req label { display: grid; gap: 4px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .req input, .req select, .req textarea { font: 500 1rem "Barlow"; padding: 10px 12px; border: 2.5px solid var(--venice); background: var(--paper); color: var(--ink); width: 100%; }
+  .req textarea { min-height: 120px; resize: vertical; }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .picks label { display: block; }
+  .picks input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .picks span { display: inline-block; padding: 6px 14px; border: 2.5px solid var(--venice); border-radius: 999px; cursor: pointer; font-weight: 600; background: var(--paper); }
+  .picks input:checked + span { background: var(--venice); color: var(--merino); }
+  .picks input:focus-visible + span { outline: 3px dashed var(--venice); outline-offset: 2px; }
+  .err { color: #b3261e; font-weight: 600; min-height: 1.4em; }
+  .contact .win-body { display: grid; gap: 16px; }
+  .contact a.line { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.1rem; text-decoration: none; }
+  .contact a.line:hover { text-decoration: underline; }
+  .contact .big { font-size: 2.4rem; color: var(--merino); line-height: 1.1; }
+
+  footer { border-top: 3px solid var(--venice); padding: 28px 0; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-weight: 500; align-items: center; }
+
+  /* scroll reveal in 3D */
+  .reveal { opacity: 0; transform: perspective(900px) translateY(40px) rotateX(18deg); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* project dialog + toast */
+  dialog.win { padding: 0; margin: auto; width: min(720px, calc(100% - 32px)); max-height: calc(100% - 32px); color: var(--ink); }
+  dialog::backdrop { background: rgba(15,61,86,.55); }
+  dialog .win-bar { position: sticky; top: 0; z-index: 1; }
+  dialog .win-bar button { background: none; border: 0; font: 400 1.6rem "Bebas Neue"; color: var(--venice); cursor: pointer; line-height: 1; }
+  dialog .win-body { display: grid; gap: 14px; }
+  dialog h3 { font: 400 2.6rem "Bebas Neue"; letter-spacing: .04em; line-height: 1; }
+  .toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; z-index: 10; padding: 14px 22px; font-weight: 600;
+           background: var(--venice); color: var(--merino); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--rock); display: none; }
+
+  /* ===== GLASS THEME (trial) — everything below is scoped to html.glass.
+     To revert: remove class="glass" from <html> (instant), or delete this block for good. Backup: .backup/index.pre-glass.html ===== */
+  html.glass { --glass: rgba(255,255,255,.3); --glass-hi: rgba(255,255,255,.7); --glass-edge: rgba(255,255,255,.6);
+               --glass-blur: blur(16px) saturate(160%); --glass-shadow: 0 10px 30px rgba(15,61,86,.16), inset 0 1px 0 rgba(255,255,255,.85); }
+  /* glass needs colour behind it: soft fixed blobs in the brand blues */
+  html.glass body { background:
+      radial-gradient(38vmax 38vmax at 8% 18%, rgba(132,179,206,.6), transparent 70%),
+      radial-gradient(32vmax 32vmax at 92% 42%, rgba(22,88,123,.28), transparent 70%),
+      radial-gradient(42vmax 42vmax at 28% 88%, rgba(132,179,206,.5), transparent 70%),
+      radial-gradient(30vmax 30vmax at 75% 95%, rgba(245,184,61,.16), transparent 70%), var(--merino);
+    background-attachment: fixed; }
+  html.glass .win { background: var(--glass); border: 1.5px solid var(--glass-edge); border-radius: 18px; overflow: hidden;
+                    box-shadow: var(--glass-shadow); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  html.glass .win-bar { background: rgba(255,255,255,.38); border-bottom: 1px solid var(--glass-edge); }
+  html.glass .win.blue { background: rgba(22,88,123,.84); border-color: rgba(255,255,255,.35); }
+  html.glass .win.blue .win-bar { background: rgba(132,179,206,.3); }
+  html.glass .next { border: 2px dashed rgba(22,88,123,.45); box-shadow: none; }
+  html.glass .sc-card .win { background: rgba(255,255,255,.5);   /* the stage's fade mask stops backdrop blur, so a touch more fill keeps text crisp */
+    box-shadow: 0 calc(8px + 22px * var(--d, 0)) calc(18px + 30px * var(--d, 0)) rgba(15,61,86, calc(.12 + .2 * var(--d, 0))), inset 0 1px 0 rgba(255,255,255,.9); }
+  html.glass .svc .ico, html.glass .member .face { background: rgba(132,179,206,.42); border: 1.5px solid var(--glass-hi); border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+  html.glass .member .face { border-radius: 50%; }
+  html.glass .proj .thumb { border-bottom: 1px solid var(--glass-edge); background: rgba(132,179,206,.35); }
+
+  html.glass .btn { border-radius: 14px; border: 1.5px solid rgba(255,255,255,.45); background: rgba(22,88,123,.82);
+                    box-shadow: 0 8px 22px rgba(15,61,86,.25), inset 0 1px 0 rgba(255,255,255,.4);
+                    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  html.glass .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15,61,86,.32), inset 0 1px 0 rgba(255,255,255,.5); }
+  html.glass .btn.alt { background: rgba(255,255,255,.42); color: var(--venice); border-color: var(--glass-hi); }
+  html.glass .chip, html.glass .picks span, html.glass .tags span { background: var(--glass); border: 1.5px solid var(--glass-hi);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.8); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  html.glass .chip[aria-pressed="true"], html.glass .chip:hover, html.glass .picks input:checked + span { background: rgba(22,88,123,.82); color: var(--merino); }
+  html.glass .req input, html.glass .req select, html.glass .req textarea { background: rgba(255,255,255,.45); border: 1.5px solid var(--glass-hi);
+    border-radius: 12px; box-shadow: inset 0 2px 6px rgba(15,61,86,.08); }
+  html.glass nav ul { padding: 10px 22px; border-radius: 999px; background: rgba(255,255,255,.22); border: 1.5px solid rgba(255,255,255,.5);
+    box-shadow: var(--glass-shadow); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  html.glass .hero { border-bottom: 1px solid var(--glass-edge); }
+  html.glass .how { background: linear-gradient(135deg, rgba(22,88,123,.92), rgba(15,61,86,.88)); border-block: 1px solid rgba(255,255,255,.35); }
+  html.glass .step::before { background: rgba(255,255,255,.35); border: 2px solid rgba(255,255,255,.7); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  html.glass footer { border-top: 1px solid var(--glass-edge); background: rgba(255,255,255,.18); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  html.glass dialog::backdrop { background: rgba(15,61,86,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  html.glass dialog.win { background: rgba(245,238,221,.72); }
+  html.glass .toast { border-radius: 14px; border: 1.5px solid rgba(255,255,255,.4); background: rgba(22,88,123,.8); box-shadow: 0 10px 28px rgba(15,61,86,.3);
+    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  html.glass .stack::before, html.glass .stack::after { border: 1.5px solid rgba(255,255,255,.4); border-radius: 18px;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  html.glass .stack::after { background: rgba(22,88,123,.32); box-shadow: 0 18px 40px rgba(15,61,86,.18); }
+  html.glass .stack::before { background: rgba(255,255,255,.22); box-shadow: 0 24px 50px rgba(15,61,86,.14); }
+  html.glass .studio { box-shadow: 0 26px 56px rgba(15,61,86,.32), inset 0 1px 0 rgba(255,255,255,.5); }
+  /* ===== END GLASS THEME ===== */
+
+  @media (max-width: 860px) {
+    nav ul { display: none; }
+    .hero-grid, .start-grid { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr 1fr; }
+    .timeline::before { display: none; }
+  }
+  @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="swarm" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="#" class="logo" aria-label="ATWorks home"><span class="script">AT</span><b>WORKS</b></a>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#how">Process</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+      <a href="#start" class="btn alt">Start a project</a>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <h1><span class="script">Need a website?</span><span class="ind">We build it.</span></h1>
+        <p class="lead">ATWorks designs and builds <strong>websites, portfolios and web apps</strong> for small businesses, creators and startups. Tell us what you need, and we take it from idea to a live site.</p>
+        <div class="btns"><a href="#start" class="btn">Tell us your idea</a><a href="#work" class="btn alt">See our builds</a></div>
+        <div class="dotted"><span id="count-services">Services</span><span class="line"></span><span id="count-projects">Builds</span><span class="line"></span><span>Direct line to the devs</span></div>
+      </div>
+
+      <div>
+        <div class="stack"><div class="win blue studio">
+          <div class="win-bar"><i></i><i></i><i></i><b>STUDIO.EXE</b></div>
+          <div class="win-body">
+            <h2 class="ind">Your site in 4 steps</h2>
+            <ol class="flow" id="flow">
+              <li><span class="fi" aria-hidden="true"><i data-lucide="message-square-text"></i></span><div><b>You tell us your idea</b><small>A short form, about 2 minutes</small></div></li>
+              <li><span class="fi" aria-hidden="true"><i data-lucide="pen-tool"></i></span><div><b>We design it</b><small>You approve the look first</small></div></li>
+              <li><span class="fi" aria-hidden="true"><i data-lucide="code-xml"></i></span><div><b>We build it</b><small>Preview links along the way</small></div></li>
+              <li><span class="fi" aria-hidden="true"><i data-lucide="rocket"></i></span><div><b>It goes live</b><small>On your domain, and we stay around</small></div></li>
+            </ol>
+            <div class="founders" id="hero-founders"></div>
+          </div>
+        </div></div>
+        <p class="note script">no middlemen, just us <i data-lucide="arrow-down"></i></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="services">
+    <div class="wrap sc-head">
+      <div>
+        <p class="eyebrow script">What we do</p>
+        <h2 class="ind">Swipe through our services</h2>
+        <p class="intro">Spin the wheel either way. Everything is designed, built and launched by Tanishq and Anirudh.</p>
+      </div>
+    </div>
+    <div class="sc-stage" id="sc-stage" tabindex="0" role="region" aria-label="Services carousel. Drag or use arrow keys.">
+      <div class="sc-ring" id="sc-ring"></div>
+    </div>
+    <div class="tech" id="tech" role="group" aria-label="Technologies we use. Drag or scroll sideways."><div id="tech-row"></div></div>
+  </section>
+
+  <section id="work" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow script">Things we made</p>
+      <h2 class="ind">Our Builds</h2>
+      <div class="chips" id="chips" role="group" aria-label="Filter builds"></div>
+      <div class="grid" id="work-grid"></div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="wrap">
+      <p class="eyebrow script">How we work</p>
+      <h2 class="ind">From Idea To Live</h2>
+      <div class="timeline">
+        <div class="step reveal"><b>Step 01</b><h3>Share requirements</h3><p>Fill in the form below with what you need, your budget and your timeline.</p></div>
+        <div class="step reveal"><b>Step 02</b><h3>We talk</h3><p>We get back to you, ask questions and agree on scope and a quote.</p></div>
+        <div class="step reveal"><b>Step 03</b><h3>We build</h3><p>You get preview links along the way and tell us what to change.</p></div>
+        <div class="step reveal"><b>Step 04</b><h3>Launch</h3><p>We put it live on your domain and stay around for fixes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <p class="eyebrow script">Who you'll talk to</p>
+      <h2 class="ind">The Team</h2>
+      <div class="team" id="team-grid"></div>
+    </div>
+  </section>
+
+  <section id="start" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow script">Let's build something</p>
+      <h2 class="ind">Send Your Requirements</h2>
+      <div class="start-grid">
+        <div class="win req reveal">
+          <div class="win-bar"><i></i><i></i><i></i><b>REQUIREMENTS.TXT</b></div>
+          <div class="win-body">
+            <form id="req-form" method="POST" novalidate>
+              <input type="hidden" name="_subject" value="New ATWorks project request">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_next" id="next-url">
+              <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" name="services" id="services-field">
+              <fieldset>
+                <legend>What do you need? <small>(pick any)</small></legend>
+                <div class="picks" id="svc-picks"></div>
+              </fieldset>
+              <div class="row2">
+                <label>Your name <input name="name" required autocomplete="name"></label>
+                <label>Email <input name="email" type="email" required autocomplete="email"></label>
+              </div>
+              <div class="row2">
+                <label><span>Phone / WhatsApp <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel"></label>
+                <label><span>Business / project <small>(optional)</small></span><input name="business" autocomplete="organization"></label>
+              </div>
+              <div class="row2">
+                <label>Budget <select name="budget" id="budget"></select></label>
+                <label>Timeline <select name="timeline" id="timeline"></select></label>
+              </div>
+              <label>Describe your project <textarea name="message" required placeholder="What should the site do? Who is it for? Pages or features you have in mind?"></textarea></label>
+              <label><span>Reference sites you like <small>(optional)</small></span><input name="references" placeholder="Links to sites you like the look of"></label>
+              <p class="err" id="form-err" role="alert"></p>
+              <button class="btn" type="submit">Send requirements</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="win blue contact reveal">
+          <div class="win-bar"><i></i><i></i><i></i><b>CONTACT.TXT</b></div>
+          <div class="win-body">
+            <p class="script big">Rather just talk?</p>
+            <p>Reach us directly. You'll be talking to the people who write the code.</p>
+            <div id="contact-lines"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span class="script" style="font-size:1.6rem">ATWorks</span><span>Built by Tanishq &amp; Anirudh</span><span>© <span id="yr"></span> ATWorks</span></div>
+</footer>
+
+<dialog id="proj-dlg" class="win" aria-labelledby="proj-title">
+  <div class="win-bar"><i></i><i></i><i></i><b>PROJECT.EXE</b><button type="button" id="proj-close" aria-label="Close"><i data-lucide="x"></i></button></div>
+  <div class="win-body" id="proj-body"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const D = window.ATWORKS, $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = u => /^(https?:\/\/|img\/|\.\/)/i.test(u || '') ? u : '';   // data file is ours, but never emit javascript: links
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // swaps <i data-lucide="name"> for inline SVGs; the page still works if the CDN is down, just without icons
+  const icons = () => window.lucide?.createIcons({ attrs: { 'aria-hidden': 'true' } });
+  const toast = msg => { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 5000); };
+
+  /* ---- counts + footer year ---- */
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  $('#count-services').textContent = plural(D.services.length, 'service');
+  $('#count-projects').textContent = plural(D.projects.length, 'build') + ' shipped';
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---- team ---- */
+  $('#hero-founders').innerHTML = D.team.map(m => `<span><b>${esc(m.initials)}</b>${esc(m.name)}</span>`).join('');
+  $('#team-grid').innerHTML = D.team.map(m => `
+    <div class="win member tilt reveal"><div class="win-bar"><i></i><i></i><i></i><b>${esc(m.name.toUpperCase())}.EXE</b></div>
+    <div class="win-body"><div class="face" aria-hidden="true">${esc(m.initials)}</div><div><h3>${esc(m.name)}</h3><p>${esc(m.role)}</p></div></div></div>`).join('');
+
+  /* ---- services carousel cards (repeated to at least 10 so the cylinder is closed with no gaps) + tech capsules + form service picks ---- */
+  const scCards = Array.from({ length: Math.max(2, Math.ceil(10 / D.services.length)) }, () => D.services).flat();
+  $('#sc-ring').innerHTML = scCards.map((s, i) => `
+    <div class="sc-card"${i >= D.services.length ? ' aria-hidden="true"' : ''}>
+      <div class="win svc"><div class="win-bar"><i></i><i></i><i></i><b>${esc(s.exe || s.id.toUpperCase() + '.EXE')}</b></div><div class="win-body">
+        <span class="ico" aria-hidden="true"><i data-lucide="${esc(s.icon)}"></i></span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></div></div>`).join('');
+  const techs = D.technologies || [], techRow = $('#tech-row');
+  const chips = hide => techs.map(t => `<span class="chip"${hide ? ' aria-hidden="true"' : ''}>${esc(t)}</span>`).join('');
+  techRow.innerHTML = chips(false);
+  // each half of the row must be wider than the widest window, or a gap shows at the wrap; +1 covers the web font loading narrower
+  const reps = Math.ceil(Math.max(screen.width, innerWidth) / (techRow.scrollWidth || 1)) + 1;
+  techRow.innerHTML = Array.from({ length: reps * 2 }, (_, k) => chips(k > 0)).join('');
+  $('#svc-picks').innerHTML = D.services.map(s => `<label><input type="checkbox" value="${esc(s.title)}" data-id="${esc(s.id)}"><span>${esc(s.title)}</span></label>`).join('')
+    + `<label><input type="checkbox" value="Something else"><span>Something else</span></label>`;
+  $('#budget').innerHTML = D.budgets.map(b => `<option>${esc(b)}</option>`).join('');
+  $('#timeline').innerHTML = D.timelines.map(b => `<option>${esc(b)}</option>`).join('');
+
+  /* ---- work grid with tag filter ---- */
+  const tags = ['All', ...new Set(D.projects.flatMap(p => p.tags))];
+  let active = 'All';
+  function renderWork() {
+    const list = D.projects.filter(p => active === 'All' || p.tags.includes(active));
+    $('#work-grid').innerHTML = list.map(p => `
+      <button type="button" class="win proj tilt" data-slug="${esc(p.slug)}" aria-label="Open ${esc(p.title)}">
+        <div class="win-bar"><i></i><i></i><i></i><b>${esc(p.year)}</b></div>
+        <div class="thumb">${safeUrl(p.image) ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : `<span class="ph">${esc(p.title.split(' ')[0])}</span>`}</div>
+        <div class="win-body"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
+      </button>`).join('')
+      + `<a href="#start" class="win next"><div class="win-body"><p class="script">Your project could be next</p><span class="btn sm">Send requirements</span></div></a>`;
+    bindTilt($('#work-grid'));
+    return list.length;
+  }
+  $('#chips').innerHTML = tags.map(t => `<button type="button" class="chip" aria-pressed="${t === 'All'}">${esc(t)}</button>`).join('');
+  $('#chips').addEventListener('click', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    active = c.textContent;
+    document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+    renderWork();
+  });
+
+  /* ---- project detail dialog, deep-linkable as #work/<slug> ---- */
+  const dlg = $('#proj-dlg');
+  function openProject(slug) {
+    const p = D.projects.find(x => x.slug === slug);
+    if (!p) return false;
+    const link = safeUrl(p.link);
+    $('#proj-body').innerHTML = `
+      ${safeUrl(p.image) ? `<img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}" style="border:3px solid var(--venice)">` : ''}
+      <h3 id="proj-title">${esc(p.title)}</h3>
+      <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+      <p>${esc(p.details || p.summary)}</p>
+      ${p.stack?.length ? `<p><b>Built with:</b> ${p.stack.map(esc).join(' · ')}</p>` : ''}
+      <div style="display:flex;gap:14px;flex-wrap:wrap">${link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Visit live site <i data-lucide="arrow-up-right"></i></a>` : ''}<a class="btn alt" href="#start" data-close>Want something like this?</a></div>`;
+    icons();
+    if (!dlg.open) dlg.showModal();
+    return true;
+  }
+  const closeProject = () => { if (dlg.open) dlg.close(); };
+  dlg.addEventListener('close', () => { if (location.hash.startsWith('#work/')) history.replaceState(null, '', '#work'); });
+  $('#proj-close').onclick = closeProject;
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) closeProject(); });
+  $('#work-grid').addEventListener('click', e => { const b = e.target.closest('.proj'); if (b) location.hash = 'work/' + b.dataset.slug; });
+  function route() {
+    const h = decodeURIComponent(location.hash);
+    if (h.startsWith('#work/')) openProject(h.slice(6));
+    if (h === '#thanks') { toast("Thanks! We got your requirements and will get back to you soon."); history.replaceState(null, '', location.pathname); }
+  }
+  addEventListener('hashchange', route);
+
+  /* ---- requirements form: FormSubmit when contactEmail is set, else opens the visitor's email app ---- */
+  const form = $('#req-form');
+  if (D.contactEmail) form.action = 'https://formsubmit.co/' + encodeURIComponent(D.contactEmail);
+  $('#next-url').value = location.origin + location.pathname + '#thanks';
+  form.addEventListener('submit', e => {
+    const picked = [...form.querySelectorAll('#svc-picks input:checked')].map(i => i.value);
+    $('#services-field').value = picked.join(', ') || 'Not specified';
+    const bad = [...form.querySelectorAll('[required]')].find(i => !i.checkValidity());
+    if (bad) { e.preventDefault(); $('#form-err').textContent = `Please fill in: ${bad.closest('label').firstChild.textContent.trim()}`; bad.focus(); return; }
+    $('#form-err').textContent = '';
+    if (D.contactEmail) return;                       // normal POST to FormSubmit
+    e.preventDefault();
+    const f = new FormData(form), body = ['name', 'email', 'phone', 'business', 'services', 'budget', 'timeline', 'message', 'references']
+      .map(k => `${k[0].toUpperCase() + k.slice(1)}: ${f.get(k) || '-'}`).join('\n');
+    location.href = `mailto:${D.publicEmail}?subject=${encodeURIComponent('Project request from ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
+  });
+
+  /* ---- contact lines ---- */
+  $('#contact-lines').innerHTML = `
+    <a class="line" href="mailto:${esc(D.publicEmail)}"><i data-lucide="mail"></i>${esc(D.publicEmail)}</a>
+    ${D.whatsapp ? `<a class="line" href="https://wa.me/${esc(D.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>Chat on WhatsApp</a>` : ''}
+    <a class="line" href="#start"><i data-lucide="file-text"></i>Or send the requirements form</a>`;
+
+  /* self-checks for the dynamic bits */
+  console.assert(renderWork() === D.projects.length, 'work grid should render every project');
+  console.assert(esc('<a href="x">') === '&lt;a href=&quot;x&quot;&gt;', 'esc broken');
+  console.assert(safeUrl('javascript:alert(1)') === '' && safeUrl('https://x.in') === 'https://x.in', 'safeUrl broken');
+  icons();
+  route();
+
+  /* ---- hero flow: lights each step in turn so a first-time visitor reads "idea → design → build → live" at a glance ---- */
+  const steps = [...document.querySelectorAll('#flow li')];
+  let cur = 0;
+  const showStep = () => {
+    steps.forEach((s, i) => { s.classList.toggle('on', i === cur); s.classList.toggle('done', i < cur); });
+    cur = (cur + 1) % steps.length;
+  };
+  if (reduce) steps.forEach(s => s.classList.add('done'));
+  else { showStep(); setInterval(showStep, 1800); }
+
+  /* ---- 3D tilt toward the pointer ---- */
+  function bindTilt(root) {
+    if (reduce) return;
+    root.querySelectorAll('.tilt').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 14 + 'deg');
+        el.style.setProperty('--rx', ((e.clientY - r.top) / r.height - .5) * -14 + 'deg');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    });
+  }
+  bindTilt($('#team-grid'));
+
+  initCarousel();
+  initSwarm();
+  if (reduce) return;
+
+  /* ---- reveal on scroll ---- */
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---- hero particles: ~20k grains form "AT", hold, then dissolve into a curl-noise flow field ---- */
+  function initSwarm() {
+    const cv = $('#swarm'), ctx = cv.getContext('2d'), hero = cv.parentElement;
+    const ac = new AbortController(), on = (el, ev, fn) => el.addEventListener(ev, fn, { signal: ac.signal, passive: true });
+
+    // 2D simplex noise (after Stefan Gustavson), output roughly -1..1
+    const perm = new Uint8Array(512), GR = [1, 1, -1, 1, 1, -1, -1, -1, 1, 0, -1, 0, 0, 1, 0, -1];
+    { const p = Uint8Array.from({ length: 256 }, (_, i) => i);
+      for (let i = 255; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [p[i], p[j]] = [p[j], p[i]]; }
+      for (let i = 0; i < 512; i++) perm[i] = p[i & 255]; }
+    const F2 = .5 * (Math.sqrt(3) - 1), G2 = (3 - Math.sqrt(3)) / 6;
+    function noise(x, y) {
+      const s = (x + y) * F2, i = Math.floor(x + s), j = Math.floor(y + s), t = (i + j) * G2;
+      const x0 = x - i + t, y0 = y - j + t, i1 = x0 > y0 ? 1 : 0, j1 = 1 - i1;
+      const x1 = x0 - i1 + G2, y1 = y0 - j1 + G2, x2 = x0 - 1 + 2 * G2, y2 = y0 - 1 + 2 * G2;
+      const ii = i & 255, jj = j & 255;
+      let n = 0, q, g;
+      q = .5 - x0 * x0 - y0 * y0; if (q > 0) { g = (perm[ii + perm[jj]] & 7) * 2; q *= q; n += q * q * (GR[g] * x0 + GR[g + 1] * y0); }
+      q = .5 - x1 * x1 - y1 * y1; if (q > 0) { g = (perm[ii + i1 + perm[jj + j1]] & 7) * 2; q *= q; n += q * q * (GR[g] * x1 + GR[g + 1] * y1); }
+      q = .5 - x2 * x2 - y2 * y2; if (q > 0) { g = (perm[ii + 1 + perm[jj + 1]] & 7) * 2; q *= q; n += q * q * (GR[g] * x2 + GR[g + 1] * y2); }
+      return 70 * n;
+    }
+    const fbm = (x, y) => noise(x, y) + .45 * noise(x * 2.3 + 17.1, y * 2.3 - 9.4);
+
+    // palette: deep teal for ridges and the monogram, mist/cream for fast wisps; buckets 4-7 are the softened copies
+    const RGB = ['12,60,84', '20,88,120', '232,243,248', '250,243,224'], ALPHA = [.62, .44, .34, .26], SIZE = [1.5, 1.3, 1.2, 1.2];
+    const STYLE = [...ALPHA.map((a, i) => `rgba(${RGB[i]},${a})`), ...ALPHA.map((a, i) => `rgba(${RGB[i]},${a * .38})`)];
+    const CELL = 14, SPEED = 1.15, FORM = 1300, HOLD = 1800, BLEND = 1100;
+
+    let W, H, cols, rows, fx, fy, N = 0, px, py, vx, vy, tx, ty, tone, life, bucket, count = new Int32Array(8);
+    let soft = { x0: 0, y0: 0, x1: 0, y1: 0 }, atBox = null, mouse = null, running = false, raf = 0, last = 0, frame = 0, t0 = 0, tRelease = Infinity;
+
+    function size() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1;
+      fx = new Float32Array(cols * rows); fy = new Float32Array(cols * rows);
+      const r = hero.getBoundingClientRect(), b = hero.querySelector('.hero-grid > div').getBoundingClientRect();
+      soft = { x0: b.left - r.left - 24, y0: b.top - r.top - 24, x1: b.right - r.left + 24, y1: b.bottom - r.top + 24 };
+    }
+
+    function alloc() {
+      N = Math.round(Math.min(22000, Math.max(9000, W * H / 45)));
+      px = new Float32Array(N); py = new Float32Array(N); vx = new Float32Array(N); vy = new Float32Array(N);
+      tx = new Float32Array(N); ty = new Float32Array(N); tone = new Uint8Array(N); life = new Float32Array(N); bucket = new Int32Array(N * 8);
+      for (let i = 0; i < N; i++) {
+        px[i] = Math.random() * W; py[i] = Math.random() * H;
+        const r = Math.random(); tone[i] = r < .45 ? 0 : r < .85 ? 1 : r < .95 ? 2 : 3;
+        life[i] = 200 + Math.random() * 500;
+      }
+    }
+
+    // draw "AT" offscreen in the hero's display face, sample filled pixels as spring targets, centred in the hero
+    function sampleAT() {
+      const off = document.createElement('canvas'), o = off.getContext('2d', { willReadFrequently: true });
+      off.width = W; off.height = H;
+      let fs = Math.min(H * .8, W * .5);
+      const font = () => `400 ${fs}px "Bebas Neue", Impact, sans-serif`;
+      o.font = font(); const tw = o.measureText('AT').width;
+      if (tw > W * .62) { fs *= W * .62 / tw; o.font = font(); }
+      o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#000';
+      o.fillText('AT', W / 2, H / 2);
+      const d = o.getImageData(0, 0, W, H).data, pts = [];
+      let x0 = W, y0 = H, x1 = 0, y1 = 0;
+      for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 128) {
+        pts.push(x, y); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+      const n = pts.length / 2;
+      if (!n) return 0;
+      const ox = W / 2 - (x0 + x1) / 2, oy = H / 2 - (y0 + y1) / 2;   // glyph metrics vary by font: centre on the real ink box
+      for (let i = 0; i < N; i++) { const k = (Math.random() * n | 0) * 2; tx[i] = pts[k] + ox + Math.random() * 2; ty[i] = pts[k + 1] + oy + Math.random() * 2; }
+      atBox = { x0: x0 + ox - 30, y0: y0 + oy - 30, x1: x1 + ox + 30, y1: y1 + oy + 30 };
+      return n;
+    }
+
+    // curl of the noise keeps grains swirling; a small downhill term pulls them into ribbons with open space between
+    function field(now) {
+      const s = .0021, h = .015, drift = now * .00005;
+      for (let r = 0, k = 0; r < rows; r++) for (let c = 0; c < cols; c++, k++) {
+        const X = c * CELL * s + drift, Y = r * CELL * s - drift * .7;
+        const dx = (fbm(X + h, Y) - fbm(X - h, Y)) / (2 * h), dy = (fbm(X, Y + h) - fbm(X, Y - h)) / (2 * h);
+        fx[k] = dy * .9 - dx * .35; fy[k] = -dx * .9 - dy * .35;
+      }
+    }
+
+    function draw(fade) {
+      ctx.globalCompositeOperation = 'destination-out';     // fade toward transparent so the hero gradient shows through
+      ctx.fillStyle = `rgba(0,0,0,${fade})`; ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over';
+      for (let b = 0; b < 8; b++) {
+        if (!count[b]) continue;
+        const sz = SIZE[b & 3], base = b * N;
+        ctx.fillStyle = STYLE[b]; ctx.beginPath();
+        for (let j = 0; j < count[b]; j++) { const i = bucket[base + j]; ctx.rect(px[i], py[i], sz, sz); }
+        ctx.fill();
+      }
+    }
+
+    function step(now) {
+      if (!running) return;
+      raf = requestAnimationFrame(step);
+      const dt = Math.min(2.5, last ? (now - last) / 16.67 : 1); last = now;
+      if (!t0) { t0 = now; if (skip) tRelease = now; }
+      if (tRelease === Infinity && now - t0 > FORM + HOLD) setRelease(now);
+      const w = tRelease === Infinity ? 1 : Math.max(0, 1 - (now - tRelease) / BLEND), fw = 1 - w;
+      if (fw > 0 && (frame++ & 1) === 0) field(now);
+      const mx = mouse && fw > 0 ? mouse.x : -1e9, my = mouse ? mouse.y : -1e9, R = 120, R2 = R * R;
+      const damp = 1 - (.17 * w + .02 * fw), shimmer = w > .99 && now - t0 > FORM ? .45 : 0;
+      count.fill(0);
+      for (let i = 0; i < N; i++) {
+        let x = px[i], y = py[i], ax = 0, ay = 0;
+        if (w > 0) { ax += (tx[i] - x) * .045 * w; ay += (ty[i] - y) * .045 * w; }
+        if (fw > 0) {
+          const c = x < 0 ? 0 : x >= W ? cols - 1 : x / CELL | 0, r = y < 0 ? 0 : y >= H ? rows - 1 : y / CELL | 0, k = r * cols + c;
+          ax += (fx[k] * SPEED - vx[i]) * .07 * fw; ay += (fy[k] * SPEED - vy[i]) * .07 * fw;
+          const dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
+          if (d2 < R2) { const d = Math.sqrt(d2) + .01, f = (1 - d / R) * 1.5 * fw; ax += (dx - dy * .6) / d * f; ay += (dy + dx * .6) / d * f; }   // push out + swirl
+        }
+        vx[i] = (vx[i] + ax * dt) * damp; vy[i] = (vy[i] + ay * dt) * damp;
+        x += vx[i] * dt + (shimmer ? (Math.random() - .5) * shimmer : 0);
+        y += vy[i] * dt + (shimmer ? (Math.random() - .5) * shimmer : 0);
+        if (fw > 0 && ((life[i] -= dt * fw) <= 0 || x < -20 || x > W + 20 || y < -20 || y > H + 20)) {
+          x = Math.random() * W; y = Math.random() * H; vx[i] = vy[i] = 0; life[i] = 200 + Math.random() * 500;
+        }
+        px[i] = x; py[i] = y;
+        let b = tone[i];
+        if (fw > .5) {
+          if (vx[i] * vx[i] + vy[i] * vy[i] > 5) b = 2;                       // fast movers become mist wisps
+          if (x > soft.x0 && x < soft.x1 && y > soft.y0 && y < soft.y1) b += 4; // keep the headline readable
+        }
+        bucket[b * N + count[b]++] = i;
+      }
+      draw(w > .5 ? .45 : .14);
+    }
+
+    const local = e => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const inAT = p => atBox && p.x > atBox.x0 && p.x < atBox.x1 && p.y > atBox.y0 && p.y < atBox.y1;
+    function setRelease(now) { if (tRelease === Infinity) tRelease = now; hero.classList.remove('intro'); }
+    function release() { if (t0 && performance.now() - t0 > 500) setRelease(performance.now()); }
+    let skip = false;
+    const releaseNow = () => { skip = true; hero.classList.remove('intro'); if (t0) setRelease(performance.now()); };
+
+    function start() {
+      size(); alloc();
+      console.assert(sampleAT() > 500, 'AT glyph sampling produced too few points');
+      console.assert(Math.abs(noise(3.7, -1.2)) <= 1.2, 'noise out of range');
+      if (reduce) {                                          // static monogram, no motion
+        for (let i = 0; i < N; i++) { px[i] = tx[i]; py[i] = ty[i]; }
+        count.fill(0);
+        for (let i = 0; i < N; i++) bucket[(tone[i] + 4) * N + count[tone[i] + 4]++] = i;
+        draw(1);
+        return;
+      }
+      on(hero, 'pointermove', e => { mouse = local(e); if (inAT(mouse)) release(); });
+      on(hero, 'pointerleave', () => { mouse = null; });
+      // anyone who starts using the page skips the intro straight away
+      on(window, 'scroll', releaseNow); on(window, 'keydown', releaseNow); on(window, 'touchstart', releaseNow);
+      on(hero, 'pointerdown', e => {
+        const p = local(e); release();
+        for (let i = 0; i < N; i++) {                        // scatter burst; the flow field gathers them back up
+          const dx = px[i] - p.x, dy = py[i] - p.y, d2 = dx * dx + dy * dy;
+          if (d2 < 67600) { const d = Math.sqrt(d2) + .01, f = (1 - d / 260) * 10; vx[i] += dx / d * f; vy[i] += dy / d * f; }
+        }
+      });
+      let rz = 0;
+      on(window, 'resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { size(); if (tRelease === Infinity) sampleAT(); }); });
+      // only animate while the hero is on screen
+      const vis = new IntersectionObserver(([en]) => {
+        const was = running; running = en.isIntersecting;
+        if (running && !was) { last = 0; raf = requestAnimationFrame(step); }
+      });
+      vis.observe(hero);
+      on(window, 'pagehide', () => { running = false; cancelAnimationFrame(raf); vis.disconnect(); ac.abort(); });
+    }
+    if (!reduce) { hero.classList.add('intro'); setTimeout(() => hero.classList.remove('intro'), 6000); }   // never leave content dimmed
+    // wait for Bebas Neue so the monogram matches the headline (falls back to Impact if the font fails)
+    (document.fonts ? document.fonts.load('400 100px "Bebas Neue"').catch(() => {}) : Promise.resolve()).then(start);
+  }
+
+  /* ---- services carousel on a 3D cylinder + tech strip: one rAF loop drives both, only while on screen ---- */
+  function initCarousel() {
+    const stage = $('#sc-stage'), tech = $('#tech'), row = $('#tech-row');
+    const cards = [...stage.querySelectorAll('.sc-card')], N = cards.length, STEP = 2 * Math.PI / N, AUTO = -.16;   // rad/s, about 3s per card
+    const mod = (a, n) => (a % n + n) % n, clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const sim = { off: 0, vel: AUTO, drag: null, target: null };   // off = cylinder angle in radians
+    const tk = { off: 0, vel: 0, dir: -1, drag: null };
+    let R = 500, half = 1, hover = false, running = false, raf = 0, last = 0;
+    console.assert(mod(-10, 290) === 280 && N >= 10 && N % D.services.length === 0, 'carousel setup broken');
+
+    function size() {
+      const cw = cards[0].offsetWidth || 250;
+      R = (cw + Math.min(28, cw * .1)) / (2 * Math.tan(STEP / 2));   // radius where neighbouring cards sit just apart
+      half = row.scrollWidth / 2 || 1;
+    }
+    const snap = a => Math.round(a / STEP) * STEP;
+
+    // shared drag: follow the pointer, smooth the release velocity, report whether the pointer had stopped before letting go.
+    // scale converts pointer pixels into the state's units (radians for the cylinder, pixels for the tech row)
+    function draggable(el, st, scale, onEnd) {
+      el.addEventListener('pointerdown', e => {
+        if (e.button) return;
+        st.drag = { x: e.clientX, t: performance.now() }; st.vel = 0; st.target = null;
+        el.setPointerCapture(e.pointerId); el.classList.add('drag');
+      });
+      el.addEventListener('pointermove', e => {
+        const d = st.drag; if (!d) return;
+        const now = performance.now(), dx = (e.clientX - d.x) * scale();
+        st.off += dx; st.vel = st.vel * .6 + dx / (Math.max(1, now - d.t) / 1000) * .4;
+        d.x = e.clientX; d.t = now;
+      });
+      const up = () => { const d = st.drag; if (!d) return; st.drag = null; el.classList.remove('drag'); onEnd(performance.now() - d.t > 120); };
+      el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);   // cancel = the browser took over for a vertical scroll
+    }
+    draggable(stage, sim, () => 1 / R, still => { if (still) sim.vel *= .2; });
+    draggable(tech, tk, () => 1, still => { if (still) tk.vel = 0; if (Math.abs(tk.vel) > 60) tk.dir = Math.sign(tk.vel); });
+    stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    stage.addEventListener('pointerleave', () => { hover = false; });
+    // arrow keys step one card at a time; repeated presses add up
+    stage.addEventListener('keydown', e => {
+      const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return;
+      e.preventDefault(); sim.vel = 0; sim.target = snap(sim.target ?? sim.off) - d * STEP;
+    });
+    // only horizontal wheel input (trackpad swipe or Shift + wheel) is taken; vertical page scroll passes through untouched
+    const sideways = e => (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0) * (e.deltaMode === 1 ? 16 : 1);   // deltaMode 1 = lines (Firefox mouse wheels)
+    stage.addEventListener('wheel', e => {
+      const d = sideways(e); if (!d) return;
+      e.preventDefault(); sim.target = null; sim.vel -= d * 6 / R;
+    }, { passive: false });
+    tech.addEventListener('wheel', e => {
+      const d = sideways(e); if (!d) return;
+      e.preventDefault(); tk.vel -= d * 6; tk.dir = -Math.sign(d);
+    }, { passive: false });
+
+    function tick(dt) {
+      if (!sim.drag) {
+        // auto-spin, paused while hovered, keyboard-focused or reduced motion; a swipe glides back to the spin, or settles on a card when paused
+        const base = reduce || hover || stage.matches(':focus-visible') ? 0 : AUTO;
+        if (sim.target === null) {
+          sim.vel += (base - sim.vel) * (1 - Math.exp(-1.6 * dt));
+          sim.off += sim.vel * dt;
+          if (!base && Math.abs(sim.vel) < .3) { sim.vel = 0; sim.target = snap(sim.off); }
+        }
+        if (sim.target !== null) {
+          sim.off += (sim.target - sim.off) * (reduce ? 1 : 1 - Math.exp(-9 * dt));
+          if (Math.abs(sim.target - sim.off) < 1e-3) { sim.off = sim.target; sim.target = null; }
+        }
+      }
+      cards.forEach((el, i) => {
+        const a = i * STEP + sim.off, c = Math.cos(a), front = Math.max(0, c) ** 8;   // front: 1 dead centre, ~0 one card away
+        // depth: the centre card lifts off the ring; cards further round dim and soften like a shallow depth of field
+        el.style.transform = `translate(-50%, -50%) translateZ(${-R}px) rotateY(${a}rad) translateZ(${R + front * 70}px)`;
+        el.style.filter = c > .97 ? '' : `brightness(${(.72 + .28 * c).toFixed(3)}) blur(${((1 - c) * 2.2).toFixed(2)}px)`;
+        el.style.setProperty('--d', front.toFixed(3));   // CSS reads this for depth shadows
+        el.style.opacity = clamp(c * 2.2 - .2, 0, 1);   // fade before a card turns edge-on
+        el.style.visibility = c > 0 ? '' : 'hidden';   // back half: no paint, no clicks
+      });
+      if (!tk.drag) {                    // tech row drifts on its own; after a swipe it eases back to the drift, in the swipe's direction
+        tk.vel += ((reduce ? 0 : tk.dir * 30) - tk.vel) * (1 - Math.exp(-3 * dt));
+        tk.off += tk.vel * dt;
+      }
+      row.style.transform = `translateX(${mod(tk.off, half) - half}px)`;
+    }
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      tick(Math.min(.05, (now - last) / 1000)); last = now;
+    }
+
+    size(); tick(0);                     // place the cards before the first paint
+    addEventListener('resize', size);
+    document.fonts?.ready.then(size);    // capsule widths change once Bebas Neue arrives
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting === running) return;
+      running = en.isIntersecting;
+      if (running) { last = performance.now(); raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf);
+    }).observe($('#services'));
+  }
+})();
+</script>
+</body>
+</html>
