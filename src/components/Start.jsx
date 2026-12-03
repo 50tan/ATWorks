@@ -68,35 +68,32 @@ function RequirementsForm({ plan, onPlanChange }) {
   );
 }
 
-// business card: tap to flip; front is the card, back holds the contact links
+// CONTACT.TXT as a business card: tap to flip; front is the pitch, back holds the contact links
 function ContactCard() {
   const [flipped, setFlipped] = useState(false);
   const [copied, setCopied] = useState(false);
   const copy = () => navigator.clipboard?.writeText(D.publicEmail).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); });
+  const t = flipped ? 0 : -1, f = flipped ? -1 : 0; // keep only the visible face's controls tabbable
   return (
-    <>
-      <div className={'bcard' + (flipped ? ' flipped' : '')}>
-        <button type="button" className="bcard-flip" aria-pressed={flipped} aria-label="ATWorks business card. Turn it over." onClick={() => setFlipped(f => !f)}>
-          <span className="bcard-face front">
-            <span className="bc-top"><span>ATWorks</span>{D.whatsapp && <span>+{D.whatsapp}</span>}</span>
-            <span className="bc-name">ATWorks</span>
-            <span className="bc-role">Websites, built by people who code</span>
-            <span className="bc-bot"><span>{D.location}</span><span>{D.publicEmail}</span></span>
-          </span>
-          <span className="bcard-face back" aria-hidden={!flipped}>
-            <span className="bc-name sm">Talk to us</span>
-            <span className="bc-role">Tap again to turn back</span>
-          </span>
-        </button>
+    <div className={'bcard reveal' + (flipped ? ' flipped' : '')}>
+      <div className="bcard-flip" onClick={() => setFlipped(x => !x)}>
+        <div className="bcard-face front" aria-hidden={flipped}>
+          <div className="bc-top"><span>CONTACT.TXT</span>{D.whatsapp && <span>+{D.whatsapp}</span>}</div>
+          <p className="script bc-big">Rather just talk?</p>
+          <p className="bc-role">You'll be talking to the people who write the code.</p>
+          <div className="bc-bot"><span>{D.location}</span><span>{D.publicEmail}</span></div>
+        </div>
+        <div className="bcard-face back" aria-hidden={!flipped} onClick={e => e.stopPropagation()}>
+          <a className="line" tabIndex={t} href={`mailto:${D.publicEmail}`}><Mail />{D.publicEmail}</a>
+          {waUrl && <a className="line" tabIndex={t} href={waUrl} target="_blank" rel="noopener"><MessageCircle />Chat on WhatsApp</a>}
+          <a className="line" tabIndex={t} href="#start"><FileText />Or send the requirements form</a>
+          <button type="button" className="btn alt sm" tabIndex={t} onClick={copy} aria-live="polite">{copied ? 'Copied' : 'Copy email'}</button>
+        </div>
       </div>
-      <p className="bcard-hint">Tap the card to turn it over.</p>
-      <div>
-        <a className="line" href={`mailto:${D.publicEmail}`}><Mail />{D.publicEmail}</a>
-        {waUrl && <a className="line" href={waUrl} target="_blank" rel="noopener"><MessageCircle />Chat on WhatsApp</a>}
-        <a className="line" href="#start"><FileText />Or send the requirements form</a>
-      </div>
-      <button type="button" className="btn alt sm" onClick={copy} aria-live="polite">{copied ? 'Copied' : 'Copy email'}</button>
-    </>
+      <button type="button" className="bcard-hint" tabIndex={f} aria-pressed={flipped} onClick={() => setFlipped(x => !x)}>
+        {flipped ? 'Tap the card to turn it back.' : 'Tap the card to turn it over.'}
+      </button>
+    </div>
   );
 }
 
@@ -112,16 +109,7 @@ export default function Start({ plan = '', onPlanChange }) {
             <div className="win-body"><RequirementsForm plan={plan} onPlanChange={onPlanChange} /></div>
           </div>
 
-          <div className="win blue contact reveal">
-            <WinBar title="CONTACT.TXT" />
-            <div className="win-body">
-              <p className="script big">Rather just talk?</p>
-              <p>Reach us directly. You'll be talking to the people who write the code.</p>
-              <ContactCard />
-              {D.location && <p data-info>{D.location}</p>}
-              {D.hours && <p data-info>{D.hours}</p>}
-            </div>
-          </div>
+          <ContactCard />
         </div>
       </div>
     </section>
