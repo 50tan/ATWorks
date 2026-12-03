@@ -30,12 +30,13 @@ export default function initSwarm(cv) {
   const STYLE = [...ALPHA.map((a, i) => `rgba(${RGB[i]},${a})`), ...ALPHA.map((a, i) => `rgba(${RGB[i]},${a * .38})`)];
   const CELL = 14, SPEED = 1.15, FORM = 1300, HOLD = 1800, BLEND = 1100;
 
-  let W, H, cols, rows, fx, fy, N = 0, px, py, vx, vy, tx, ty, tone, life, bucket, count = new Int32Array(8);
+  let W, H, VH, cols, rows, fx, fy, N = 0, px, py, vx, vy, tx, ty, tone, life, bucket, count = new Int32Array(8);
   let soft = { x0: 0, y0: 0, x1: 0, y1: 0 }, atBox = null, mouse = null, running = false, raf = 0, last = 0, frame = 0, t0 = 0, tRelease = Infinity;
 
   function size() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     W = hero.clientWidth; H = hero.clientHeight;
+    VH = innerWidth <= 860 ? Math.min(H, innerHeight) : H;   // mobile: the hero is taller than the screen, so centre the AT on the first screen, not on the hero
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1;
     fx = new Float32Array(cols * rows); fy = new Float32Array(cols * rows);
@@ -54,16 +55,16 @@ export default function initSwarm(cv) {
     }
   }
 
-  // draw "AT" offscreen in the hero's display face, sample filled pixels as spring targets, centred in the hero
+  // draw "AT" offscreen in the hero's display face, sample filled pixels as spring targets, centred in the first screen
   function sampleAT() {
     const off = document.createElement('canvas'), o = off.getContext('2d', { willReadFrequently: true });
     off.width = W; off.height = H;
-    let fs = Math.min(H * .8, W * .5);
+    let fs = Math.min(VH * .8, W * .5);
     const font = () => `400 ${fs}px "Bebas Neue", Impact, sans-serif`;
     o.font = font(); const tw = o.measureText('AT').width;
     if (tw > W * .62) { fs *= W * .62 / tw; o.font = font(); }
     o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#000';
-    o.fillText('AT', W / 2, H / 2);
+    o.fillText('AT', W / 2, VH / 2);
     const d = o.getImageData(0, 0, W, H).data, pts = [];
     let x0 = W, y0 = H, x1 = 0, y1 = 0;
     for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 128) {
@@ -71,7 +72,7 @@ export default function initSwarm(cv) {
     }
     const n = pts.length / 2;
     if (!n) return 0;
-    const ox = W / 2 - (x0 + x1) / 2, oy = H / 2 - (y0 + y1) / 2;   // glyph metrics vary by font: centre on the real ink box
+    const ox = W / 2 - (x0 + x1) / 2, oy = VH / 2 - (y0 + y1) / 2;   // glyph metrics vary by font: centre on the real ink box
     for (let i = 0; i < N; i++) { const k = (Math.random() * n | 0) * 2; tx[i] = pts[k] + ox + Math.random() * 2; ty[i] = pts[k + 1] + oy + Math.random() * 2; }
     atBox = { x0: x0 + ox - 30, y0: y0 + oy - 30, x1: x1 + ox + 30, y1: y1 + oy + 30 };
     return n;
