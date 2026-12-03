@@ -4,7 +4,7 @@ import D from '../data.js';
 import WinBar from './Window.jsx';
 
 export const waUrl = D.whatsapp ? 'https://wa.me/' + D.whatsapp.replace(/\D/g, '') : '';
-const FIELDS = ['name', 'email', 'phone', 'business', 'services', 'plan', 'budget', 'timeline', 'message', 'references'];
+const FIELDS = ['name', 'email', 'phone', 'business', 'services', 'plan', 'timeline', 'message', 'references'];
 const label = 'grid gap-1 font-semibold';
 const row2 = 'grid grid-cols-[1fr_1fr] gap-3.5 max-[521px]:grid-cols-[1fr]';
 
@@ -56,10 +56,7 @@ function RequirementsForm({ plan, onPlanChange }) {
           {D.pricing.tiers.map(t => <option key={t.id} value={t.name}>{t.name}</option>)}
         </select>
       </label>
-      <div className={row2}>
-        <label className={label}>Budget <select name="budget">{D.budgets.map(b => <option key={b}>{b}</option>)}</select></label>
-        <label className={label}>Timeline <select name="timeline">{D.timelines.map(t => <option key={t}>{t}</option>)}</select></label>
-      </div>
+      <label className={label}>Timeline <select name="timeline">{D.timelines.map(t => <option key={t}>{t}</option>)}</select></label>
       <label className={label}>Describe your project <textarea name="message" required placeholder="What should the site do? Who is it for? Pages or features you have in mind?"></textarea></label>
       <label className={label}><span>Reference sites you like <small>(optional)</small></span><input name="references" placeholder="Links to sites you like the look of" /></label>
       <p className="min-h-[1.4em] font-semibold text-[#b3261e]" role="alert">{error}</p>

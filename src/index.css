@@ -247,9 +247,9 @@
   .fine { margin-top: auto; font-size: .85rem; opacity: .8; }
   .addon { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 20px 24px; margin-bottom: 32px; }
   .addon .price { margin-top: 0; }
-  .plan.best, html.glass .win.plan.best { background: linear-gradient(165deg, var(--ink), var(--venice)); color: var(--merino); border: 3px solid var(--rock); }
-  .plan.best .btn, html.glass .plan.best .btn { background: var(--merino); color: var(--venice); border-color: var(--merino); }
-  .plan.best :focus-visible { outline-color: var(--merino); }
+  /* light like the rest: the recommended card stands out by its thick border, offset shadow and badge, not a dark fill */
+  .plan.best, html.glass .win.plan.best { background: var(--paper); border: 3px solid var(--venice); box-shadow: var(--shadow); }
+  .plan.best .badge { background: var(--venice); color: var(--paper); }
   .terms { max-width: 70ch; margin-top: 12px; }
   /* where the browser supports it, the rail fills and each line of text wipes in with scroll */
   @supports (animation-timeline: view()) {

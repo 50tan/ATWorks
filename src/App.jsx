@@ -63,9 +63,9 @@ export default function App() {
       <Hero />
       <main>
         <Services />
+        <Pricing onPick={setPlan} />
         <Included />
         <Work />
-        <Pricing onPick={setPlan} />
         <CtaBanner />
         <Testimonials />
         <How />

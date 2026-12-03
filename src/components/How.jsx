@@ -1,5 +1,5 @@
 const STEPS = [
-  ['Share requirements', 'Fill in the form below with what you need, your budget and your timeline.'],
+  ['Share requirements', 'Fill in the form below with what you need, the plan you want and your timeline.'],
   ['We talk', 'We get back to you, ask questions and agree on scope and a quote.'],
   ['We build', 'You get preview links along the way and tell us what to change.'],
   ['Launch', 'We put it live on your domain and stay around for fixes.'],

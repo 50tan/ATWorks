@@ -84,7 +84,7 @@ export default {
   testimonials: [],
 
   faq: [
-    { q: "How do we start?", a: "Fill in the requirements form on this page or message us on WhatsApp. Tell us what you need, your budget and your timeline. We ask a few follow-up questions, then agree on the scope and a quote." },
+    { q: "How do we start?", a: "Fill in the requirements form on this page or message us on WhatsApp. Tell us what you need, pick a plan and your timeline. We ask a few follow-up questions, then agree on the scope and a quote." },
     { q: "How much does it cost?", a: `Launch prices start at ${pricing.tiers[0].launch} for a one page site (regular price ${pricing.tiers[0].regular}). A business website of up to 5 pages with a contact form is ${pricing.tiers[1].launch}. A web app with login and a database is ${pricing.tiers[2].launch}, quoted after a written scope. You pay 50% in advance and 50% before going live, and you pay for your own domain, hosting and any paid APIs. Launch prices are for the first 3 clients.` },
     { q: "How long does it take?", a: "It depends on the size of the project. Pick your timeline in the requirements form (as soon as possible, 2 to 4 weeks, 1 to 2 months, or flexible) and we confirm what is realistic when we send the quote." },
     { q: "Can I see it before it goes live?", a: "Yes. You get preview links while we build, so you can see the site before it goes live and tell us what to change. Every plan includes 2 revision rounds." },
@@ -93,6 +93,5 @@ export default {
     { q: "What happens after launch?", a: `Every plan includes 30 days of bug fixes after launch. After that you can add ${pricing.addon.name} at ${pricing.addon.price} ${pricing.addon.priceNote}: ${pricing.addon.text.toLowerCase()} New features are quoted separately.` }
   ],
 
-  budgets: ["Under ₹10k", "₹10k – ₹25k", "₹25k – ₹50k", "₹50k+", "Not sure yet"],
   timelines: ["ASAP (under 2 weeks)", "2 – 4 weeks", "1 – 2 months", "Flexible"]
 };

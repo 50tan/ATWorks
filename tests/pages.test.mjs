@@ -41,7 +41,7 @@ test('no em dashes in site text', () => {
   for (const [name, text] of [...src, ...html]) assert.doesNotMatch(text, /\u2014|&mdash;|\\u2014/, name);
 });
 
-test('privacy lists the plan', () => assert.match(page('privacy/index.html'), /services, plan, budget and timeline/));
+test('privacy lists the plan', () => assert.match(page('privacy/index.html'), /services, plan and timeline/));
 
 test('no-JS crawlers: static h1, services, prices and FAQ in the HTML, plus llms.txt', () => {
   const html = page('index.html'), root = html.slice(html.indexOf('<div id="root">'), html.indexOf('</div>', html.indexOf('<div id="root">')));
