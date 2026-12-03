@@ -21,8 +21,35 @@ const jsonLd = () => ({
   })),
 });
 
+const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const faq = D.faq || [];
+
+// Crawlers that skip JavaScript (most AI crawlers) read this text from the HTML; React replaces it on first render.
+const staticContent = () => ({
+  name: 'static-content',
+  transformIndexHtml: (html, ctx) => ctx.path !== '/index.html' ? html : html.replace('<div id="root"></div>', () => `<div id="root">
+<h1>Need a website? We build it.</h1>
+<p>${esc(ld[0].description)}</p>
+<h2>Services</h2>
+<ul>${D.services.map(s => `<li><strong>${esc(s.title)}</strong>: ${esc(s.text)}</li>`).join('')}</ul>
+<h2>Pricing</h2>
+<ul>${D.pricing.tiers.map(t => `<li><strong>${esc(t.name)}</strong>: ${esc(t.launch)} (regular ${esc(t.regular)}). ${esc(t.includes.join(', '))}</li>`).join('')}</ul>
+${faq.length ? '<h2>Questions</h2>\n' + faq.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('') : ''}
+<p>Contact: <a href="mailto:${esc(D.publicEmail)}">${esc(D.publicEmail)}</a></p>
+</div>`),
+  // llms.txt: the same facts as plain markdown for answer engines
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'llms.txt', source: [
+      '# ATWorks', '', '> ' + ld[0].description, '', '## Services',
+      ...D.services.map(s => `- ${s.title}: ${s.text}`), '', '## Pricing',
+      ...D.pricing.tiers.map(t => `- ${t.name}: ${t.launch} (regular ${t.regular}). ${t.includes.join(', ')}`),
+      ...D.pricing.terms.map(t => `- ${t}`), '', ...(faq.length ? ['## Questions', ...faq.flatMap(f => ['', '### ' + f.q, f.a])] : []),
+      '', '## Contact', `- Email: ${D.publicEmail}`, `- Site: ${D.siteUrl}/`, ''].join('\n') });
+  },
+});
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), jsonLd()],
+  plugins: [react(), tailwindcss(), jsonLd(), staticContent()],
   // setting input replaces the default, so the app's index.html has to be listed too
   build: {
     rolldownOptions: {

@@ -43,6 +43,17 @@ test('no em dashes in site text', () => {
 
 test('privacy lists the plan', () => assert.match(page('privacy/index.html'), /services, plan, budget and timeline/));
 
+test('no-JS crawlers: static h1, services, prices and FAQ in the HTML, plus llms.txt', () => {
+  const html = page('index.html'), root = html.slice(html.indexOf('<div id="root">'), html.indexOf('</div>', html.indexOf('<div id="root">')));
+  assert.match(root, /<h1>/);
+  for (const s of D.services) assert.ok(root.includes(s.title.replace('&', '&amp;')), s.title);
+  for (const t of D.pricing.tiers) assert.ok(root.includes(t.launch), t.launch);
+  for (const f of D.faq) assert.ok(root.includes(f.a), f.q);
+  const llms = page('llms.txt');
+  for (const f of D.faq) assert.ok(llms.includes(f.q) && llms.includes(f.a), f.q);
+  assert.ok(llms.includes(D.publicEmail));
+});
+
 test('headers: Cloudflare _headers and vercel.json carry the same CSP and cache rules', () => {
   const csp = /Content-Security-Policy: (.+)/.exec(page('_headers'))[1];
   const vj = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));

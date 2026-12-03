@@ -39,7 +39,7 @@
       ]
     },
     {
-      "source": "/(contact\\.vcf|contact-qr\\.svg|robots\\.txt|sitemap\\.xml|og\\.png)",
+      "source": "/(contact\\.vcf|contact-qr\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt|og\\.png)",
       "headers": [
         {
           "key": "Cache-Control",
