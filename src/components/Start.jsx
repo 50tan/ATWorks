@@ -75,7 +75,8 @@ function ContactCard() {
   const copy = () => navigator.clipboard?.writeText(D.publicEmail).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); });
   const t = flipped ? 0 : -1, f = flipped ? -1 : 0; // keep only the visible face's controls tabbable
   return (
-    <div className={'bcard reveal' + (flipped ? ' flipped' : '')}>
+    <div className="reveal">{/* static className: React must not overwrite the 'in' class the reveal observer adds */}
+    <div className={'bcard' + (flipped ? ' flipped' : '')}>
       <div className="bcard-flip" onClick={() => setFlipped(x => !x)}>
         <div className="bcard-face front" aria-hidden={flipped}>
           <div className="bc-top"><span>CONTACT.TXT</span>{D.whatsapp && <span>+{D.whatsapp}</span>}</div>
@@ -93,6 +94,7 @@ function ContactCard() {
       <button type="button" className="bcard-hint" tabIndex={f} aria-pressed={flipped} onClick={() => setFlipped(x => !x)}>
         {flipped ? 'Tap the card to turn it back.' : 'Tap the card to turn it over.'}
       </button>
+    </div>
     </div>
   );
 }
