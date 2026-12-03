@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import D from '../src/data.js';
 
 const page = p => readFileSync(new URL('../dist/' + p, import.meta.url), 'utf8');
 
@@ -22,8 +23,15 @@ test('privacy names the processors', () => {
 test('seo files and structured data', () => {
   assert.match(page('robots.txt'), /Sitemap: https:\/\/atworks\.co\.in\/sitemap\.xml/);
   for (const u of ['/', '/privacy/', '/terms/']) assert.ok(page('sitemap.xml').includes(`<loc>https://atworks.co.in${u}</loc>`), u);
-  const ld = JSON.parse(page('index.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  assert.deepEqual(ld, { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'ATWorks', url: 'https://atworks.co.in/', email: 'atworks101@gmail.com' });
+  const lds = [...page('index.html').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  const svc = lds.find(o => o['@type'] === 'ProfessionalService'), faq = lds.find(o => o['@type'] === 'FAQPage');
+  assert.equal(svc.name, 'ATWorks');
+  assert.equal(svc.email, D.publicEmail);
+  assert.equal(svc.telephone, '+' + D.whatsapp);
+  assert.deepEqual(faq.mainEntity.map(q => [q.name, q.acceptedAnswer.text]), D.faq.map(f => [f.q, f.a]));
+  assert.ok(existsSync(new URL('../dist/og.png', import.meta.url)));
+  for (const p of ['index.html', 'privacy/index.html', 'terms/index.html'])
+    assert.match(page(p), /<meta name="description" content="[^"]+"[\s\S]*<meta property="og:image" content="https:\/\/atworks\.co\.in\/og\.png"/, p);
 });
 
 test('no em dashes in site text', () => {
@@ -34,3 +42,11 @@ test('no em dashes in site text', () => {
 });
 
 test('privacy lists the plan', () => assert.match(page('privacy/index.html'), /services, plan, budget and timeline/));
+
+test('headers: Cloudflare _headers and vercel.json carry the same CSP and cache rules', () => {
+  const csp = /Content-Security-Policy: (.+)/.exec(page('_headers'))[1];
+  const vj = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  assert.equal(vj.headers[0].headers.find(h => h.key === 'Content-Security-Policy').value, csp);
+  assert.match(csp, /default-src 'self'/);
+  assert.match(page('_headers'), /\/assets\/\*\s+Cache-Control: public, max-age=31536000, immutable/);
+});
