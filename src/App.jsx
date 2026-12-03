@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
 import D from './data.js';
 import { reduce } from './lib/util.js';
+import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
 import Services from './components/Services.jsx';
 import Work from './components/Work.jsx';
@@ -51,6 +52,7 @@ export default function App() {
 
   return (
     <>
+      <Nav />
       <Hero />
       <main>
         <Services />

@@ -39,19 +39,6 @@ export default function Hero() {
     <header className="hero">
       <canvas id="swarm" ref={canvas} aria-hidden="true"></canvas>
       <div className="wrap">
-        <nav aria-label="Main" className="flex items-center justify-between py-5">
-          <a href="#" className="inline-flex flex-col items-center leading-[.8] no-underline" aria-label="ATWorks home">
-            <span className="script relative z-[1] text-[2.9rem] text-ink">AT</span>
-            <b className="-mt-[.3em] font-ind text-[2.7rem] font-normal leading-[normal] tracking-[.03em] text-venice">WORKS</b>
-          </a>
-          <ul className="flex list-none gap-7 font-semibold max-[861px]:hidden">
-            <li><a href="#services" className="no-underline">Services</a></li>
-            <li><a href="#work" className="no-underline">Work</a></li>
-            <li><a href="#how" className="no-underline">Process</a></li>
-          </ul>
-          <a href="#start" className="btn alt">Start a project</a>
-        </nav>
-
         <div className="hero-grid">
           <div>
             <h1 className="leading-[.9] text-venice">
