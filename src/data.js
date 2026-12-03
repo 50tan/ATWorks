@@ -48,6 +48,19 @@ export default {
   technologies: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Node.js",
                  "Vercel", "Firebase", "MongoDB", "PostgreSQL", "Express", "Supabase", "Git", "Figma"],
 
+  // client quotes: { quote, name, role (optional) }. Real ones only; the section stays hidden while empty.
+  testimonials: [],
+
+  faq: [
+    { q: "How do we start?", a: "Send the requirements form or message us on WhatsApp. We ask a few questions, then agree on scope and a quote." },
+    { q: "How much does it cost?", a: "It depends on the pages and features. Pick a budget range in the form and we quote before any work starts." },
+    { q: "How long does it take?", a: "Tell us your timeline in the form. We confirm what is realistic with the quote." },
+    { q: "Can I see it before it goes live?", a: "Yes. You get preview links along the way and tell us what to change." },
+    { q: "Will it work on phones?", a: "Yes." },
+    { q: "Do you handle domain and hosting?", a: "Yes. We connect your domain and set up hosting and SSL." },
+    { q: "What happens after launch?", a: "We stay around for fixes." }
+  ],
+
   budgets: ["Under ₹10k", "₹10k – ₹25k", "₹25k – ₹50k", "₹50k+", "Not sure yet"],
   timelines: ["ASAP (under 2 weeks)", "2 – 4 weeks", "1 – 2 months", "Flexible"]
 };

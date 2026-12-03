@@ -7,6 +7,8 @@ import Hero from './components/Hero.jsx';
 import Services from './components/Services.jsx';
 import Included from './components/Included.jsx';
 import Work from './components/Work.jsx';
+import Testimonials from './components/Testimonials.jsx';
+import Faq from './components/Faq.jsx';
 import How from './components/How.jsx';
 import Start, { waUrl } from './components/Start.jsx';
 import ProjectDialog from './components/ProjectDialog.jsx';
@@ -59,7 +61,9 @@ export default function App() {
         <Services />
         <Included />
         <Work />
+        <Testimonials />
         <How />
+        <Faq />
         <Start />
       </main>
       <footer>

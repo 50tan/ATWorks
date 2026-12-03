@@ -29,3 +29,22 @@ test('included: lists items, skips services without any', async () => {
 test('included: renders nothing when no service has items', async () => {
   assert.equal(await render('/src/components/Included.jsx', { services: [{ id: 'b', title: 'X' }] }), '');
 });
+
+test('testimonials and faq: nothing when empty or absent', async () => {
+  for (const v of [[], undefined]) {
+    assert.equal(await render('/src/components/Testimonials.jsx', { testimonials: v }), '');
+    assert.equal(await render('/src/components/Faq.jsx', { faq: v }), '');
+  }
+});
+
+test('testimonials: role is optional', async () => {
+  const html = await render('/src/components/Testimonials.jsx', { testimonials: [{ quote: 'Good work', name: 'Asha' }] });
+  assert.match(html, /Good work/);
+  assert.match(html, /<figcaption><b>Asha<\/b><\/figcaption>/);
+});
+
+test('faq: one details per entry', async () => {
+  const html = await render('/src/components/Faq.jsx', { faq: [{ q: 'Q one?', a: 'A one.' }, { q: 'Q two?', a: 'A two.' }] });
+  assert.equal(html.match(/<details/g).length, 2);
+  assert.match(html, /Q one\?.*A one\./s);
+});

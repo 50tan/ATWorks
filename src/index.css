@@ -208,6 +208,7 @@
   .acc summary { cursor: pointer; padding: 16px 20px; font: 400 1.5rem "Bebas Neue"; letter-spacing: .04em; }
   .acc ul { padding-left: 1.2em; }
   .acc .win-body { padding-top: 0; }
+  .faq-list { display: grid; gap: 16px; max-width: 820px; }
 
   /* ===== GLASS THEME (trial) — everything below is scoped to html.glass.
      To revert: remove class="glass" from <html> (instant), or delete this block for good. Backup: .backup/index.pre-glass.html ===== */
