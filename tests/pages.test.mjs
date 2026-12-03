@@ -18,3 +18,10 @@ test('privacy names the processors', () => {
   for (const word of ['FormSubmit', 'WhatsApp', 'Meta', 'Vercel', 'Google Fonts', 'atworks101@gmail.com'])
     assert.ok(page('privacy/index.html').includes(word), word);
 });
+
+test('seo files and structured data', () => {
+  assert.match(page('robots.txt'), /Sitemap: https:\/\/atworks\.co\.in\/sitemap\.xml/);
+  for (const u of ['/', '/privacy/', '/terms/']) assert.ok(page('sitemap.xml').includes(`<loc>https://atworks.co.in${u}</loc>`), u);
+  const ld = JSON.parse(page('index.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.deepEqual(ld, { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'ATWorks', url: 'https://atworks.co.in/', email: 'atworks101@gmail.com' });
+});
