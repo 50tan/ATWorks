@@ -238,7 +238,7 @@
   /* timeline (What's included): centred rail, numbered nodes, entries alternate sides and fade in with scroll */
   .tl { --rail: 50%; list-style: none; position: relative; counter-reset: step; margin-bottom: 32px; }
   .tl::before { content: ""; position: absolute; left: var(--rail); top: 0; bottom: 24px; border-left: 3px dashed var(--rock); translate: -50% 0; }
-  .tl::after { content: ""; position: absolute; left: var(--rail); top: 0; bottom: 24px; border-left: 3px solid var(--venice); translate: -50% 0; transform-origin: top; }
+  .tl::after { content: ""; position: absolute; left: var(--rail); top: 0; bottom: 24px; border-left: 3px solid var(--venice); translate: -50% 0; transform-origin: top; transform: scaleY(var(--fill, 0)); }
   .entry { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 5rem; padding-bottom: 3.5rem; }
   .entry-body { grid-column: 1; text-align: right; }
   .entry:nth-child(even) .entry-body { grid-column: 2; text-align: left; }
@@ -275,11 +275,9 @@
   /* where the browser supports it, the rail fills and each line of text wipes in with scroll */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .tl::after { animation: tl-fill linear both; animation-timeline: view(); animation-range: entry 10% cover 60%; }
       .plan > p, .plan h3, .plan-top, .feats li, .addon h3, .addon p { animation: tl-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
     }
   }
-  @keyframes tl-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
   /* the negative left inset keeps list bullets inside the clip */
   @keyframes tl-reveal { from { opacity: 0; clip-path: inset(0 100% 0 -1.5em); } to { opacity: 1; clip-path: inset(0 -4px 0 -1.5em); } }
   /* entries fade in once (Included.jsx adds .in on first sight) and stay; only the rail fill follows the scroll back up */

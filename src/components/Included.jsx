@@ -10,6 +10,18 @@ export default function Included() {
     document.querySelectorAll('.entry-body:not(.in)').forEach(el => io.observe(el));
     return () => io.disconnect();
   }, [active]);
+  // rail fill ends at the middle of the screen, both scrolling down and back up
+  useEffect(() => {
+    const tl = document.querySelector('.tl');
+    if (!tl) return;
+    let raf = 0;
+    const update = () => { raf = 0; const r = tl.getBoundingClientRect(); tl.style.setProperty('--fill', Math.min(1, Math.max(0, (innerHeight / 2 - r.top) / (r.height - 24)))); };
+    const onScroll = () => { raf ||= requestAnimationFrame(update); };
+    update();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
+  }, [active]);
   const items = D.services.filter(s => s.includes?.length);
   if (!items.length) return null;
   const filters = ['All', ...new Set(items.map(s => s.group))];
