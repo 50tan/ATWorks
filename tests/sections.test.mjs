@@ -99,6 +99,8 @@ test('pricing: each button passes its own tier', async () => {
   const picked = [];
   const buttons = findAll(Pricing({ onPick: v => picked.push(v) }), n => n.props['data-plan']);
   assert.deepEqual(buttons.map(b => [b.props['data-plan'], b.props.href]), [['portfolio', '#start'], ['business', '#start'], ['webapp', '#start']]);
+  // the accessible name has to contain the visible text, so voice control can match it
+  for (const b of buttons) assert.ok(b.props['aria-label'].startsWith(b.props.children), b.props['aria-label']);
   buttons.forEach(b => b.props.onClick());
   assert.deepEqual(picked, ['Portfolio / Landing Page', 'Business Website', 'Web App']);
 });

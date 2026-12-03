@@ -23,7 +23,7 @@ export default function Pricing({ onPick }) {
                   <ul>{t.includes.map(i => <li key={i}>{i}</li>)}</ul>
                   {t.note && <p>{t.note}</p>}
                   <a className={t.recommended ? 'btn' : 'btn alt'} href="#start" data-plan={t.id}
-                     aria-label={`Choose ${t.name}`} onClick={() => onPick?.(t.name)}>Choose this plan</a>
+                     aria-label={`Choose this plan: ${t.name}`} onClick={() => onPick?.(t.name)}>Choose this plan</a>
                 </div>
               </div>
             </li>
