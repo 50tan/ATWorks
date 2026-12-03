@@ -84,13 +84,13 @@ export default {
   testimonials: [],
 
   faq: [
-    { q: "How do we start?", a: "Send the requirements form or message us on WhatsApp. We ask a few questions, then agree on scope and a quote." },
-    { q: "How much does it cost?", a: `Launch prices start at ${pricing.tiers[0].launch} for a one page site. See Pricing for each tier and its terms.` },
-    { q: "How long does it take?", a: "Tell us your timeline in the form. We confirm what is realistic with the quote." },
-    { q: "Can I see it before it goes live?", a: "Yes. You get preview links along the way and tell us what to change." },
-    { q: "Will it work on phones?", a: "Yes." },
-    { q: "Do you handle domain and hosting?", a: "Yes. We connect your domain and set up hosting and SSL." },
-    { q: "What happens after launch?", a: "You get 30 days of bug fixes. Monthly maintenance is available after that." }
+    { q: "How do we start?", a: "Fill in the requirements form on this page or message us on WhatsApp. Tell us what you need, your budget and your timeline. We ask a few follow-up questions, then agree on the scope and a quote." },
+    { q: "How much does it cost?", a: `Launch prices start at ${pricing.tiers[0].launch} for a one page site (regular price ${pricing.tiers[0].regular}). A business website of up to 5 pages with a contact form is ${pricing.tiers[1].launch}. A web app with login and a database is ${pricing.tiers[2].launch}, quoted after a written scope. You pay 50% in advance and 50% before going live, and you pay for your own domain, hosting and any paid APIs. Launch prices are for the first 3 clients.` },
+    { q: "How long does it take?", a: "It depends on the size of the project. Pick your timeline in the requirements form (as soon as possible, 2 to 4 weeks, 1 to 2 months, or flexible) and we confirm what is realistic when we send the quote." },
+    { q: "Can I see it before it goes live?", a: "Yes. You get preview links while we build, so you can see the site before it goes live and tell us what to change. Every plan includes 2 revision rounds." },
+    { q: "Will it work on phones?", a: "Yes. Every website we build is made to work on phones, tablets and desktops, and working on phones is part of what each website service includes." },
+    { q: "Do you handle domain and hosting?", a: "Yes. We connect your domain, set up hosting and SSL, and keep the site online. You pay for the domain and hosting yourself; the setup is done by us." },
+    { q: "What happens after launch?", a: `Every plan includes 30 days of bug fixes after launch. After that you can add ${pricing.addon.name} at ${pricing.addon.price} ${pricing.addon.priceNote}: ${pricing.addon.text.toLowerCase()} New features are quoted separately.` }
   ],
 
   budgets: ["Under ₹10k", "₹10k – ₹25k", "₹25k – ₹50k", "₹50k+", "Not sure yet"],
