@@ -203,6 +203,12 @@
   .toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; z-index: 10; padding: 14px 22px; font-weight: 600;
            background: var(--venice); color: var(--merino); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--rock); display: none; }
 
+  /* expandable windows: What's included, FAQ */
+  .acc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; align-items: start; }
+  .acc summary { cursor: pointer; padding: 16px 20px; font: 400 1.5rem "Bebas Neue"; letter-spacing: .04em; }
+  .acc ul { padding-left: 1.2em; }
+  .acc .win-body { padding-top: 0; }
+
   /* ===== GLASS THEME (trial) — everything below is scoped to html.glass.
      To revert: remove class="glass" from <html> (instant), or delete this block for good. Backup: .backup/index.pre-glass.html ===== */
   html.glass { --glass: rgba(255,255,255,.3); --glass-hi: rgba(255,255,255,.7); --glass-edge: rgba(255,255,255,.6);

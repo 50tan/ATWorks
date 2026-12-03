@@ -5,6 +5,7 @@ import { reduce } from './lib/util.js';
 import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
 import Services from './components/Services.jsx';
+import Included from './components/Included.jsx';
 import Work from './components/Work.jsx';
 import How from './components/How.jsx';
 import Start, { waUrl } from './components/Start.jsx';
@@ -56,6 +57,7 @@ export default function App() {
       <Hero />
       <main>
         <Services />
+        <Included />
         <Work />
         <How />
         <Start />

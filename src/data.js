@@ -4,6 +4,7 @@
   - contactEmail: where requirement forms go. Until you set it, the form opens the visitor's email app instead.
     After setting it, the first form submission triggers a one-time activation email from FormSubmit.
   - whatsapp: digits only with country code (e.g. "919876543210"), or "" to hide the WhatsApp button.
+  - services[].includes: the "What's included" list; a service without one is left out of that section.
   - projects: newest first. "slug" becomes the shareable link (atworks.co.in/#work/<slug>).
     "image" is optional: a path like "img/bulkaroma.png" (put the file in public/img/) or a full URL.
 */
@@ -14,12 +15,18 @@ export default {
 
   services: [
     // exe: the card's title-bar label. icon: a Lucide icon name; a new one also needs adding to src/components/Icon.jsx
-    { id: "landing",   exe: "LANDING.EXE",  icon: "rocket",           title: "Landing Pages",      text: "A fast single page that explains what you do and turns visitors into enquiries." },
-    { id: "business",  exe: "BUSINESS.EXE", icon: "store",            title: "Business Websites",  text: "Multi-page sites for shops, clinics, cafés and startups, built to look right on every phone." },
-    { id: "portfolio", exe: "FOLIO.EXE",    icon: "palette",          title: "Portfolios",         text: "Show off your work, whether you are a photographer, artist, student or professional." },
-    { id: "webapp",    exe: "WEBAPP.EXE",   icon: "layout-dashboard", title: "Web Apps",           text: "Dashboards, booking systems, trackers and tools with logins and a real database." },
-    { id: "redesign",  exe: "FIX.EXE",      icon: "wrench",           title: "Redesign & Fixes",   text: "Give an old or broken site a modern look, better speed and working forms." },
-    { id: "launch",    exe: "LAUNCH.EXE",   icon: "globe",            title: "Domain & Hosting",   text: "We connect your domain, set up hosting and SSL, and keep the site online." }
+    { id: "landing",   exe: "LANDING.EXE",  icon: "rocket",           title: "Landing Pages",      text: "A fast single page that explains what you do and turns visitors into enquiries.",
+      includes: ["One page with your offer", "Contact or enquiry button", "Works on phones", "Goes live on your domain"] },
+    { id: "business",  exe: "BUSINESS.EXE", icon: "store",            title: "Business Websites",  text: "Multi-page sites for shops, clinics, cafés and startups, built to look right on every phone.",
+      includes: ["Multiple pages", "Contact form", "WhatsApp button", "Works on phones"] },
+    { id: "portfolio", exe: "FOLIO.EXE",    icon: "palette",          title: "Portfolios",         text: "Show off your work, whether you are a photographer, artist, student or professional.",
+      includes: ["Project gallery", "About section", "Shareable links", "Works on phones"] },
+    { id: "webapp",    exe: "WEBAPP.EXE",   icon: "layout-dashboard", title: "Web Apps",           text: "Dashboards, booking systems, trackers and tools with logins and a real database.",
+      includes: ["Logins", "Database", "Dashboard", "Bookings or tracking as needed"] },
+    { id: "redesign",  exe: "FIX.EXE",      icon: "wrench",           title: "Redesign & Fixes",   text: "Give an old or broken site a modern look, better speed and working forms.",
+      includes: ["Fresh design", "Speed improvements", "Fixing broken forms", "Mobile layout"] },
+    { id: "launch",    exe: "LAUNCH.EXE",   icon: "globe",            title: "Domain & Hosting",   text: "We connect your domain, set up hosting and SSL, and keep the site online.",
+      includes: ["Domain connection", "Hosting setup", "SSL", "Keeping the site online"] }
   ],
 
   projects: [
