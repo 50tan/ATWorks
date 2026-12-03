@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
 import D from './data.js';
 import { reduce } from './lib/util.js';
@@ -15,6 +15,14 @@ import Start, { waUrl } from './components/Start.jsx';
 import CtaBanner from './components/CtaBanner.jsx';
 import Footer from './components/Footer.jsx';
 import ProjectDialog from './components/ProjectDialog.jsx';
+
+// ?hero=1|2|3 previews a 3D hero variant (own lazy chunk each); anything else renders the normal hero
+const HEROES = {
+  1: lazy(() => import('./components/hero/Hero1.jsx')),
+  2: lazy(() => import('./components/hero/Hero2.jsx')),
+  3: lazy(() => import('./components/hero/Hero3.jsx')),
+};
+const HeroPick = HEROES[new URLSearchParams(location.search).get('hero')] || Hero;
 
 export default function App() {
   const [project, setProject] = useState(null);
@@ -60,7 +68,7 @@ export default function App() {
   return (
     <>
       <Nav />
-      <Hero />
+      <Suspense fallback={<header className="hero"></header>}><HeroPick /></Suspense>
       <main>
         <Services />
         <Included />
