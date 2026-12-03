@@ -9,13 +9,8 @@
 */
 window.ATWORKS = {
   contactEmail: "",
-  publicEmail: "hello@atworks.co.in",
-  whatsapp: "",
-
-  team: [
-    { name: "Tanishq", role: "Co-founder · Developer", initials: "T" },
-    { name: "Anirudh", role: "Co-founder · Developer", initials: "A" }
-  ],
+  publicEmail: "atworks101@gmail.com",
+  whatsapp: "917799770617",
 
   services: [
     // exe: the card's title-bar label. icon: any Lucide icon name, see https://lucide.dev/icons
