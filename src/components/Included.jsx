@@ -1,9 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import D from '../data.js';
 
 // a centred timeline: filter buttons, then one entry per service, alternating sides of the rail
 export default function Included() {
   const [active, setActive] = useState('All');
+  // fade each entry in once; .in is never removed, so scrolling back up leaves it visible
+  useEffect(() => {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.entry-body:not(.in)').forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, [active]);
   const items = D.services.filter(s => s.includes?.length);
   if (!items.length) return null;
   const filters = ['All', ...new Set(items.map(s => s.group))];
