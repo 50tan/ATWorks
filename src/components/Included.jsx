@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import D from '../data.js';
 
-// a record-style timeline: filter buttons, then one entry per service with its group in the left column
+// a centred timeline: filter buttons, then one entry per service, alternating sides of the rail
 export default function Included() {
   const [active, setActive] = useState('All');
   const items = D.services.filter(s => s.includes?.length);
@@ -18,8 +18,8 @@ export default function Included() {
         <ol className="tl">
           {items.filter(s => active === 'All' || s.group === active).map(s => (
             <li className="entry" key={s.id}>
-              <p className="when">{s.group}</p>
-              <div>
+              <div className="entry-body">
+                <p className="when">{s.group}</p>
                 <h3>{s.title}</h3>
                 <p className="sub">{s.text}</p>
                 <ul>{s.includes.map(i => <li key={i}>{i}</li>)}</ul>
