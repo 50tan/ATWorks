@@ -13,12 +13,17 @@
 const pricing = {
   tiers: [
     { id: "portfolio", name: "Portfolio / Landing Page", launch: "₹6,000", regular: "₹12,000",
+      headline: "One page, online", text: "A single page that shows who you are.",
       includes: ["1 page"] },
     { id: "business", name: "Business Website", launch: "₹12,000", regular: "₹22,000", recommended: true,
+      headline: "Your business, online", text: "Room for your services and enquiries.",
       includes: ["Up to 5 pages", "Contact form"] },
     { id: "webapp", name: "Web App", launch: "from ₹30,000", regular: "₹60,000",
+      headline: "Software that works", text: "For when users need to log in and get things done.",
       includes: ["Login", "Database", "One core workflow"], note: "Quoted after written scope." }
   ],
+  // listed on every plan card, after its own items
+  shared: ["2 revision rounds", "30 days of bug fixes"],
   addon: { name: "Maintenance", price: "₹1,000/month", priceNote: "for the first 3 clients, then ₹2,000/month",
            text: "Small edits, up to 3 hours per month." },
   terms: [
