@@ -11,6 +11,8 @@ import Testimonials from './components/Testimonials.jsx';
 import Faq from './components/Faq.jsx';
 import How from './components/How.jsx';
 import Start, { waUrl } from './components/Start.jsx';
+import CtaBanner from './components/CtaBanner.jsx';
+import Footer from './components/Footer.jsx';
 import ProjectDialog from './components/ProjectDialog.jsx';
 
 export default function App() {
@@ -61,16 +63,13 @@ export default function App() {
         <Services />
         <Included />
         <Work />
+        <CtaBanner />
         <Testimonials />
         <How />
         <Faq />
         <Start />
       </main>
-      <footer>
-        <div className="wrap flex flex-wrap items-center justify-between gap-3 font-medium">
-          <span className="script" style={{ fontSize: '1.6rem' }}>ATWorks</span><span>© {new Date().getFullYear()} ATWorks</span>
-        </div>
-      </footer>
+      <Footer />
       <ProjectDialog project={project} onClose={() => setProject(null)} />
       {waUrl && (
         <a className="wa" href={waUrl} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">

@@ -12,6 +12,9 @@ export default {
   contactEmail: "",
   publicEmail: "atworks101@gmail.com",
   whatsapp: "917799770617",
+  // shown in the contact window and footer; leave "" to hide
+  location: "",
+  hours: "",
 
   services: [
     // exe: the card's title-bar label. icon: a Lucide icon name; a new one also needs adding to src/components/Icon.jsx

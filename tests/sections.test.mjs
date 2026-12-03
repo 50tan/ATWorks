@@ -48,3 +48,24 @@ test('faq: one details per entry', async () => {
   assert.equal(html.match(/<details/g).length, 2);
   assert.match(html, /Q one\?.*A one\./s);
 });
+
+test('banner and footer: no WhatsApp when number is empty', async () => {
+  for (const p of ['/src/components/CtaBanner.jsx', '/src/components/Footer.jsx']) {
+    assert.match(await render(p, { whatsapp: '911234567890' }), /wa\.me\/911234567890/);
+    assert.doesNotMatch(await render(p, { whatsapp: '' }), /wa\.me|WhatsApp/);
+  }
+});
+
+test('location and hours: shown only when set', async () => {
+  for (const p of ['/src/components/Start.jsx', '/src/components/Footer.jsx']) {
+    const on = await render(p, { location: 'Testville', hours: 'Mon to Fri' });
+    assert.match(on, /Testville/);
+    assert.match(on, /Mon to Fri/);
+    assert.doesNotMatch(await render(p, { location: '', hours: '' }), /data-info/);
+  }
+});
+
+test('footer: legal and section links', async () => {
+  const html = await render('/src/components/Footer.jsx');
+  for (const href of ['#services', '#work', '#how', '#faq', '#start', '/privacy/', '/terms/']) assert.ok(html.includes(`href="${href}"`), href);
+});

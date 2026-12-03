@@ -82,6 +82,8 @@ export default function Start() {
                 {waUrl && <a className="line" href={waUrl} target="_blank" rel="noopener"><MessageCircle />Chat on WhatsApp</a>}
                 <a className="line" href="#start"><FileText />Or send the requirements form</a>
               </div>
+              {D.location && <p data-info>{D.location}</p>}
+              {D.hours && <p data-info>{D.hours}</p>}
             </div>
           </div>
         </div>
