@@ -273,7 +273,7 @@
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .tl::after { animation: tl-fill linear both; animation-timeline: view(); animation-range: entry 10% cover 60%; }
-      .when, .entry h3, .entry .sub, .entry li, .plan > p, .plan h3, .plan-top, .feats li, .addon h3, .addon p { animation: tl-reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      .when, .entry h3, .entry .sub, .entry li, .plan > p, .plan h3, .plan-top, .feats li, .addon h3, .addon p { animation: tl-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
     }
   }
   @keyframes tl-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
