@@ -1,0 +1,21 @@
+/* hero: pointer-tilt 3D window; palette vars only; contained so 3D never widens the page */
+.hv { overflow: clip; }
+.hv-steps { list-style: none; display: grid; gap: 12px; margin-top: 14px; }
+.hv-steps li { display: flex; gap: 12px; align-items: center; }
+.hv-steps b { font: 700 .8rem/1 ui-monospace, monospace; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 3px solid currentColor; }
+.hv-steps strong { display: block; font-weight: 700; }
+.hv-steps small { display: block; opacity: .85; }
+
+.tilt { perspective: 1100px; width: min(100%, 460px); margin-inline: auto; padding: 10px 24px 24px 10px; }
+.tilt-body { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 8deg)) rotateY(var(--ry, -14deg)); transition: transform .18s ease-out; }
+.tilt-plate { position: absolute; inset: 20px -20px -20px 20px; background: var(--paper); border: 3px solid var(--venice); border-radius: 14px; transform: translateZ(-34px); }
+.tilt-win { position: relative; transform: translateZ(28px); }
+.tilt-chip { position: absolute; padding: 6px 16px; border-radius: 999px; background: var(--merino); color: var(--venice); border: 3px solid var(--venice); font: 400 1.2rem "Bebas Neue"; letter-spacing: .08em; box-shadow: 4px 4px 0 var(--venice); }
+.tilt-chip.c1 { top: -18px; right: 8%; transform: translateZ(95px); }
+.tilt-chip.c2 { bottom: -20px; left: 10%; transform: translateZ(70px); }
+.tilt-chip.c3 { bottom: 34%; right: -14px; transform: translateZ(110px); }
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .tilt-body { transition: none; animation: tilt-sway 7s ease-in-out infinite alternate; }
+}
+@keyframes tilt-sway { from { transform: rotateX(6deg) rotateY(-16deg); } to { transform: rotateX(-4deg) rotateY(14deg); } }
+@media (prefers-reduced-motion: reduce) { .tilt-body { transition: none; } }

@@ -1,43 +1,29 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { CodeXml, MessageSquareText, PenTool, Rocket } from 'lucide-react';
+import { useRef } from 'react';
 import D from '../data.js';
-import initSwarm from '../lib/swarm.js';
 import { plural, reduce } from '../lib/util.js';
 import WinBar from './Window.jsx';
+import './hero.css';
 
 const STEPS = [
-  [MessageSquareText, 'You tell us your idea', 'A short form, about 2 minutes'],
-  [PenTool, 'We design it', 'You approve the look first'],
-  [CodeXml, 'We build it', 'Preview links along the way'],
-  [Rocket, 'It goes live', 'On your domain, and we stay around'],
+  ['01', 'You tell us your idea', 'A short form, about 2 minutes'],
+  ['02', 'We design it', 'You approve the look first'],
+  ['03', 'We build it', 'Preview links along the way'],
+  ['04', 'It goes live', 'On your domain, and we stay around'],
 ];
 
-// lights each step in turn so a first-time visitor reads "idea → design → build → live" at a glance
-function Flow() {
-  const [cur, setCur] = useState(0);
-  useEffect(() => {
-    if (reduce) return;
-    const id = setInterval(() => setCur(c => (c + 1) % STEPS.length), 1800);
-    return () => clearInterval(id);
-  }, []);
-  return (
-    <ol className="flow">
-      {STEPS.map(([I, title, sub], i) => (
-        <li key={title} className={reduce ? 'done' : i === cur ? 'on' : i < cur ? 'done' : ''}>
-          <span className="fi" aria-hidden="true"><I /></span><div><b>{title}</b><small>{sub}</small></div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
+// pointer-driven 3D tilt with layered depth (after Aceternity's 3D card).
+// Touch devices get a slow automatic sway instead (CSS); reduced motion gets a still pose.
 export default function Hero() {
-  const canvas = useRef(null);
-  useLayoutEffect(() => initSwarm(canvas.current), []);
-
+  const body = useRef(null);
+  const move = e => {
+    if (reduce || e.pointerType === 'touch') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    body.current.style.setProperty('--ry', `${x * 26}deg`);
+    body.current.style.setProperty('--rx', `${-y * 18}deg`);
+  };
   return (
-    <header className="hero">
-      <canvas id="swarm" ref={canvas} aria-hidden="true"></canvas>
+    <header className="hero hv" onPointerMove={move}>
       <div className="wrap">
         <div className="hero-grid">
           <div>
@@ -55,17 +41,20 @@ export default function Hero() {
               <span>Direct line to the devs</span>
             </div>
           </div>
-
           <div>
-            <div className="stack">
-              <div className="win blue studio">
+            <div className="tilt"><div className="tilt-body" ref={body}>
+              <div className="tilt-plate" aria-hidden="true"></div>
+              <div className="win blue tilt-win">
                 <WinBar title="STUDIO.EXE" />
                 <div className="win-body">
                   <h2 className="ind">Your site in 4 steps</h2>
-                  <Flow />
+                  <ol className="hv-steps">{STEPS.map(([n, t, s]) => <li key={n}><b>{n}</b><div><strong>{t}</strong><small>{s}</small></div></li>)}</ol>
                 </div>
               </div>
-            </div>
+              <span className="tilt-chip c1" aria-hidden="true">idea</span>
+              <span className="tilt-chip c2" aria-hidden="true">design</span>
+              <span className="tilt-chip c3" aria-hidden="true">live</span>
+            </div></div>
             <p className="script mt-[18px] text-right text-[1.6rem] text-venice">no middlemen, just us</p>
           </div>
         </div>
