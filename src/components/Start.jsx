@@ -99,6 +99,7 @@ function ContactCard() {
         <a className="line" href="#start"><FileText />Or send the requirements form</a>
         <button type="button" className="btn alt sm" onClick={copy} aria-live="polite">{copied ? 'Copied' : 'Copy email'}</button>
       </div>
+      {D.hours && <p data-info>{D.hours}</p>}
       <button type="button" className="bcard-hint" tabIndex={f} aria-pressed={flipped} onClick={() => setFlipped(x => !x)}>
         {flipped ? 'Tap the card to turn it back.' : 'Tap the card to turn it over.'}
       </button>
