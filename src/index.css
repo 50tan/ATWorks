@@ -210,6 +210,35 @@
   .acc .win-body { padding-top: 0; }
   .faq-list { display: grid; gap: 16px; max-width: 820px; }
 
+  /* record-style timeline (What's included, Pricing): label column, rail, entries */
+  .tl { list-style: none; position: relative; padding-left: 2rem; margin-bottom: 32px; }
+  .tl::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 24px; border-left: 3px dashed var(--rock); }
+  .tl::after { content: ""; position: absolute; left: 8px; top: 8px; bottom: 24px; border-left: 3px solid var(--venice); transform-origin: top; }
+  .entry { position: relative; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1rem 2rem; padding-bottom: 3rem; }
+  .entry::before { content: ""; position: absolute; left: -2rem; top: 6px; width: 19px; height: 19px; border-radius: 50%;
+                   background: var(--merino); border: 3px solid var(--venice); z-index: 1; }
+  .when { font: 400 2rem/1.1 "Bebas Neue"; letter-spacing: .05em; color: var(--venice); }
+  .when small { display: block; font: 600 .95rem/1.4 "Barlow"; letter-spacing: 0; }
+  .entry h3 { font: 400 2rem/1.05 "Bebas Neue"; letter-spacing: .04em; }
+  .entry .sub { margin: 4px 0 10px; max-width: 60ch; }
+  .entry ul, .terms { padding-left: 1.2em; }
+  .tier .win-body > * + * { margin-top: 12px; }
+  .tier .btn { display: table; }
+  .badge { display: inline-block; font: 400 1.05rem "Bebas Neue"; letter-spacing: .08em; padding: 3px 14px; border-radius: 999px;
+           background: var(--venice); color: var(--merino); }
+  html.glass .tier.best { border: 3px solid var(--venice); }
+  .terms { max-width: 70ch; margin-top: 12px; }
+  /* where the browser supports it, the rail fills and entries brighten with scroll */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tl::after { animation: tl-fill linear both; animation-timeline: view(); animation-range: entry 10% cover 60%; }
+      .entry > * { animation: tl-lit linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    }
+  }
+  @keyframes tl-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes tl-lit { from { opacity: .35; } to { opacity: 1; } }
+  @media (max-width: 640px) { .entry { grid-template-columns: minmax(0, 1fr); } }
+
   /* plain pages: privacy, terms, 404 */
   .legal { max-width: 820px; padding-top: 40px; padding-bottom: 40px; }
   .legal > p { margin-bottom: 20px; font-size: 2rem; }

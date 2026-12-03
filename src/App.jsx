@@ -5,6 +5,7 @@ import { reduce } from './lib/util.js';
 import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
 import Services from './components/Services.jsx';
+import Pricing from './components/Pricing.jsx';
 import Included from './components/Included.jsx';
 import Work from './components/Work.jsx';
 import Testimonials from './components/Testimonials.jsx';
@@ -18,6 +19,7 @@ import ProjectDialog from './components/ProjectDialog.jsx';
 export default function App() {
   const [project, setProject] = useState(null);
   const [toast, setToast] = useState('');
+  const [plan, setPlan] = useState('');   // pricing tier picked, shown in the form
 
   // hash routes: #work/<slug> opens the dialog, #thanks shows the toast
   useEffect(() => {
@@ -63,11 +65,12 @@ export default function App() {
         <Services />
         <Included />
         <Work />
+        <Pricing onPick={setPlan} />
         <CtaBanner />
         <Testimonials />
         <How />
         <Faq />
-        <Start />
+        <Start plan={plan} onPlanChange={setPlan} />
       </main>
       <Footer />
       <ProjectDialog project={project} onClose={() => setProject(null)} />

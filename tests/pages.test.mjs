@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const page = p => readFileSync(new URL('../dist/' + p, import.meta.url), 'utf8');
 
@@ -25,3 +25,12 @@ test('seo files and structured data', () => {
   const ld = JSON.parse(page('index.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.deepEqual(ld, { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'ATWorks', url: 'https://atworks.co.in/', email: 'atworks101@gmail.com' });
 });
+
+test('no em dashes in site text', () => {
+  const src = ['data.js', ...readdirSync(new URL('../src/components/', import.meta.url)).map(f => 'components/' + f)]
+    .map(f => ['src/' + f, readFileSync(new URL('../src/' + f, import.meta.url), 'utf8')]);
+  const html = ['index.html', 'privacy/index.html', 'terms/index.html', '404.html'].map(p => [p, page(p)]);
+  for (const [name, text] of [...src, ...html]) assert.doesNotMatch(text, /\u2014|&mdash;|\\u2014/, name);
+});
+
+test('privacy lists the plan', () => assert.match(page('privacy/index.html'), /services, plan, budget and timeline/));

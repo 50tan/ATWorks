@@ -8,22 +8,38 @@ globalThis.matchMedia ??= () => ({ matches: false });
 globalThis.location ??= { origin: 'http://localhost', pathname: '/' };   // Start.jsx reads it while rendering
 
 // a fresh server per call, so data overrides apply before the component module is evaluated
-async function render(path, data = {}) {
+async function load(path) {
+  const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'silent' });
+  try { return [await server.ssrLoadModule(path), (await server.ssrLoadModule('/src/data.js')).default]; }
+  finally { await server.close(); }
+}
+
+// walks a React element tree, so a click handler can be called without a DOM
+const findAll = (node, match) => Array.isArray(node) ? node.flatMap(n => findAll(n, match))
+  : node?.props ? [...(match(node) ? [node] : []), ...findAll(node.props.children, match)] : [];
+
+async function render(path, data = {}, props = {}) {
   const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'silent' });
   try {
     Object.assign((await server.ssrLoadModule('/src/data.js')).default, data);
-    return renderToStaticMarkup(createElement((await server.ssrLoadModule(path)).default));
+    return renderToStaticMarkup(createElement((await server.ssrLoadModule(path)).default, props));
   } finally { await server.close(); }
 }
 
-test('included: lists items, skips services without any', async () => {
+test('included: record entries with items, skips services without any', async () => {
   const html = await render('/src/components/Included.jsx', { services: [
-    { id: 'a', title: 'Has Items', includes: ['First thing'] },
-    { id: 'b', title: 'Empty List', includes: [] },
-    { id: 'c', title: 'No Field' },
+    { id: 'a', group: 'Websites', title: 'Has Items', text: 'About it', includes: ['First thing'] },
+    { id: 'b', group: 'Apps', title: 'Empty List', includes: [] },
+    { id: 'c', group: 'Apps', title: 'No Field' },
   ] });
-  assert.match(html, /<details[^>]*>.*Has Items.*First thing/s);
-  assert.doesNotMatch(html, /Empty List|No Field/);
+  assert.match(html, /<ol class="tl">.*Websites.*Has Items.*About it.*First thing/s);
+  assert.doesNotMatch(html, /Empty List|No Field|>Apps</);
+  assert.match(html, /aria-pressed="true"[^>]*>All</);
+});
+
+test('included: every real service has a group', async () => {
+  const [, D] = await load('/src/data.js');
+  assert.deepEqual([...new Set(D.services.map(s => s.group))], ['Websites', 'Apps', 'After launch']);
 });
 
 test('included: renders nothing when no service has items', async () => {
@@ -67,5 +83,42 @@ test('location and hours: shown only when set', async () => {
 
 test('footer: legal and section links', async () => {
   const html = await render('/src/components/Footer.jsx');
-  for (const href of ['#services', '#work', '#how', '#faq', '#start', '/privacy/', '/terms/']) assert.ok(html.includes(`href="${href}"`), href);
+  for (const href of ['#services', '#work', '#pricing', '#how', '#faq', '#start', '/privacy/', '/terms/']) assert.ok(html.includes(`href="${href}"`), href);
+});
+
+test('pricing: agreed figures, one recommended tier, add-on and terms', async () => {
+  const html = await render('/src/components/Pricing.jsx');
+  for (const text of ['₹6,000', '₹12,000', '₹22,000', 'from ₹30,000', '₹60,000', '₹1,000', '₹2,000', 'up to 3 hours per month',
+    '50% advance', '2 revision rounds', 'domain, hosting and paid APIs', 'first 3 clients', 'Quoted after written scope'])
+    assert.ok(html.includes(text), text);
+  assert.equal(html.match(/>Recommended</g).length, 1);
+});
+
+test('pricing: each button passes its own tier', async () => {
+  const [{ default: Pricing }] = await load('/src/components/Pricing.jsx');
+  const picked = [];
+  const buttons = findAll(Pricing({ onPick: v => picked.push(v) }), n => n.props['data-plan']);
+  assert.deepEqual(buttons.map(b => [b.props['data-plan'], b.props.href]), [['portfolio', '#start'], ['business', '#start'], ['webapp', '#start']]);
+  buttons.forEach(b => b.props.onClick());
+  assert.deepEqual(picked, ['Portfolio / Landing Page', 'Business Website', 'Web App']);
+});
+
+test('form: shows the picked plan as selected', async () => {
+  for (const plan of ['Portfolio / Landing Page', 'Business Website', 'Web App']) {
+    const html = await render('/src/components/Start.jsx', {}, { plan });
+    assert.match(html, new RegExp(`<option value="${plan}" selected="">`), plan);
+  }
+  assert.match(await render('/src/components/Start.jsx'), /<option value="" selected="">Not sure yet<\/option>/);
+});
+
+test('form: the plan reaches the email body', async () => {
+  const [{ mailBody }] = await load('/src/components/Start.jsx');
+  const form = new FormData();
+  form.set('plan', 'Web App');
+  assert.match(mailBody(form), /^Plan: Web App$/m);
+});
+
+test('faq: cost answer follows the configured price', async () => {
+  const [, D] = await load('/src/data.js');
+  assert.ok(D.faq.find(f => f.q === 'How much does it cost?').a.includes(D.pricing.tiers[0].launch));
 });

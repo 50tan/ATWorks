@@ -4,12 +4,14 @@ import D from '../data.js';
 import WinBar from './Window.jsx';
 
 export const waUrl = D.whatsapp ? 'https://wa.me/' + D.whatsapp.replace(/\D/g, '') : '';
-const FIELDS = ['name', 'email', 'phone', 'business', 'services', 'budget', 'timeline', 'message', 'references'];
+const FIELDS = ['name', 'email', 'phone', 'business', 'services', 'plan', 'budget', 'timeline', 'message', 'references'];
 const label = 'grid gap-1 font-semibold';
 const row2 = 'grid grid-cols-[1fr_1fr] gap-3.5 max-[521px]:grid-cols-[1fr]';
 
+export const mailBody = f => FIELDS.map(k => `${k[0].toUpperCase() + k.slice(1)}: ${f.get(k) || '-'}`).join('\n');
+
 // requirements form: FormSubmit when contactEmail is set, else opens the visitor's email app
-function RequirementsForm() {
+function RequirementsForm({ plan, onPlanChange }) {
   const [error, setError] = useState('');
 
   function submit(e) {
@@ -21,7 +23,7 @@ function RequirementsForm() {
     setError('');
     if (D.contactEmail) return;                       // normal POST to FormSubmit
     e.preventDefault();
-    const f = new FormData(form), body = FIELDS.map(k => `${k[0].toUpperCase() + k.slice(1)}: ${f.get(k) || '-'}`).join('\n');
+    const f = new FormData(form), body = mailBody(f);
     location.href = `mailto:${D.publicEmail}?subject=${encodeURIComponent('Project request from ' + f.get('name'))}&body=${encodeURIComponent(body)}`;
   }
 
@@ -48,6 +50,12 @@ function RequirementsForm() {
         <label className={label}><span>Phone / WhatsApp <small>(optional)</small></span><input name="phone" type="tel" autoComplete="tel" /></label>
         <label className={label}><span>Business / project <small>(optional)</small></span><input name="business" autoComplete="organization" /></label>
       </div>
+      <label className={label}>Plan
+        <select name="plan" value={plan} onChange={e => onPlanChange?.(e.target.value)}>
+          <option value="">Not sure yet</option>
+          {D.pricing.tiers.map(t => <option key={t.id} value={t.name}>{t.name}</option>)}
+        </select>
+      </label>
       <div className={row2}>
         <label className={label}>Budget <select name="budget">{D.budgets.map(b => <option key={b}>{b}</option>)}</select></label>
         <label className={label}>Timeline <select name="timeline">{D.timelines.map(t => <option key={t}>{t}</option>)}</select></label>
@@ -60,7 +68,7 @@ function RequirementsForm() {
   );
 }
 
-export default function Start() {
+export default function Start({ plan = '', onPlanChange }) {
   return (
     <section id="start" style={{ paddingTop: 0 }}>
       <div className="wrap">
@@ -69,7 +77,7 @@ export default function Start() {
         <div className="grid grid-cols-[1.4fr_1fr] items-start gap-9 max-[861px]:grid-cols-[1fr]">
           <div className="win req reveal">
             <WinBar title="REQUIREMENTS.TXT" />
-            <div className="win-body"><RequirementsForm /></div>
+            <div className="win-body"><RequirementsForm plan={plan} onPlanChange={onPlanChange} /></div>
           </div>
 
           <div className="win blue contact reveal">
