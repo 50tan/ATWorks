@@ -27,7 +27,7 @@ test('seo files and structured data', () => {
 });
 
 test('no em dashes in site text', () => {
-  const src = ['data.js', ...readdirSync(new URL('../src/components/', import.meta.url)).map(f => 'components/' + f)]
+  const src = ['data.js', ...readdirSync(new URL('../src/components/', import.meta.url), { recursive: true }).filter(f => /\.jsx?$/.test(f)).map(f => 'components/' + f.replaceAll(String.fromCharCode(92), '/'))]
     .map(f => ['src/' + f, readFileSync(new URL('../src/' + f, import.meta.url), 'utf8')]);
   const html = ['index.html', 'privacy/index.html', 'terms/index.html', '404.html'].map(p => [p, page(p)]);
   for (const [name, text] of [...src, ...html]) assert.doesNotMatch(text, /\u2014|&mdash;|\\u2014/, name);
