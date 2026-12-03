@@ -1,0 +1,19 @@
+# Cloudflare Pages reads this from the build output. vercel.json carries the same values for Vercel; change both together.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; form-action https://formsubmit.co; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/contact.vcf
+  Cache-Control: public, max-age=3600
+/contact-qr.svg
+  Cache-Control: public, max-age=3600
+/robots.txt
+  Cache-Control: public, max-age=3600
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+/og.png
+  Cache-Control: public, max-age=3600
