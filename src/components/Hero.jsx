@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowDown, CodeXml, MessageSquareText, PenTool, Rocket } from 'lucide-react';
+import { CodeXml, MessageSquareText, PenTool, Rocket } from 'lucide-react';
 import D from '../data.js';
 import initSwarm from '../lib/swarm.js';
 import { plural, reduce } from '../lib/util.js';
@@ -66,7 +66,7 @@ export default function Hero() {
                 </div>
               </div>
             </div>
-            <p className="script mt-[18px] text-right text-[1.6rem] text-venice">no middlemen, just us <ArrowDown /></p>
+            <p className="script mt-[18px] text-right text-[1.6rem] text-venice">no middlemen, just us</p>
           </div>
         </div>
       </div>
