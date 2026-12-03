@@ -26,6 +26,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+  html, main { overflow-x: clip; }   /* unrevealed 3D .reveal cards widen the page; mobile browsers then zoom out to fit */
   body { font-family: "Barlow", sans-serif; background: var(--merino); color: var(--ink); line-height: 1.55; overflow-x: clip; /* 3D transforms widen scroll area */ }
   a { color: inherit; }
   img { max-width: 100%; display: block; }
@@ -176,7 +177,7 @@
   .contact a.line:hover { text-decoration: underline; }
   .contact .big { font-size: 2.4rem; color: var(--merino); line-height: 1.1; }
   .bcard { perspective: 1000px; display: grid; gap: 14px; }
-  .bcard-flip { position: relative; width: 100%; aspect-ratio: 7 / 4; min-height: 250px; cursor: pointer;
+  .bcard-flip { position: relative; width: 100%; min-height: 250px; cursor: pointer;
     transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
   .bcard.flipped .bcard-flip { transform: rotateY(180deg); }
   .bcard-face { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 18px 22px;
@@ -184,7 +185,7 @@
     backface-visibility: hidden; }
   .bcard-face.back { transform: rotateY(180deg); grid-auto-flow: column; justify-content: center; align-content: center; gap: 18px; }
   .bc-qr { width: 120px; height: 120px; border-radius: 4px; }
-  .bc-save { display: grid; gap: 8px; }
+  .bc-save { display: grid; gap: 8px; min-width: 0; }
   .bc-save .bc-big.sm, .bc-save .bc-role { text-align: left; }
   .bc-big.sm { font-size: 1.5rem; }
   .bc-links { display: grid; gap: 10px; justify-items: start; }

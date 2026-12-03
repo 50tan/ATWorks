@@ -114,7 +114,7 @@ export default function Start({ plan = '', onPlanChange }) {
       <div className="wrap">
         <p className="script reveal text-[2rem] text-venice">Let's build something</p>
         <h2 className="ind reveal">Send Your Requirements</h2>
-        <div className="grid grid-cols-[1.4fr_1fr] items-start gap-9 max-[861px]:grid-cols-[1fr]">
+        <div className="grid grid-cols-[1.4fr_1fr] items-start gap-9 max-[861px]:grid-cols-[minmax(0,1fr)]">
           <div className="win req reveal">
             <WinBar title="REQUIREMENTS.TXT" />
             <div className="win-body"><RequirementsForm plan={plan} onPlanChange={onPlanChange} /></div>
