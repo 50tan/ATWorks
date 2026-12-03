@@ -1,5 +1,6 @@
-import { useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import D from '../data.js';
+import initSwarm from '../lib/swarm.js';
 import { plural, reduce } from '../lib/util.js';
 import WinBar from './Window.jsx';
 import './hero.css';
@@ -14,7 +15,8 @@ const STEPS = [
 // pointer-driven 3D tilt with layered depth (after Aceternity's 3D card).
 // Touch devices get a slow automatic sway instead (CSS); reduced motion gets a still pose.
 export default function Hero() {
-  const body = useRef(null);
+  const body = useRef(null), canvas = useRef(null);
+  useLayoutEffect(() => initSwarm(canvas.current), []);
   const move = e => {
     if (reduce || e.pointerType === 'touch') return;
     const r = e.currentTarget.getBoundingClientRect();
@@ -24,6 +26,7 @@ export default function Hero() {
   };
   return (
     <header className="hero hv" onPointerMove={move}>
+      <canvas id="swarm" ref={canvas} aria-hidden="true"></canvas>
       <div className="wrap">
         <div className="hero-grid">
           <div>

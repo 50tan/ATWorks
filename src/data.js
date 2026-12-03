@@ -67,7 +67,7 @@ export default {
       title: "ATWorks Studio Site",
       year: 2026,
       tags: ["Landing Page", "Animation"],
-      summary: "This website: a studio portal with a 3D tilt hero, 3D cards and a requirements form.",
+      summary: "This website: a studio portal with a live particle swarm, 3D cards and a requirements form.",
       details: "Built with React and Tailwind CSS, bundled with Vite into a fast static site. Content comes from a single data file, so new projects appear without touching the layout.",
       stack: ["React", "Tailwind CSS", "JavaScript", "Vercel"],
       link: "https://atworks.co.in",
