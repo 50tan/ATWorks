@@ -295,9 +295,9 @@
                --glass-blur: blur(16px) saturate(160%); --glass-shadow: 0 10px 30px rgba(15,61,86,.16), inset 0 1px 0 rgba(255,255,255,.85); }
   /* glass needs colour behind it: soft fixed blobs in the brand blues */
   html.glass body { background:
-      radial-gradient(38vmax 38vmax at 8% 18%, rgba(132,179,206,.6), transparent 70%),
-      radial-gradient(32vmax 32vmax at 92% 42%, rgba(22,88,123,.28), transparent 70%),
-      radial-gradient(42vmax 42vmax at 28% 88%, rgba(132,179,206,.5), transparent 70%),
+      radial-gradient(38vmax 38vmax at 8% 18%, rgba(132,179,206,.3), transparent 70%),
+      radial-gradient(32vmax 32vmax at 92% 42%, rgba(22,88,123,.08), transparent 70%),
+      radial-gradient(42vmax 42vmax at 28% 88%, rgba(132,179,206,.25), transparent 70%),
       radial-gradient(30vmax 30vmax at 75% 95%, rgba(245,184,61,.16), transparent 70%), var(--merino);
     background-attachment: fixed; }
   html.glass .win { background: var(--glass); border: 1.5px solid var(--glass-edge); border-radius: 18px; overflow: hidden;
