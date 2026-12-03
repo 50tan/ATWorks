@@ -38,6 +38,7 @@ export default {
   pricing,
 
   contactEmail: "",
+  siteUrl: "https://atworks.co.in",   // used in the contact vCard/QR
   publicEmail: "atworks101@gmail.com",
   whatsapp: "917799770617",
   // shown in the contact window and footer; leave "" to hide

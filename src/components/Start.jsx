@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileText, Mail, MessageCircle } from 'lucide-react';
+import { Download, FileText, Mail, MessageCircle } from 'lucide-react';
 import D from '../data.js';
 import WinBar from './Window.jsx';
 
@@ -85,11 +85,19 @@ function ContactCard() {
           <div className="bc-bot"><span>{D.location}</span><span>{D.publicEmail}</span></div>
         </div>
         <div className="bcard-face back" aria-hidden={!flipped}>
-          <a className="line" tabIndex={t} href={`mailto:${D.publicEmail}`}><Mail />{D.publicEmail}</a>
-          {waUrl && <a className="line" tabIndex={t} href={waUrl} target="_blank" rel="noopener"><MessageCircle />Chat on WhatsApp</a>}
-          <a className="line" tabIndex={t} href="#start"><FileText />Or send the requirements form</a>
-          <button type="button" className="btn alt sm" tabIndex={t} onClick={copy} aria-live="polite">{copied ? 'Copied' : 'Copy email'}</button>
+          <img className="bc-qr" src="/contact-qr.svg" alt="QR code that saves the ATWorks contact" width="120" height="120" />
+          <div className="bc-save">
+            <p className="bc-big sm">Scan to save our contact.</p>
+            <p className="bc-role">ATWorks · {D.publicEmail}</p>
+            <a className="line" tabIndex={t} href="/contact.vcf" download="ATWorks.vcf"><Download />Download .vcf</a>
+          </div>
         </div>
+      </div>
+      <div className="bc-links">
+        <a className="line" href={`mailto:${D.publicEmail}`}><Mail />{D.publicEmail}</a>
+        {waUrl && <a className="line" href={waUrl} target="_blank" rel="noopener"><MessageCircle />Chat on WhatsApp</a>}
+        <a className="line" href="#start"><FileText />Or send the requirements form</a>
+        <button type="button" className="btn alt sm" onClick={copy} aria-live="polite">{copied ? 'Copied' : 'Copy email'}</button>
       </div>
       <button type="button" className="bcard-hint" tabIndex={f} aria-pressed={flipped} onClick={() => setFlipped(x => !x)}>
         {flipped ? 'Tap the card to turn it back.' : 'Tap the card to turn it over.'}

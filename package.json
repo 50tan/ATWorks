@@ -7,10 +7,12 @@
     "node": ">=20.19"
   },
   "scripts": {
+    "predev": "node scripts/contact-assets.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/contact-assets.mjs",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vite build && node --test tests/sections.test.mjs tests/pages.test.mjs",
+    "test": "npm run prebuild && vite build && node --test tests/sections.test.mjs tests/pages.test.mjs",
     "lint": "eslint ."
   },
   "dependencies": {
@@ -25,6 +27,7 @@
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
+    "qrcode": "^1.5.4",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.1"
   }

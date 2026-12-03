@@ -182,12 +182,18 @@
   .bcard-face { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 18px 22px;
     background: linear-gradient(135deg, #f4f4f2, #e2e2df); color: #1c1c1c; border-radius: 6px; box-shadow: 0 14px 30px rgba(0,0,0,.28);
     backface-visibility: hidden; }
-  .bcard-face.back { transform: rotateY(180deg); justify-items: start; cursor: default; }
+  .bcard-face.back { transform: rotateY(180deg); grid-auto-flow: column; justify-content: center; align-content: center; gap: 18px; }
+  .bc-qr { width: 120px; height: 120px; border-radius: 4px; }
+  .bc-save { display: grid; gap: 8px; }
+  .bc-save .bc-big.sm, .bc-save .bc-role { text-align: left; }
+  .bc-big.sm { font-size: 1.5rem; }
+  .bc-links { display: grid; gap: 10px; justify-items: start; }
   .bc-top, .bc-bot { position: absolute; left: 22px; right: 22px; display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; font-family: Georgia, serif; }
   .bc-top { top: 16px; } .bc-bot { bottom: 16px; }
   .bc-big { font-size: 2.4rem; line-height: 1.1; color: var(--venice); text-align: center; }
   .bc-role { font-family: Georgia, serif; font-style: italic; font-size: .9rem; text-align: center; }
   .bcard a.line { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.05rem; text-decoration: none; color: #1c1c1c; }
+  .bc-links a.line { color: var(--venice); }
   .bcard a.line:hover { text-decoration: underline; }
   .bcard .lucide { width: 1.4em; height: 1.4em; }
   .bcard-hint { all: unset; justify-self: center; cursor: pointer; font-size: .85rem; color: var(--venice); }
