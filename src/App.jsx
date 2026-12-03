@@ -1,0 +1,75 @@
+import { useEffect, useState } from 'react';
+import { MessageCircle, Phone } from 'lucide-react';
+import D from './data.js';
+import { reduce } from './lib/util.js';
+import Hero from './components/Hero.jsx';
+import Services from './components/Services.jsx';
+import Work from './components/Work.jsx';
+import How from './components/How.jsx';
+import Start, { waUrl } from './components/Start.jsx';
+import ProjectDialog from './components/ProjectDialog.jsx';
+
+export default function App() {
+  const [project, setProject] = useState(null);
+  const [toast, setToast] = useState('');
+
+  // hash routes: #work/<slug> opens the dialog, #thanks shows the toast
+  useEffect(() => {
+    const route = () => {
+      const h = decodeURIComponent(location.hash);
+      if (h.startsWith('#work/')) {
+        const p = D.projects.find(x => x.slug === h.slice(6));
+        if (p) setProject(p);
+      }
+      if (h === '#thanks') {
+        setToast('Thanks! We got your requirements and will get back to you soon.');
+        history.replaceState(null, '', location.pathname);
+      }
+    };
+    route();
+    // sections don't exist until React renders, so a plain #start / #work link needs scrolling by hand
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    addEventListener('hashchange', route);
+    return () => removeEventListener('hashchange', route);
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const id = setTimeout(() => setToast(''), 5000);
+    return () => clearTimeout(id);
+  }, [toast]);
+
+  // reveal on scroll
+  useEffect(() => {
+    if (reduce) return;
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <>
+      <Hero />
+      <main>
+        <Services />
+        <Work />
+        <How />
+        <Start />
+      </main>
+      <footer>
+        <div className="wrap flex flex-wrap items-center justify-between gap-3 font-medium">
+          <span className="script" style={{ fontSize: '1.6rem' }}>ATWorks</span><span>© {new Date().getFullYear()} ATWorks</span>
+        </div>
+      </footer>
+      <ProjectDialog project={project} onClose={() => setProject(null)} />
+      {waUrl && (
+        <a className="wa" href={waUrl} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+          <MessageCircle className="lucide-message-circle" /><Phone className="lucide-phone" />
+        </a>
+      )}
+      <div className="toast" role="status" style={{ display: toast ? 'block' : 'none' }}>{toast}</div>
+    </>
+  );
+}

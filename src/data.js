@@ -1,19 +1,19 @@
 /*
-  ATWorks site content. Edit this file to update the website; index.html renders everything from it.
+  ATWorks site content. Edit this file to update the website; the React components render everything from it.
 
   - contactEmail: where requirement forms go. Until you set it, the form opens the visitor's email app instead.
     After setting it, the first form submission triggers a one-time activation email from FormSubmit.
   - whatsapp: digits only with country code (e.g. "919876543210"), or "" to hide the WhatsApp button.
   - projects: newest first. "slug" becomes the shareable link (atworks.co.in/#work/<slug>).
-    "image" is optional: a path like "img/bulkaroma.png" (put the file next to index.html) or a full URL.
+    "image" is optional: a path like "img/bulkaroma.png" (put the file in public/img/) or a full URL.
 */
-window.ATWORKS = {
+export default {
   contactEmail: "",
   publicEmail: "atworks101@gmail.com",
   whatsapp: "917799770617",
 
   services: [
-    // exe: the card's title-bar label. icon: any Lucide icon name, see https://lucide.dev/icons
+    // exe: the card's title-bar label. icon: a Lucide icon name; a new one also needs adding to src/components/Icon.jsx
     { id: "landing",   exe: "LANDING.EXE",  icon: "rocket",           title: "Landing Pages",      text: "A fast single page that explains what you do and turns visitors into enquiries." },
     { id: "business",  exe: "BUSINESS.EXE", icon: "store",            title: "Business Websites",  text: "Multi-page sites for shops, clinics, cafés and startups, built to look right on every phone." },
     { id: "portfolio", exe: "FOLIO.EXE",    icon: "palette",          title: "Portfolios",         text: "Show off your work, whether you are a photographer, artist, student or professional." },
@@ -29,8 +29,8 @@ window.ATWORKS = {
       year: 2026,
       tags: ["Landing Page", "Animation"],
       summary: "This website: a studio portal with a live particle swarm, 3D cards and a requirements form.",
-      details: "Built from scratch in plain HTML, CSS and JavaScript, with no framework, so it loads instantly. Content comes from a single data file, so new projects appear without touching the layout.",
-      stack: ["HTML", "CSS", "JavaScript", "Vercel"],
+      details: "Built with React and Tailwind CSS, bundled with Vite into a fast static site. Content comes from a single data file, so new projects appear without touching the layout.",
+      stack: ["React", "Tailwind CSS", "JavaScript", "Vercel"],
       link: "https://atworks.co.in",
       image: ""
     }

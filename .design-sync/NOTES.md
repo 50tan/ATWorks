@@ -11,4 +11,4 @@
 
 ## Re-sync risks
 - Any new text-bearing component class needs the body font, or it renders in serif outside `AtworksRoot`.
-- The site (`index.html`) does not use `@atworks/ui`; the library mirrors its look. Keep both in step by hand.
+- The site (`src/`) does not use `@atworks/ui`; the library mirrors its look. Keep both in step by hand.

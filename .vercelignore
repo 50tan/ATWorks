@@ -1,4 +1,4 @@
-# only index.html, data.js (and img/ if added) are the live site; keep design tooling off atworks.co.in
+# the live site is built from index.html, src/ and public/; keep design tooling off atworks.co.in
 ui
 .ds-sync
 .design-sync
