@@ -77,14 +77,14 @@ function ContactCard() {
   return (
     <div className="reveal">{/* static className: React must not overwrite the 'in' class the reveal observer adds */}
     <div className={'bcard' + (flipped ? ' flipped' : '')}>
-      <div className="bcard-flip" onClick={() => setFlipped(x => !x)}>
+      <div className="bcard-flip" onClick={e => { if (!e.target.closest('a,button')) setFlipped(x => !x); }}>
         <div className="bcard-face front" aria-hidden={flipped}>
           <div className="bc-top"><span>CONTACT.TXT</span>{D.whatsapp && <span>+{D.whatsapp}</span>}</div>
           <p className="script bc-big">Rather just talk?</p>
           <p className="bc-role">You'll be talking to the people who write the code.</p>
           <div className="bc-bot"><span>{D.location}</span><span>{D.publicEmail}</span></div>
         </div>
-        <div className="bcard-face back" aria-hidden={!flipped} onClick={e => e.stopPropagation()}>
+        <div className="bcard-face back" aria-hidden={!flipped}>
           <a className="line" tabIndex={t} href={`mailto:${D.publicEmail}`}><Mail />{D.publicEmail}</a>
           {waUrl && <a className="line" tabIndex={t} href={waUrl} target="_blank" rel="noopener"><MessageCircle />Chat on WhatsApp</a>}
           <a className="line" tabIndex={t} href="#start"><FileText />Or send the requirements form</a>
