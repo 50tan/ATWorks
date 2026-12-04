@@ -54,6 +54,14 @@ test('no-JS crawlers: static h1, services, prices and FAQ in the HTML, plus llms
   assert.ok(llms.includes(D.publicEmail));
 });
 
+test('loading screen: cover is in the HTML, no inline style (CSP), and has a no-JS way out', () => {
+  const html = page('index.html');
+  assert.match(html, /<div id="boot" aria-hidden="true"><canvas><\/canvas><\/div>/);
+  assert.doesNotMatch(html.slice(0, html.indexOf('</body>')), /<style|\sstyle="/);
+  assert.match(html, /<noscript><link rel="stylesheet" href="\/noscript\.css"><\/noscript>/);
+  assert.match(page('noscript.css'), /#boot\s*\{\s*display:\s*none/);
+});
+
 test('headers: Cloudflare _headers and vercel.json carry the same CSP and cache rules', () => {
   const csp = /Content-Security-Policy: (.+)/.exec(page('_headers'))[1];
   const vj = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));

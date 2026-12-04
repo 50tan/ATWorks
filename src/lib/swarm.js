@@ -1,9 +1,10 @@
-/* hero particles: ~20k grains form "AT", hold, then dissolve into a curl-noise flow field */
+/* ~20k grains. boot mode (the loading screen): form "AT" and hold until done() is called, then dissolve into a curl-noise flow field.
+   default mode (the hero background): flow field from the start. */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export default function initSwarm(cv) {
+export default function initSwarm(cv, { boot = false, onRelease } = {}) {
   const ctx = cv.getContext('2d'), hero = cv.parentElement;
-  let dead = false, vis = null, introTimer = 0;
+  let dead = false, vis = null, loaded = false, onScreen = false;
   const ac = new AbortController(), on = (el, ev, fn) => el.addEventListener(ev, fn, { signal: ac.signal, passive: true });
 
   // 2D simplex noise (after Stefan Gustavson), output roughly -1..1
@@ -28,10 +29,10 @@ export default function initSwarm(cv) {
   // palette: deep teal for ridges and the monogram, mist/cream for fast wisps; buckets 4-7 are the softened copies
   const RGB = ['12,60,84', '20,88,120', '232,243,248', '250,243,224'], ALPHA = [.62, .44, .34, .26], SIZE = [1.5, 1.3, 1.2, 1.2];
   const STYLE = [...ALPHA.map((a, i) => `rgba(${RGB[i]},${a})`), ...ALPHA.map((a, i) => `rgba(${RGB[i]},${a * .38})`)];
-  const CELL = 14, SPEED = 1.15, FORM = 1300, HOLD = 1800, BLEND = 1100;
+  const CELL = 14, SPEED = 1.15, FORM = 1300, HOLD = 500, BLEND = 1100;
 
   let W, H, VH, cols, rows, fx, fy, N = 0, px, py, vx, vy, tx, ty, tone, life, bucket, count = new Int32Array(8);
-  let soft = { x0: 0, y0: 0, x1: 0, y1: 0 }, atBox = null, mouse = null, running = false, raf = 0, last = 0, frame = 0, t0 = 0, tRelease = Infinity;
+  let soft = { x0: 0, y0: 0, x1: 0, y1: 0 }, mouse = null, running = false, raf = 0, last = 0, frame = 0, t0 = 0, tRelease = boot ? Infinity : -1e9;   // -1e9: already released
 
   function size() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -40,8 +41,9 @@ export default function initSwarm(cv) {
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1;
     fx = new Float32Array(cols * rows); fy = new Float32Array(cols * rows);
-    const r = hero.getBoundingClientRect(), b = hero.querySelector('.hero-grid > div').getBoundingClientRect();
-    soft = { x0: b.left - r.left - 24, y0: b.top - r.top - 24, x1: b.right - r.left + 24, y1: b.bottom - r.top + 24 };
+    const g = hero.querySelector('.hero-grid > div');   // the loading screen has no headline to keep readable
+    if (g) { const r = hero.getBoundingClientRect(), b = g.getBoundingClientRect();
+      soft = { x0: b.left - r.left - 24, y0: b.top - r.top - 24, x1: b.right - r.left + 24, y1: b.bottom - r.top + 24 }; }
   }
 
   function alloc() {
@@ -74,7 +76,6 @@ export default function initSwarm(cv) {
     if (!n) return 0;
     const ox = W / 2 - (x0 + x1) / 2, oy = VH / 2 - (y0 + y1) / 2;   // glyph metrics vary by font: centre on the real ink box
     for (let i = 0; i < N; i++) { const k = (Math.random() * n | 0) * 2; tx[i] = pts[k] + ox + Math.random() * 2; ty[i] = pts[k + 1] + oy + Math.random() * 2; }
-    atBox = { x0: x0 + ox - 30, y0: y0 + oy - 30, x1: x1 + ox + 30, y1: y1 + oy + 30 };
     return n;
   }
 
@@ -105,8 +106,8 @@ export default function initSwarm(cv) {
     if (!running) return;
     raf = requestAnimationFrame(step);
     const dt = Math.min(2.5, last ? (now - last) / 16.67 : 1); last = now;
-    if (!t0) { t0 = now; if (skip) tRelease = now; }
-    if (tRelease === Infinity && now - t0 > FORM + HOLD) setRelease(now);
+    if (!t0) t0 = now;
+    if (tRelease === Infinity && loaded && now - t0 > FORM + HOLD) setRelease(now);   // the AT is always fully formed before it lets go
     const w = tRelease === Infinity ? 1 : Math.max(0, 1 - (now - tRelease) / BLEND), fw = 1 - w;
     if (fw > 0 && (frame++ & 1) === 0) field(now);
     const mx = mouse && fw > 0 ? mouse.x : -1e9, my = mouse ? mouse.y : -1e9, R = 120, R2 = R * R;
@@ -139,16 +140,12 @@ export default function initSwarm(cv) {
   }
 
   const local = e => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  const inAT = p => atBox && p.x > atBox.x0 && p.x < atBox.x1 && p.y > atBox.y0 && p.y < atBox.y1;
-  function setRelease(now) { if (tRelease === Infinity) tRelease = now; hero.classList.remove('intro'); }
-  function release() { if (t0 && performance.now() - t0 > 500) setRelease(performance.now()); }
-  let skip = false, onScreen = false;
-  const releaseNow = () => { skip = true; hero.classList.remove('intro'); if (t0) setRelease(performance.now()); };
+  function setRelease(now) { if (tRelease === Infinity) { tRelease = now; onRelease?.(); } }
 
   function start() {
     if (dead) return;
     size(); alloc();
-    console.assert(sampleAT() > 500, 'AT glyph sampling produced too few points');
+    if (boot || reduce) console.assert(sampleAT() > 500, 'AT glyph sampling produced too few points');
     console.assert(Math.abs(noise(3.7, -1.2)) <= 1.2, 'noise out of range');
     if (reduce) {                                          // static monogram, no motion
       for (let i = 0; i < N; i++) { px[i] = tx[i]; py[i] = ty[i]; }
@@ -157,12 +154,10 @@ export default function initSwarm(cv) {
       draw(1);
       return;
     }
-    on(hero, 'pointermove', e => { mouse = local(e); if (inAT(mouse)) release(); });
+    on(hero, 'pointermove', e => { mouse = local(e); });
     on(hero, 'pointerleave', () => { mouse = null; });
-    // anyone who starts using the page skips the intro straight away
-    on(window, 'scroll', releaseNow); on(window, 'keydown', releaseNow); on(window, 'touchstart', releaseNow);
     on(hero, 'pointerdown', e => {
-      const p = local(e); release();
+      const p = local(e);
       for (let i = 0; i < N; i++) {                        // scatter burst; the flow field gathers them back up
         const dx = px[i] - p.x, dy = py[i] - p.y, d2 = dx * dx + dy * dy;
         if (d2 < 67600) { const d = Math.sqrt(d2) + .01, f = (1 - d / 260) * 10; vx[i] += dx / d * f; vy[i] += dy / d * f; }
@@ -180,12 +175,10 @@ export default function initSwarm(cv) {
     on(window, 'pagehide', () => { running = false; cancelAnimationFrame(raf); });
     on(window, 'pageshow', () => { if (onScreen && !running) { running = true; last = 0; raf = requestAnimationFrame(step); } });
   }
-  if (!reduce) { hero.classList.add('intro'); introTimer = setTimeout(() => hero.classList.remove('intro'), 6000); }   // never leave content dimmed
   // wait for Bebas Neue so the monogram matches the headline (falls back to Impact if the font fails)
   (document.fonts ? document.fonts.load('400 100px "Bebas Neue"').catch(() => {}) : Promise.resolve()).then(start);
 
-  return () => {
-    dead = true; running = false; cancelAnimationFrame(raf); clearTimeout(introTimer);
-    vis?.disconnect(); ac.abort(); hero.classList.remove('intro');
-  };
+  const stop = () => { dead = true; running = false; cancelAnimationFrame(raf); vis?.disconnect(); ac.abort(); };
+  stop.done = () => { loaded = true; };   // boot mode: the page has loaded, let the grains go once the AT has formed
+  return stop;
 }

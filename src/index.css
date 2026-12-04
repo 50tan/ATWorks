@@ -67,10 +67,15 @@
   .hero::before { content: ""; position: absolute; inset: auto 0 0 0; height: 38%;
           background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(22,88,123,.08) 22px 24px); }
   #swarm { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  /* loading screen: opaque until boot.js lets go. The background and canvas live in this file so CSP (style-src 'self') allows them.
+     Without JS, public/noscript.css hides it; if the script dies, the animation hides it after 10s. */
+  #boot { position: fixed; inset: 0; z-index: 100; background: var(--rock); animation: boot-fallback .01s 10s forwards;
+          transition: background .9s ease, opacity .7s ease 1.1s; }
+  #boot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #boot.leaving { background: transparent; opacity: 0; pointer-events: none; }
+  @keyframes boot-fallback { to { visibility: hidden; } }
   .hero > .wrap { position: relative; flex: 1; display: flex; flex-direction: column; width: 100%; }
   .hero-grid { flex: 1; align-content: center; }   /* hero fills the first screen; content sits in the middle of it */
-  .hero-grid { transition: opacity .9s ease; }
-  .hero.intro .hero-grid { opacity: .1; }   /* while the "AT" monogram is on screen */
   .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: start; padding-top: 30px; }
 
   /* sections */
