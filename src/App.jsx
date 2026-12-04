@@ -12,7 +12,6 @@ import Testimonials from './components/Testimonials.jsx';
 import Faq from './components/Faq.jsx';
 import How from './components/How.jsx';
 import Start, { waUrl } from './components/Start.jsx';
-import CtaBanner from './components/CtaBanner.jsx';
 import Footer from './components/Footer.jsx';
 import ProjectDialog from './components/ProjectDialog.jsx';
 
@@ -66,7 +65,6 @@ export default function App() {
         <Included />
         <Pricing onPick={setPlan} />
         <Work />
-        <CtaBanner />
         <Testimonials />
         <How />
         <Start plan={plan} onPlanChange={setPlan} />

@@ -65,8 +65,8 @@ test('faq: one details per entry', async () => {
   assert.match(html, /Q one\?.*A one\./s);
 });
 
-test('banner and footer: no WhatsApp when number is empty', async () => {
-  for (const p of ['/src/components/CtaBanner.jsx', '/src/components/Footer.jsx']) {
+test('footer: no WhatsApp when number is empty', async () => {
+  for (const p of ['/src/components/Footer.jsx']) {
     assert.match(await render(p, { whatsapp: '911234567890' }), /wa\.me\/911234567890/);
     assert.doesNotMatch(await render(p, { whatsapp: '' }), /wa\.me|WhatsApp/);
   }
