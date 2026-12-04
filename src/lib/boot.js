@@ -13,6 +13,6 @@ export const COVER_MS = 1000;   // a little longer than the .9s background fade 
 export const leave = () => { cover?.classList.add('leaving'); setTimeout(() => cover?.remove(), COVER_MS); };
 
 if (cover) {
-  setTimeout(() => cover.remove(), MAX_WAIT + 5000);   // last resort if the swarm never gets going
+  setTimeout(() => { cover.remove(); document.querySelector('.hero')?.classList.remove('booting'); }, MAX_WAIT + 5000);   // last resort if the swarm never gets going: show everything
   if (reduce) loaded.then(() => cover.remove());       // no animation: just lift the cover
 }

@@ -73,10 +73,14 @@
           transition: background .9s ease; }
   #swarm.booting, #swarm.lifted { z-index: 101; }   /* the swarm sits above the cover while it forms the AT and while the cover fades, then drops behind the hero's content */
   #swarm.booting { position: fixed; }
+  /* the hero's content stays hidden while the AT is the star, so the AT never clips behind it; swarm.js reveals it as the grains scatter.
+     The animation shows it anyway after 12s if the script dies. */
+  .hero.booting .hero-grid { opacity: 0; animation: boot-reveal .01s 12s forwards; }
+  @keyframes boot-reveal { to { opacity: 1; } }
   #boot.leaving { background: transparent; pointer-events: none; }
   @keyframes boot-fallback { to { visibility: hidden; } }
   .hero > .wrap { position: relative; flex: 1; display: flex; flex-direction: column; width: 100%; }
-  .hero-grid { flex: 1; align-content: center; }   /* hero fills the first screen; content sits in the middle of it */
+  .hero-grid { flex: 1; align-content: center; transition: opacity .9s ease; }   /* hero fills the first screen; content sits in the middle of it */
   .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: start; padding-top: 30px; }
 
   /* sections */

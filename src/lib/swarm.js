@@ -6,7 +6,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export default function initSwarm(cv) {
   const ctx = cv.getContext('2d'), hero = cv.parentElement;
   let dead = false, vis = null, ready = false, onScreen = false, booting = !!cover && !reduce;   // booting: the canvas is a fixed full-screen layer
-  if (booting) { cv.classList.add('booting'); loaded.then(() => { ready = true; }); }
+  if (booting) { cv.classList.add('booting'); hero.classList.add('booting'); loaded.then(() => { ready = true; }); }   // hero.booting hides the hero's content, so the AT never clips behind it
   const ac = new AbortController(), on = (el, ev, fn) => el.addEventListener(ev, fn, { signal: ac.signal, passive: true });
 
   // 2D simplex noise (after Stefan Gustavson), output roughly -1..1
@@ -92,10 +92,11 @@ export default function initSwarm(cv) {
     }
   }
 
-  function draw(fade) {
+  function draw(fade, alpha = 1) {
     ctx.globalCompositeOperation = 'destination-out';     // fade toward transparent so the hero gradient shows through
     ctx.fillStyle = `rgba(0,0,0,${fade})`; ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = alpha;                              // the cloud fades in instead of 20k grains appearing on one frame
     for (let b = 0; b < 8; b++) {
       if (!count[b]) continue;
       const sz = SIZE[b & 3], base = b * N;
@@ -103,6 +104,7 @@ export default function initSwarm(cv) {
       for (let j = 0; j < count[b]; j++) { const i = bucket[base + j]; ctx.rect(px[i], py[i], sz, sz); }
       ctx.fill();
     }
+    ctx.globalAlpha = 1;
   }
 
   function step(now) {
@@ -111,10 +113,10 @@ export default function initSwarm(cv) {
     const dt = Math.min(2.5, last ? (now - last) / 16.67 : 1); last = now;
     if (!t0) t0 = now;
     if (ready && now - t0 > FORM + HOLD) startLeave();   // the AT is always fully formed before anything moves
-    const w = tRelease === Infinity ? 1 : Math.max(0, 1 - (now - tRelease) / BLEND), fw = 1 - w;
+    const lin = tRelease === Infinity ? 1 : Math.max(0, 1 - (now - tRelease) / BLEND), w = lin * lin * (3 - 2 * lin), fw = 1 - w;   // smoothstep: eases in and out
     if (fw > 0 && (frame++ & 1) === 0) field(now);
     const mx = mouse && fw > 0 ? mouse.x : -1e9, my = mouse ? mouse.y : -1e9, R = 120, R2 = R * R;
-    const damp = 1 - (.17 * w + .02 * fw), shimmer = w > .99 && now - t0 > FORM ? .45 : 0;
+    const damp = 1 - (.17 * w + .02 * fw), shimmer = now - t0 > FORM ? .45 * w : 0;   // eases out with the AT instead of cutting off
     count.fill(0);
     for (let i = 0; i < N; i++) {
       let x = px[i], y = py[i], ax = 0, ay = 0;
@@ -133,13 +135,13 @@ export default function initSwarm(cv) {
       }
       px[i] = x; py[i] = y;
       let b = tone[i];
-      if (fw > .5) {
+      if (fw > .25 + (i & 63) / 128) {   // each grain converts at its own moment across the blend, not all on one frame
         if (vx[i] * vx[i] + vy[i] * vy[i] > 5) b = 2;                       // fast movers become mist wisps
         if (x > soft.x0 && x < soft.x1 && y > soft.y0 && y < soft.y1) b += 4; // keep the headline readable
       }
       bucket[b * N + count[b]++] = i;
     }
-    draw(w > .5 ? .45 : .14);
+    draw(.14 + .31 * w, Math.min(1, (now - t0) / 400));
   }
 
   const local = e => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
@@ -149,14 +151,16 @@ export default function initSwarm(cv) {
   function startLeave() {
     if (leaving || !booting) return;
     leaving = true; leave(); handOff();
-    setTimeout(() => { if (dead) return; cv.classList.remove('lifted'); tRelease = performance.now(); }, COVER_MS);
+    setTimeout(() => { if (dead) return; cv.classList.remove('lifted'); hero.classList.remove('booting'); tRelease = performance.now(); }, COVER_MS);
   }
   // the canvas drops from the full-screen layer into the hero. Grains and targets keep the spot they have on screen, so nothing jumps.
   function handOff() {
     const a = cv.getBoundingClientRect();
     booting = false; cv.classList.replace('booting', 'lifted');
     const b = hero.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
-    size();
+    const keep = document.createElement('canvas'); keep.width = cv.width; keep.height = cv.height; keep.getContext('2d').drawImage(cv, 0, 0);
+    size();                                                 // resizing clears the canvas, which dimmed the held AT for one frame
+    ctx.drawImage(keep, dx, dy, a.width, a.height);         // so put the old picture back where it was on screen
     for (let i = 0; i < N; i++) { px[i] += dx; py[i] += dy; tx[i] += dx; ty[i] += dy; }
     if (!onScreen) running = false;      // scrolled away meanwhile: sleep until the hero is back
   }
@@ -198,6 +202,6 @@ export default function initSwarm(cv) {
   // wait for Bebas Neue so the monogram matches the headline (falls back to Impact if the font fails)
   (document.fonts ? document.fonts.load('400 100px "Bebas Neue"').catch(() => {}) : Promise.resolve()).then(start);
 
-  const stop = () => { dead = true; running = false; cancelAnimationFrame(raf); vis?.disconnect(); ac.abort(); };
+  const stop = () => { dead = true; hero.classList.remove('booting'); running = false; cancelAnimationFrame(raf); vis?.disconnect(); ac.abort(); };
   return stop;
 }
