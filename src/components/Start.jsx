@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { Download, FileText, Mail } from 'lucide-react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { Download, Mail } from 'lucide-react';
 import { siWhatsapp } from 'simple-icons';
 import D from '../data.js';
 import WinBar from './Window.jsx';
+import initCardTilt from '../lib/cardTilt.js';
 
 export const waUrl = D.whatsapp ? 'https://wa.me/' + D.whatsapp.replace(/\D/g, '') : '';
 const FIELDS = ['name', 'email', 'phone', 'business', 'services', 'plan', 'timeline', 'message', 'references'];
@@ -69,11 +70,13 @@ function RequirementsForm({ plan, onPlanChange }) {
 // CONTACT.TXT as a business card: tap to flip; front is the pitch, back holds the contact links
 function ContactCard() {
   const [flipped, setFlipped] = useState(false);
+  const scene = useRef(null), card = useRef(null), flippedNow = useRef(false);
+  flippedNow.current = flipped;
+  useLayoutEffect(() => initCardTilt({ scene: scene.current, card: card.current, isFlipped: () => flippedNow.current }), []);
   const t = flipped ? 0 : -1, f = flipped ? -1 : 0; // keep only the visible face's controls tabbable
   return (
-    <div className="reveal">{/* static className: React must not overwrite the 'in' class the reveal observer adds */}
-    <div className={'bcard' + (flipped ? ' flipped' : '')}>
-      <div className="bcard-flip" onClick={e => { if (!e.target.closest('a,button')) setFlipped(x => !x); }}>
+    <div className={'bcard' + (flipped ? ' flipped' : '')} ref={scene}>
+      <div className="bcard-flip" ref={card} onClick={e => { if (!e.target.closest('a,button')) setFlipped(x => !x); }}>
         <div className="bcard-face front" aria-hidden={flipped}>
           <div className="bc-top"><span>CONTACT.TXT</span>{D.whatsapp && <span>+{D.whatsapp}</span>}</div>
           <p className="script bc-big">Rather just talk?</p>
@@ -97,13 +100,11 @@ function ContactCard() {
             <span><a href={`tel:+${D.whatsapp.replace(/\D/g, '')}`}>Call</a> or <a href={waUrl} target="_blank" rel="noopener">Text</a></span>
           </p>
         )}
-        <a className="line" href="#start"><FileText />Or send the requirements form</a>
       </div>
       {D.hours && <p data-info>{D.hours}</p>}
       <button type="button" className="bcard-hint" tabIndex={f} aria-pressed={flipped} onClick={() => setFlipped(x => !x)}>
         {flipped ? 'Tap the card to turn it back.' : 'Tap the card to turn it over.'}
       </button>
-    </div>
     </div>
   );
 }

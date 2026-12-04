@@ -156,13 +156,21 @@
   .contact a.line { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.1rem; text-decoration: none; }
   .contact a.line:hover { text-decoration: underline; }
   .contact .big { font-size: 2.4rem; color: var(--merino); line-height: 1.1; }
-  .bcard { perspective: 1000px; display: grid; gap: 14px; }
+  .bcard { perspective: 1400px; display: grid; gap: 14px; }
   .bcard-flip { position: relative; width: 100%; min-height: 250px; cursor: pointer;
-    transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
-  .bcard.flipped .bcard-flip { transform: rotateY(180deg); }
+    transform-style: preserve-3d; will-change: transform; }   /* cardTilt.js drives the transform every frame */
+  .bcard.flipped .bcard-flip { transform: rotateY(180deg); }   /* only the reduced-motion path relies on this */
   .bcard-face { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 18px 22px;
-    background: linear-gradient(135deg, #f4f4f2, #e2e2df); color: #1c1c1c; border-radius: 6px; box-shadow: 0 14px 30px rgba(0,0,0,.28);
-    backface-visibility: hidden; }
+    background: linear-gradient(135deg, #f4f4f2, #e2e2df); color: #1c1c1c; border-radius: 6px; border: 1px solid rgba(255,255,255,.7);
+    box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 18px 40px -16px rgba(0,0,0,.32), 0 50px 80px -40px rgba(0,0,0,.25);
+    backface-visibility: hidden; isolation: isolate; --fx: var(--mx, 30%); }
+  .bcard-face.back { --fx: calc(100% - var(--mx, 30%)); }   /* the back is mirrored, so its shine runs the other way */
+  /* the shine: a soft hotspot and a diagonal sheen that follow the tilt, with the card edges falling off into shade */
+  .bcard-face::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;   /* under the text, so it stays readable */
+    background:
+      radial-gradient(circle at var(--fx) var(--my, 25%), rgba(255,255,255,.8) 0, rgba(255,255,255,0) 42%),
+      linear-gradient(105deg, transparent calc(var(--fx) - 22%), rgba(255,255,255,.55) var(--fx), transparent calc(var(--fx) + 22%)),
+      radial-gradient(circle at var(--fx) var(--my, 25%), rgba(0,0,0,0) 0, rgba(0,0,0,.1) 90%); }
   .bcard-face.back { transform: rotateY(180deg); grid-auto-flow: column; justify-content: center; align-content: center; gap: 18px; }
   .bc-qr { width: 120px; height: 120px; border-radius: 4px; }
   .bc-save { display: grid; gap: 8px; min-width: 0; }
