@@ -1,7 +1,7 @@
 /* hero: pointer-tilt 3D window; palette vars only; contained so 3D never widens the page */
 .hv { overflow: clip; }
 /* code terminal: opaque, with the site's retro border and offset shadow */
-.term { position: relative; border-radius: 14px; overflow: hidden; background: var(--ink); border: 3px solid var(--venice); box-shadow: var(--shadow); color: var(--merino); font: .92rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.term { position: relative; border-radius: var(--r-lg); overflow: hidden; background: var(--ink); border: 3px solid var(--venice); box-shadow: var(--shadow); color: var(--merino); font: .92rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .term.term .win-bar { background: var(--venice); border-bottom: 2px solid var(--venice); padding: 10px 14px; }
 .term.term .win-bar b { font: 500 .8rem ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0; color: var(--merino); opacity: .75; padding-right: 47px; }
 .term-body { padding: 16px 20px 22px; }
@@ -21,9 +21,9 @@
 
 .tilt { perspective: 1100px; width: min(100%, 460px); margin-inline: auto; padding: 10px 24px 24px 10px; }
 .tilt-body { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 8deg)) rotateY(var(--ry, -14deg)); transition: transform .18s ease-out; }
-.tilt-plate { position: absolute; inset: 20px -20px -20px 20px; background: var(--paper); border: 3px solid var(--venice); border-radius: 14px; transform: translateZ(-34px); }
+.tilt-plate { position: absolute; inset: 20px -20px -20px 20px; background: var(--paper); border: 3px solid var(--venice); border-radius: var(--r-lg); transform: translateZ(-34px); }
 .tilt-win { position: relative; transform: translateZ(28px); }
-.tilt-chip { position: absolute; padding: 6px 16px; border-radius: 999px; background: var(--merino); color: var(--venice); border: 3px solid var(--venice); font: 400 1.2rem "Bebas Neue"; letter-spacing: .08em; box-shadow: 4px 4px 0 var(--venice); }
+.tilt-chip { position: absolute; padding: 6px 16px; border-radius: 999px; background: var(--merino); color: var(--venice); border: 3px solid var(--venice); font: 400 1.2rem "Bebas Neue"; letter-spacing: .08em; box-shadow: 0 8px 18px rgba(15,61,86,.3); }
 .tilt-chip.c1 { top: 22%; right: -14px; transform: translateZ(95px); }   /* not above the card, where the fixed nav covers it while scrolling */
 .tilt-chip.c2 { bottom: -20px; left: 10%; transform: translateZ(70px); }
 .tilt-chip.c3 { bottom: 34%; right: -14px; transform: translateZ(110px); }
