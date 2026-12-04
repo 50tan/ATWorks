@@ -174,7 +174,9 @@
   .bc-big { font-size: 2.4rem; line-height: 1.1; color: var(--venice); text-align: center; }
   .bc-role { font-family: Georgia, serif; font-style: italic; font-size: .9rem; text-align: center; }
   .bcard a.line { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.05rem; text-decoration: none; color: #1c1c1c; }
-  .bc-links a.line { color: var(--venice); }
+  .bc-links a.line, .bc-links .duo { color: var(--venice); }
+  .bcard .duo { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.05rem; }
+  .duo a { color: inherit; text-decoration: underline; }
   .bcard a.line:hover { text-decoration: underline; }
   .bcard .lucide { width: 1.4em; height: 1.4em; }
   .bcard-hint { all: unset; justify-self: center; cursor: pointer; font-size: .85rem; color: var(--venice); }

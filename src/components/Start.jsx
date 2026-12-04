@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Download, FileText, Mail, MessageCircle } from 'lucide-react';
+import { Download, FileText, Mail } from 'lucide-react';
+import { siWhatsapp } from 'simple-icons';
 import D from '../data.js';
 import WinBar from './Window.jsx';
 
@@ -68,8 +69,6 @@ function RequirementsForm({ plan, onPlanChange }) {
 // CONTACT.TXT as a business card: tap to flip; front is the pitch, back holds the contact links
 function ContactCard() {
   const [flipped, setFlipped] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const copy = () => navigator.clipboard?.writeText(D.publicEmail).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); });
   const t = flipped ? 0 : -1, f = flipped ? -1 : 0; // keep only the visible face's controls tabbable
   return (
     <div className="reveal">{/* static className: React must not overwrite the 'in' class the reveal observer adds */}
@@ -92,9 +91,13 @@ function ContactCard() {
       </div>
       <div className="bc-links">
         <a className="line" href={`mailto:${D.publicEmail}`}><Mail />{D.publicEmail}</a>
-        {waUrl && <a className="line" href={waUrl} target="_blank" rel="noopener"><MessageCircle />Call or Text</a>}
+        {waUrl && (
+          <p className="line duo">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d={siWhatsapp.path} /></svg>
+            <span><a href={`tel:+${D.whatsapp.replace(/\D/g, '')}`}>Call</a> or <a href={waUrl} target="_blank" rel="noopener">Text</a></span>
+          </p>
+        )}
         <a className="line" href="#start"><FileText />Or send the requirements form</a>
-        <button type="button" className="btn alt sm" onClick={copy} aria-live="polite">{copied ? 'Copied' : 'Copy email'}</button>
       </div>
       {D.hours && <p data-info>{D.hours}</p>}
       <button type="button" className="bcard-hint" tabIndex={f} aria-pressed={flipped} onClick={() => setFlipped(x => !x)}>
