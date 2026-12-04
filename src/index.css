@@ -110,6 +110,7 @@
   .tech > div { display: flex; width: max-content; will-change: transform; }
   /* margin instead of flex gap, so the row is exactly two equal halves and the wrap has no seam */
   .tech .chip { flex: none; margin-right: 12px; font-size: 1.25rem; padding: 6px 18px; white-space: nowrap; cursor: inherit; transition: background .15s, color .15s; }
+  .tech .logo { flex: none; width: 44px; height: 44px; margin-right: 44px; fill: var(--venice); }
   .sc-stage.drag, .tech.drag { cursor: grabbing; }
   /* desktop: the cards run along the inside of a wide curve, so the side cards bend toward the viewer and fill the screen edges.
      JS sets the perspective from the stage width */
