@@ -1,8 +1,8 @@
 /* hero: pointer-tilt 3D window; palette vars only; contained so 3D never widens the page */
 .hv { overflow: clip; }
-/* code terminal. Look is picked in Hero.jsx: .term-glass (translucent, blurred) or .term-solid (opaque, retro border) */
-.term { position: relative; border-radius: 14px; overflow: hidden; color: var(--merino); font: .92rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-.term.term .win-bar { background: transparent; padding: 10px 14px; }
+/* code terminal: opaque, with the site's retro border and offset shadow */
+.term { position: relative; border-radius: 14px; overflow: hidden; background: var(--ink); border: 3px solid var(--venice); box-shadow: var(--shadow); color: var(--merino); font: .92rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.term.term .win-bar { background: var(--venice); border-bottom: 2px solid var(--venice); padding: 10px 14px; }
 .term.term .win-bar b { font: 500 .8rem ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0; color: var(--merino); opacity: .75; padding-right: 47px; }
 .term-body { padding: 16px 20px 22px; }
 .term-h { font: 600 1rem/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--rock); text-transform: lowercase; margin-bottom: 8px; }
@@ -18,13 +18,6 @@
 @keyframes term-in { from { opacity: 0; translate: -8px 0; } }
 @keyframes term-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .term-steps li, .cursor { animation: none; } }
-
-.term-solid { background: var(--ink); border: 3px solid var(--venice); box-shadow: var(--shadow); }
-.term-solid.term .win-bar { background: var(--venice); border-bottom: 2px solid var(--venice); }
-
-.term-glass { background: rgba(15,61,86,.7); border: 1.5px solid rgba(255,255,255,.4); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
-              box-shadow: 0 10px 30px rgba(15,61,86,.3), inset 0 1px 0 rgba(255,255,255,.35); }
-.term-glass.term .win-bar { background: rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.25); }
 
 .tilt { perspective: 1100px; width: min(100%, 460px); margin-inline: auto; padding: 10px 24px 24px 10px; }
 .tilt-body { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 8deg)) rotateY(var(--ry, -14deg)); transition: transform .18s ease-out; }

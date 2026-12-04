@@ -142,7 +142,7 @@ export default function initSwarm(cv) {
   const inAT = p => atBox && p.x > atBox.x0 && p.x < atBox.x1 && p.y > atBox.y0 && p.y < atBox.y1;
   function setRelease(now) { if (tRelease === Infinity) tRelease = now; hero.classList.remove('intro'); }
   function release() { if (t0 && performance.now() - t0 > 500) setRelease(performance.now()); }
-  let skip = false;
+  let skip = false, onScreen = false;
   const releaseNow = () => { skip = true; hero.classList.remove('intro'); if (t0) setRelease(performance.now()); };
 
   function start() {
@@ -172,11 +172,13 @@ export default function initSwarm(cv) {
     on(window, 'resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { size(); if (tRelease === Infinity) sampleAT(); }); });
     // only animate while the hero is on screen
     vis = new IntersectionObserver(([en]) => {
-      const was = running; running = en.isIntersecting;
+      const was = running; onScreen = en.isIntersecting; running = onScreen;
       if (running && !was) { last = 0; raf = requestAnimationFrame(step); }
     });
     vis.observe(hero);
-    on(window, 'pagehide', () => { running = false; cancelAnimationFrame(raf); vis.disconnect(); ac.abort(); });
+    // back/forward restores this page from the bfcache with everything intact, so only pause on the way out and resume on the way back
+    on(window, 'pagehide', () => { running = false; cancelAnimationFrame(raf); });
+    on(window, 'pageshow', () => { if (onScreen && !running) { running = true; last = 0; raf = requestAnimationFrame(step); } });
   }
   if (!reduce) { hero.classList.add('intro'); introTimer = setTimeout(() => hero.classList.remove('intro'), 6000); }   // never leave content dimmed
   // wait for Bebas Neue so the monogram matches the headline (falls back to Impact if the font fails)
