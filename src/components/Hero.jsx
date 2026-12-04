@@ -12,6 +12,9 @@ const STEPS = [
   ['04', 'It goes live', 'On your domain, and we stay around'],
 ];
 
+// two looks to compare: /?terminal=glass (default) or /?terminal=solid. Once one is picked, delete the other's CSS in hero.css and this line.
+const LOOK = typeof location !== 'undefined' && new URLSearchParams(location.search).get('terminal') === 'solid' ? 'solid' : 'glass';
+
 // pointer-driven 3D tilt with layered depth (after Aceternity's 3D card).
 // Touch devices get a slow automatic sway instead (CSS); reduced motion gets a still pose.
 export default function Hero() {
@@ -47,11 +50,13 @@ export default function Hero() {
           <div>
             <div className="tilt"><div className="tilt-body" ref={body}>
               <div className="tilt-plate" aria-hidden="true"></div>
-              <div className="win blue tilt-win">
-                <WinBar title="STUDIO.EXE" />
-                <div className="win-body">
-                  <h2 className="ind">Your site in 4 steps</h2>
-                  <ol className="hv-steps">{STEPS.map(([n, t, s]) => <li key={n}><b>{n}</b><div><strong>{t}</strong><small>{s}</small></div></li>)}</ol>
+              <div className={`term term-${LOOK} tilt-win`}>
+                <WinBar title="atworks, zsh" />
+                <div className="term-body">
+                  <h2 className="term-h">Your site in 4 steps</h2>
+                  <p className="term-cmd"><span>$</span> atworks new site</p>
+                  <ol className="term-steps">{STEPS.map(([n, t, s], i) => <li key={n} style={{ '--i': i }}><span className="ok" aria-hidden="true">✔</span><b>{n}</b><div><strong>{t}</strong><small>{s}</small></div></li>)}</ol>
+                  <p className="term-cmd"><span>$</span> <i className="cursor" aria-hidden="true"></i></p>
                 </div>
               </div>
               <span className="tilt-chip c1" aria-hidden="true">idea</span>

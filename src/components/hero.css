@@ -1,17 +1,37 @@
 /* hero: pointer-tilt 3D window; palette vars only; contained so 3D never widens the page */
 .hv { overflow: clip; }
-.hv-steps { list-style: none; display: grid; gap: 12px; margin-top: 14px; }
-.hv-steps li { display: flex; gap: 12px; align-items: center; }
-.hv-steps b { font: 700 .8rem/1 ui-monospace, monospace; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 3px solid currentColor; }
-.hv-steps strong { display: block; font-weight: 700; }
-.hv-steps small { display: block; opacity: .85; }
+/* code terminal. Look is picked in Hero.jsx: .term-glass (translucent, blurred) or .term-solid (opaque, retro border) */
+.term { position: relative; border-radius: 14px; overflow: hidden; color: var(--merino); font: .92rem/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.term.term .win-bar { background: transparent; padding: 10px 14px; }
+.term.term .win-bar b { font: 500 .8rem ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0; color: var(--merino); opacity: .75; padding-right: 47px; }
+.term-body { padding: 16px 20px 22px; }
+.term-h { font: 600 1rem/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--rock); text-transform: lowercase; margin-bottom: 8px; }
+.term-h::before { content: "# "; opacity: .7; }
+.term-cmd span { color: var(--rock); margin-right: .5ch; }
+.term-steps { list-style: none; display: grid; gap: 10px; margin: 12px 0; }
+.term-steps li { display: grid; grid-template-columns: 1.3em 2.4em 1fr; align-items: baseline; animation: term-in .4s both; animation-delay: calc(var(--i) * .35s + .3s); }
+.term-steps .ok { color: var(--rock); }
+.term-steps b { font-weight: 400; opacity: .6; }
+.term-steps strong { display: block; font-weight: 700; }
+.term-steps small { display: block; opacity: .8; font-size: .85rem; }
+.cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: text-bottom; background: var(--rock); animation: term-blink 1.1s steps(1) infinite; }
+@keyframes term-in { from { opacity: 0; translate: -8px 0; } }
+@keyframes term-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .term-steps li, .cursor { animation: none; } }
+
+.term-solid { background: var(--ink); border: 3px solid var(--venice); box-shadow: var(--shadow); }
+.term-solid.term .win-bar { background: var(--venice); border-bottom: 2px solid var(--venice); }
+
+.term-glass { background: rgba(15,61,86,.7); border: 1.5px solid rgba(255,255,255,.4); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+              box-shadow: 0 10px 30px rgba(15,61,86,.3), inset 0 1px 0 rgba(255,255,255,.35); }
+.term-glass.term .win-bar { background: rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.25); }
 
 .tilt { perspective: 1100px; width: min(100%, 460px); margin-inline: auto; padding: 10px 24px 24px 10px; }
 .tilt-body { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 8deg)) rotateY(var(--ry, -14deg)); transition: transform .18s ease-out; }
 .tilt-plate { position: absolute; inset: 20px -20px -20px 20px; background: var(--paper); border: 3px solid var(--venice); border-radius: 14px; transform: translateZ(-34px); }
 .tilt-win { position: relative; transform: translateZ(28px); }
 .tilt-chip { position: absolute; padding: 6px 16px; border-radius: 999px; background: var(--merino); color: var(--venice); border: 3px solid var(--venice); font: 400 1.2rem "Bebas Neue"; letter-spacing: .08em; box-shadow: 4px 4px 0 var(--venice); }
-.tilt-chip.c1 { top: -18px; right: 8%; transform: translateZ(95px); }
+.tilt-chip.c1 { top: 22%; right: -14px; transform: translateZ(95px); }   /* not above the card, where the fixed nav covers it while scrolling */
 .tilt-chip.c2 { bottom: -20px; left: 10%; transform: translateZ(70px); }
 .tilt-chip.c3 { bottom: 34%; right: -14px; transform: translateZ(110px); }
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
