@@ -92,7 +92,7 @@ function ContactCard() {
       </div>
       <div className="bc-links">
         <a className="line" href={`mailto:${D.publicEmail}`}><Mail />{D.publicEmail}</a>
-        {waUrl && <a className="line" href={waUrl} target="_blank" rel="noopener"><MessageCircle />Chat on WhatsApp</a>}
+        {waUrl && <a className="line" href={waUrl} target="_blank" rel="noopener"><MessageCircle />Call or Text</a>}
         <a className="line" href="#start"><FileText />Or send the requirements form</a>
         <button type="button" className="btn alt sm" onClick={copy} aria-live="polite">{copied ? 'Copied' : 'Copy email'}</button>
       </div>
