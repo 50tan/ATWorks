@@ -163,14 +163,7 @@
   .bcard-face { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 18px 22px;
     background: linear-gradient(135deg, #f4f4f2, #e2e2df); color: #1c1c1c; border-radius: 6px; border: 1px solid rgba(255,255,255,.7);
     box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 18px 40px -16px rgba(0,0,0,.32), 0 50px 80px -40px rgba(0,0,0,.25);
-    backface-visibility: hidden; isolation: isolate; --fx: var(--mx, 30%); }
-  .bcard-face.back { --fx: calc(100% - var(--mx, 30%)); }   /* the back is mirrored, so its shine runs the other way */
-  /* the shine: a soft hotspot and a diagonal sheen that follow the tilt, with the card edges falling off into shade */
-  .bcard-face::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;   /* under the text, so it stays readable */
-    background:
-      radial-gradient(circle at var(--fx) var(--my, 25%), rgba(255,255,255,.8) 0, rgba(255,255,255,0) 42%),
-      linear-gradient(105deg, transparent calc(var(--fx) - 22%), rgba(255,255,255,.55) var(--fx), transparent calc(var(--fx) + 22%)),
-      radial-gradient(circle at var(--fx) var(--my, 25%), rgba(0,0,0,0) 0, rgba(0,0,0,.1) 90%); }
+    backface-visibility: hidden; }
   .bcard-face.back { transform: rotateY(180deg); grid-auto-flow: column; justify-content: center; align-content: center; gap: 18px; }
   .bc-qr { width: 120px; height: 120px; border-radius: 4px; }
   .bc-save { display: grid; gap: 8px; min-width: 0; }
@@ -315,6 +308,8 @@
     box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
   html.glass .proj .thumb { border-bottom: 1px solid var(--glass-edge); background: rgba(132,179,206,.35); }
 
+  html.glass .bcard-face { background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.2)); border: 1.5px solid var(--glass-edge); border-radius: 18px;
+    box-shadow: var(--glass-shadow); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); color: var(--ink); }
   html.glass .btn { border-radius: 14px; border: 1.5px solid rgba(255,255,255,.45); background: rgba(22,88,123,.82);
                     box-shadow: 0 8px 22px rgba(15,61,86,.25), inset 0 1px 0 rgba(255,255,255,.4);
                     -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }

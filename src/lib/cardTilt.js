@@ -1,5 +1,4 @@
-/* contact card, like armar.site's: eases toward the pointer, sways when idle, tumbles in once, flips by adding 180deg.
-   The shine (--mx/--my) is read off the same smoothed tilt, so it glides with the card instead of jumping to the cursor. */
+/* contact card, like armar.site's: eases toward the pointer, sways when idle, tumbles in once, flips by adding 180deg. */
 import { reduce } from './util.js';
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -27,8 +26,6 @@ export default function initCardTilt({ scene, card, isFlipped }) {
     cs.rx += (ct.rx - cs.rx) * .07; cs.ry += (ct.ry + fy - cs.ry) * .07; cs.ty += (0 - cs.ty) * .07; cs.o += (1 - cs.o) * .08;
     card.style.transform = `translateY(${cs.ty.toFixed(1)}px) rotateX(${cs.rx.toFixed(2)}deg) rotateY(${cs.ry.toFixed(2)}deg)`;
     card.style.opacity = cs.o.toFixed(3);
-    card.style.setProperty('--mx', (clamp(.5 + (cs.ry - fy) / 28, 0, 1) * 100).toFixed(1) + '%');
-    card.style.setProperty('--my', (clamp(.5 - cs.rx / 22, 0, 1) * 100).toFixed(1) + '%');
     if (visible) raf = requestAnimationFrame(frame);
   };
   // runs only while the card is on screen
