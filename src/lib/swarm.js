@@ -1,10 +1,12 @@
-/* ~20k grains. boot mode (the loading screen): form "AT" and hold until done() is called, then dissolve into a curl-noise flow field.
-   default mode (the hero background): flow field from the start. */
+/* ~20k grains. On first load they form "AT" on a full-screen layer above the opaque cover and hold until the page has loaded,
+   then the very same grains are handed to the hero and dissolve into a curl-noise flow field. Reduced motion: a still monogram. */
+import { cover, loaded, leave } from './boot.js';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export default function initSwarm(cv, { boot = false, onRelease } = {}) {
+export default function initSwarm(cv) {
   const ctx = cv.getContext('2d'), hero = cv.parentElement;
-  let dead = false, vis = null, loaded = false, onScreen = false;
+  let dead = false, vis = null, ready = false, onScreen = false, booting = !!cover && !reduce;   // booting: the canvas is a fixed full-screen layer
+  if (booting) { cv.classList.add('booting'); loaded.then(() => { ready = true; }); }
   const ac = new AbortController(), on = (el, ev, fn) => el.addEventListener(ev, fn, { signal: ac.signal, passive: true });
 
   // 2D simplex noise (after Stefan Gustavson), output roughly -1..1
@@ -32,12 +34,13 @@ export default function initSwarm(cv, { boot = false, onRelease } = {}) {
   const CELL = 14, SPEED = 1.15, FORM = 1300, HOLD = 500, BLEND = 1100;
 
   let W, H, VH, cols, rows, fx, fy, N = 0, px, py, vx, vy, tx, ty, tone, life, bucket, count = new Int32Array(8);
-  let soft = { x0: 0, y0: 0, x1: 0, y1: 0 }, mouse = null, running = false, raf = 0, last = 0, frame = 0, t0 = 0, tRelease = boot ? Infinity : -1e9;   // -1e9: already released
+  let soft = { x0: 0, y0: 0, x1: 0, y1: 0 }, mouse = null, running = false, raf = 0, last = 0, frame = 0, t0 = 0, tRelease = booting ? Infinity : -1e9;   // -1e9: already released
 
   function size() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = hero.clientWidth; H = hero.clientHeight;
-    VH = innerWidth <= 860 ? Math.min(H, innerHeight) : H;   // mobile: the hero is taller than the screen, so centre the AT on the first screen, not on the hero
+    const box = booting ? cv : hero;
+    W = box.clientWidth; H = box.clientHeight;
+    VH = !booting && innerWidth <= 860 ? Math.min(H, innerHeight) : H;   // mobile: the hero is taller than the screen, so centre the AT on the first screen, not on the hero
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cols = Math.ceil(W / CELL) + 1; rows = Math.ceil(H / CELL) + 1;
     fx = new Float32Array(cols * rows); fy = new Float32Array(cols * rows);
@@ -107,7 +110,7 @@ export default function initSwarm(cv, { boot = false, onRelease } = {}) {
     raf = requestAnimationFrame(step);
     const dt = Math.min(2.5, last ? (now - last) / 16.67 : 1); last = now;
     if (!t0) t0 = now;
-    if (tRelease === Infinity && loaded && now - t0 > FORM + HOLD) setRelease(now);   // the AT is always fully formed before it lets go
+    if (tRelease === Infinity && ready && now - t0 > FORM + HOLD) setRelease(now);   // the AT is always fully formed before it lets go
     const w = tRelease === Infinity ? 1 : Math.max(0, 1 - (now - tRelease) / BLEND), fw = 1 - w;
     if (fw > 0 && (frame++ & 1) === 0) field(now);
     const mx = mouse && fw > 0 ? mouse.x : -1e9, my = mouse ? mouse.y : -1e9, R = 120, R2 = R * R;
@@ -140,12 +143,24 @@ export default function initSwarm(cv, { boot = false, onRelease } = {}) {
   }
 
   const local = e => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  function setRelease(now) { if (tRelease === Infinity) { tRelease = now; onRelease?.(); } }
+  function setRelease(now) {
+    if (tRelease !== Infinity) return;
+    tRelease = now; leave(); handOff();
+  }
+  // the canvas drops from the full-screen layer into the hero. Grains and targets keep the spot they have on screen, so nothing jumps.
+  function handOff() {
+    const a = cv.getBoundingClientRect();
+    booting = false; cv.classList.remove('booting');
+    const b = hero.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+    size();
+    for (let i = 0; i < N; i++) { px[i] += dx; py[i] += dy; tx[i] += dx; ty[i] += dy; }
+    if (!onScreen) running = false;      // scrolled away meanwhile: sleep until the hero is back
+  }
 
   function start() {
     if (dead) return;
     size(); alloc();
-    if (boot || reduce) console.assert(sampleAT() > 500, 'AT glyph sampling produced too few points');
+    if (booting || reduce) console.assert(sampleAT() > 500, 'AT glyph sampling produced too few points');
     console.assert(Math.abs(noise(3.7, -1.2)) <= 1.2, 'noise out of range');
     if (reduce) {                                          // static monogram, no motion
       for (let i = 0; i < N; i++) { px[i] = tx[i]; py[i] = ty[i]; }
@@ -167,18 +182,18 @@ export default function initSwarm(cv, { boot = false, onRelease } = {}) {
     on(window, 'resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { size(); if (tRelease === Infinity) sampleAT(); }); });
     // only animate while the hero is on screen
     vis = new IntersectionObserver(([en]) => {
-      const was = running; onScreen = en.isIntersecting; running = onScreen;
+      const was = running; onScreen = en.isIntersecting; running = onScreen || booting;
       if (running && !was) { last = 0; raf = requestAnimationFrame(step); }
     });
     vis.observe(hero);
+    if (booting) { running = true; raf = requestAnimationFrame(step); }   // the loading screen runs wherever the page is scrolled
     // back/forward restores this page from the bfcache with everything intact, so only pause on the way out and resume on the way back
     on(window, 'pagehide', () => { running = false; cancelAnimationFrame(raf); });
-    on(window, 'pageshow', () => { if (onScreen && !running) { running = true; last = 0; raf = requestAnimationFrame(step); } });
+    on(window, 'pageshow', () => { if ((onScreen || booting) && !running) { running = true; last = 0; raf = requestAnimationFrame(step); } });
   }
   // wait for Bebas Neue so the monogram matches the headline (falls back to Impact if the font fails)
   (document.fonts ? document.fonts.load('400 100px "Bebas Neue"').catch(() => {}) : Promise.resolve()).then(start);
 
   const stop = () => { dead = true; running = false; cancelAnimationFrame(raf); vis?.disconnect(); ac.abort(); };
-  stop.done = () => { loaded = true; };   // boot mode: the page has loaded, let the grains go once the AT has formed
   return stop;
 }

@@ -56,7 +56,7 @@ test('no-JS crawlers: static h1, services, prices and FAQ in the HTML, plus llms
 
 test('loading screen: cover is in the HTML, no inline style (CSP), and has a no-JS way out', () => {
   const html = page('index.html');
-  assert.match(html, /<div id="boot" aria-hidden="true"><canvas><\/canvas><\/div>/);
+  assert.match(html, /<div id="boot" aria-hidden="true"><\/div>/);
   assert.doesNotMatch(html.slice(0, html.indexOf('</body>')), /<style|\sstyle="/);
   assert.match(html, /<noscript><link rel="stylesheet" href="\/noscript\.css"><\/noscript>/);
   assert.match(page('noscript.css'), /#boot\s*\{\s*display:\s*none/);

@@ -71,7 +71,7 @@
      Without JS, public/noscript.css hides it; if the script dies, the animation hides it after 10s. */
   #boot { position: fixed; inset: 0; z-index: 100; background: var(--rock); animation: boot-fallback .01s 10s forwards;
           transition: background .9s ease, opacity .7s ease 1.1s; }
-  #boot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #swarm.booting { position: fixed; z-index: 101; }   /* the swarm itself sits above the cover while it forms the AT, then drops back into the hero */
   #boot.leaving { background: transparent; opacity: 0; pointer-events: none; }
   @keyframes boot-fallback { to { visibility: hidden; } }
   .hero > .wrap { position: relative; flex: 1; display: flex; flex-direction: column; width: 100%; }
