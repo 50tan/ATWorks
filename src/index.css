@@ -31,6 +31,8 @@
     --fs-xl: 2.4rem;
     --r-sm: 12px;
     --r-lg: 18px;
+    --sp-section: 80px;
+    --sp-start: 56px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
@@ -93,7 +95,10 @@
   .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: start; padding-top: 30px; }
 
   /* sections */
-  section { padding: 80px 0; }
+  section { padding: var(--sp-section) 0; }
+  /* sections that follow another section lean on its bottom padding; the form sits after the dark band and needs its own top gap */
+  #included, #pricing, #work, #testimonials { padding-top: 0; }
+  #start { padding-top: var(--sp-start); }
   h2.ind { font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; margin-bottom: 32px; }
 
   .work-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px; }
@@ -107,7 +112,7 @@
 
   /* services carousel: cards sit on a 3D cylinder; JS writes each card's transform every frame.
      The stage clips and fades (both flatten 3D), so the 3D context lives one level down on .sc-ring */
-  #services { padding: 80px 0 72px; overflow: hidden; }
+  #services { padding: var(--sp-section) 0 72px; overflow: hidden; }
   .sc-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
   .sc-head h2.ind { margin-bottom: 0; color: var(--venice); }
   .sc-head .intro { max-width: 52ch; margin-top: 10px; font-size: 1.1rem; }

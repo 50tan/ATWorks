@@ -111,7 +111,7 @@ function ContactCard() {
 
 export default function Start({ plan = '', onPlanChange }) {
   return (
-    <section id="start" style={{ paddingTop: 56 }}>
+    <section id="start">
       <div className="wrap">
         <p className="eyebrow reveal text-venice">Let's build something</p>
         <h2 className="ind reveal">Send Your Requirements</h2>

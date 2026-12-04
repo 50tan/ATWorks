@@ -5,7 +5,7 @@ import D from '../data.js';
 export default function Pricing({ onPick }) {
   const { tiers, shared, addon, terms } = D.pricing;
   return (
-    <section id="pricing" style={{ paddingTop: 0 }}>
+    <section id="pricing">
       <div className="wrap">
         <p className="eyebrow reveal text-venice">What it costs</p>
         <h2 className="ind reveal">Pricing</h2>

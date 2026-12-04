@@ -4,7 +4,7 @@ export default function Testimonials() {
   const list = D.testimonials || [];
   if (!list.length) return null;
   return (
-    <section id="testimonials" style={{ paddingTop: 0 }}>
+    <section id="testimonials">
       <div className="wrap">
         <p className="eyebrow reveal text-venice">Kind words</p>
         <h2 className="ind reveal">From Our Clients</h2>

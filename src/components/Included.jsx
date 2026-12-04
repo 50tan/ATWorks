@@ -26,7 +26,7 @@ export default function Included() {
   if (!items.length) return null;
   const filters = ['All', ...new Set(items.map(s => s.group))];
   return (
-    <section id="included" style={{ paddingTop: 0 }}>
+    <section id="included">
       <div className="wrap">
         <p className="eyebrow reveal text-venice">In the box</p>
         <h2 className="ind reveal">What's Included</h2>

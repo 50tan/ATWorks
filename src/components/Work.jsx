@@ -25,7 +25,7 @@ export default function Work() {
   const list = D.projects.filter(p => active === 'All' || p.tags.includes(active));
 
   return (
-    <section id="work" style={{ paddingTop: 0 }}>
+    <section id="work">
       <div className="wrap">
         <p className="eyebrow reveal text-venice">Things we made</p>
         <h2 className="ind reveal">Our Builds</h2>
