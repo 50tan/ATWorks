@@ -7,7 +7,6 @@ import Hero from './components/Hero.jsx';
 import Services from './components/Services.jsx';
 import Pricing from './components/Pricing.jsx';
 import Included from './components/Included.jsx';
-import Work from './components/Work.jsx';
 import Testimonials from './components/Testimonials.jsx';
 import Faq from './components/Faq.jsx';
 import How from './components/How.jsx';
@@ -20,6 +19,7 @@ export default function App() {
   const [toast, setToast] = useState('');
   const [plan, setPlan] = useState('');   // pricing tier picked, shown in the form
 
+  // Work section is hidden for now (re-add <Work /> and its nav/footer links once there are 3+ projects); the dialog still opens from #work/<slug>
   // hash routes: #work/<slug> opens the dialog, #thanks shows the toast
   useEffect(() => {
     const route = () => {
@@ -64,7 +64,6 @@ export default function App() {
         <Services />
         <Included />
         <Pricing onPick={setPlan} />
-        <Work />
         <Testimonials />
         <How />
         <Start plan={plan} onPlanChange={setPlan} />

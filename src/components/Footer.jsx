@@ -1,7 +1,7 @@
 import D from '../data.js';
 import { waUrl } from './Start.jsx';
 
-const LINKS = [['#services', 'Services'], ['#pricing', 'Pricing'], ['#work', 'Work'], ['#how', 'Process'], ['#start', 'Start a project'], ['#faq', 'FAQ']];
+const LINKS = [['#services', 'Services'], ['#pricing', 'Pricing'], ['#how', 'Process'], ['#start', 'Start a project'], ['#faq', 'FAQ']];
 
 export default function Footer() {
   return (

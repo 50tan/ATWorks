@@ -35,7 +35,7 @@ export default function Hero() {
               <span className="ind block text-[clamp(4rem,9vw,7.5rem)]">We build it.</span>
             </h1>
             <p className="mt-[18px] mb-7 max-w-[36ch] text-[1.2rem] font-medium">ATWorks designs and builds <strong>websites, portfolios and web apps</strong> for small businesses, creators and startups. Tell us what you need, and we take it from idea to a live site.</p>
-            <div className="flex flex-wrap gap-[18px]"><a href="#start" className="btn">Tell us your idea</a><a href="#work" className="btn alt">See our builds</a></div>
+            <div className="flex flex-wrap gap-[18px]"><a href="#start" className="btn">Tell us your idea</a><a href="#pricing" className="btn alt">See pricing</a></div>
             <div className="mt-8 flex flex-wrap items-center gap-2.5 font-ind text-[1.1rem] tracking-[.08em]">
               <span>{plural(D.services.length, 'service')}</span>
               <span className="shrink-0 grow-0 basis-[50px] border-0 border-t-[3px] border-dotted border-venice"></span>

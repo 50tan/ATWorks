@@ -83,7 +83,7 @@ test('location and hours: shown only when set', async () => {
 
 test('footer: legal and section links', async () => {
   const html = await render('/src/components/Footer.jsx');
-  for (const href of ['#services', '#work', '#pricing', '#how', '#faq', '#start', '/privacy/', '/terms/']) assert.ok(html.includes(`href="${href}"`), href);
+  for (const href of ['#services', '#pricing', '#how', '#faq', '#start', '/privacy/', '/terms/']) assert.ok(html.includes(`href="${href}"`), href);
 });
 
 test('pricing: agreed figures, one recommended tier, add-on and terms', async () => {
