@@ -61,7 +61,7 @@ function RequirementsForm({ plan, onPlanChange }) {
       <label className={label}>Timeline <select name="timeline">{D.timelines.map(t => <option key={t}>{t}</option>)}</select></label>
       <label className={label}>Describe your project <textarea name="message" required placeholder="What should the site do? Who is it for? Pages or features you have in mind?"></textarea></label>
       <label className={label}><span>Reference sites you like <small>(optional)</small></span><input name="references" placeholder="Links to sites you like the look of" /></label>
-      <p className="min-h-[1.4em] font-semibold text-[#b3261e]" role="alert">{error}</p>
+      <p className="min-h-[1.4em] font-semibold text-[var(--err)]" role="alert">{error}</p>
       <button className="btn" type="submit">Send requirements</button>
     </form>
   );
