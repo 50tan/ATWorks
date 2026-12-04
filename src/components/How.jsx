@@ -9,7 +9,7 @@ export default function How() {
   return (
     <section id="how" className="how">
       <div className="wrap">
-        <p className="script reveal text-[2rem] text-merino">How we work</p>
+        <p className="eyebrow reveal text-merino">How we work</p>
         <h2 className="ind reveal">From Idea To Live</h2>
         <div className="timeline">
           {STEPS.map(([title, text], i) => (

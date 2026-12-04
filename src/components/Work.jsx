@@ -27,7 +27,7 @@ export default function Work() {
   return (
     <section id="work" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <p className="script reveal text-[2rem] text-venice">Things we made</p>
+        <p className="eyebrow reveal text-venice">Things we made</p>
         <h2 className="ind reveal">Our Builds</h2>
         <div className="chips reveal" role="group" aria-label="Filter builds">
           {TAGS.map(t => <button type="button" className="chip" key={t} aria-pressed={t === active} onClick={() => setActive(t)}>{t}</button>)}

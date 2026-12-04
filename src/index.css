@@ -38,6 +38,7 @@
   img { max-width: 100%; display: block; }
   :focus-visible { outline: 3px dashed var(--venice); outline-offset: 3px; }
   .script { font-family: "Yellowtail", cursive; font-weight: 400; }
+  .eyebrow { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: var(--fs-sm); letter-spacing: .22em; text-transform: uppercase; line-height: 1; margin-bottom: 8px; }
   .ind { font-family: "Bebas Neue", sans-serif; letter-spacing: .04em; font-weight: 400; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 

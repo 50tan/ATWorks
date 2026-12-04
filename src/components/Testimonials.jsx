@@ -6,7 +6,7 @@ export default function Testimonials() {
   return (
     <section id="testimonials" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <p className="script reveal text-[2rem] text-venice">Kind words</p>
+        <p className="eyebrow reveal text-venice">Kind words</p>
         <h2 className="ind reveal">From Our Clients</h2>
         <div className="work-cards reveal">
           {list.map(t => (

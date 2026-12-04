@@ -6,7 +6,7 @@ export default function Faq() {
   return (
     <section id="faq">
       <div className="wrap">
-        <p className="script reveal text-[2rem] text-venice">Before you ask</p>
+        <p className="eyebrow reveal text-venice">Before you ask</p>
         <h2 className="ind reveal">Questions</h2>
         <div className="faq-list reveal">
           {list.map(f => (

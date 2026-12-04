@@ -28,7 +28,7 @@ export default function Included() {
   return (
     <section id="included" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <p className="script reveal text-[2rem] text-venice">In the box</p>
+        <p className="eyebrow reveal text-venice">In the box</p>
         <h2 className="ind reveal">What's Included</h2>
         <div className="chips reveal" role="group" aria-label="Filter services">
           {filters.map(f => <button type="button" className="chip" key={f} aria-pressed={f === active} onClick={() => setActive(f)}>{f}</button>)}

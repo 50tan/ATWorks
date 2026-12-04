@@ -33,7 +33,7 @@ export default function Services() {
     <section id="services" ref={section}>
       <div className="wrap sc-head">
         <div>
-          <p className="script reveal text-[2rem] text-venice">What we do</p>
+          <p className="eyebrow reveal text-venice">What we do</p>
           <h2 className="ind reveal">Swipe through our services</h2>
           <p className="intro reveal">Drag or swipe either way. Everything is designed, built and launched in-house.</p>
         </div>

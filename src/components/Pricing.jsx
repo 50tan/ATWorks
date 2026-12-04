@@ -7,7 +7,7 @@ export default function Pricing({ onPick }) {
   return (
     <section id="pricing" style={{ paddingTop: 0 }}>
       <div className="wrap">
-        <p className="script reveal text-[2rem] text-venice">What it costs</p>
+        <p className="eyebrow reveal text-venice">What it costs</p>
         <h2 className="ind reveal">Pricing</h2>
         <ul className="plans">
           {tiers.map(t => (
