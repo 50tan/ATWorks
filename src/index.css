@@ -23,6 +23,12 @@
     --paper: #fff8ea;
     --shadow: 6px 6px 0 var(--venice);
     --nav-h: 116px;
+    /* Bebas display sizes: five steps instead of a dozen near-duplicates. */
+    --fs-xs: 1.1rem;
+    --fs-sm: 1.25rem;
+    --fs-md: 1.4rem;
+    --fs-lg: 1.85rem;
+    --fs-xl: 2.4rem;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
@@ -35,19 +41,19 @@
   .ind { font-family: "Bebas Neue", sans-serif; letter-spacing: .04em; font-weight: 400; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
-  .btn { display: inline-block; font-family: "Bebas Neue"; font-size: 1.25rem; letter-spacing: .06em; padding: 10px 22px;
+  .btn { display: inline-block; font-family: "Bebas Neue"; font-size: var(--fs-sm); letter-spacing: .06em; padding: 10px 22px;
          background: var(--venice); color: var(--merino); border: 2px solid var(--venice); box-shadow: 4px 4px 0 var(--rock);
          text-decoration: none; cursor: pointer; transition: transform .12s, box-shadow .12s; }
   .btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--rock); }
   .btn.alt { background: var(--merino); color: var(--venice); box-shadow: 4px 4px 0 var(--venice); }
-  .btn.sm { font-size: 1.05rem; padding: 6px 14px; }
+  .btn.sm { font-size: var(--fs-xs); padding: 6px 14px; }
 
   /* retro window */
   .win { background: var(--merino); border: 3px solid var(--venice); box-shadow: var(--shadow); }
   .win-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 3px solid var(--venice); background: var(--paper); }
   .win-bar i { width: 13px; height: 13px; border-radius: 50%; display: inline-block; flex: none; }
   .win-bar i:nth-child(1) { background: #e5484d; } .win-bar i:nth-child(2) { background: #f5b83d; } .win-bar i:nth-child(3) { background: #3dbb5c; }
-  .win-bar b { flex: 1; text-align: center; font-family: "Bebas Neue"; font-size: 1.4rem; letter-spacing: .12em; color: var(--venice); font-weight: 400; }
+  .win-bar b { flex: 1; text-align: center; font-family: "Bebas Neue"; font-size: var(--fs-md); letter-spacing: .12em; color: var(--venice); font-weight: 400; }
   .win-body { padding: 24px; }
   .win.blue { background: var(--venice); color: var(--merino); }
   .win.blue .win-bar { background: var(--rock); }
@@ -93,7 +99,7 @@
   .svc .ico { width: 56px; height: 56px; display: grid; place-items: center; border: 2.5px solid var(--venice); background: var(--rock); color: var(--venice); }
   .svc .ico .lucide { width: 30px; height: 30px; }
   .contact .lucide { width: 1.4em; height: 1.4em; }
-  .svc h3, .proj h3 { font-family: "Bebas Neue"; font-weight: 400; font-size: 1.8rem; letter-spacing: .04em; line-height: 1; }
+  .svc h3, .proj h3 { font-family: "Bebas Neue"; font-weight: 400; font-size: var(--fs-lg); letter-spacing: .04em; line-height: 1; }
   .svc p { flex: 1; }
 
   /* services carousel: cards sit on a 3D cylinder; JS writes each card's transform every frame.
@@ -110,7 +116,7 @@
   .sc-card { position: absolute; left: 50%; top: 50%; width: min(250px, 66vw); will-change: transform, opacity;
              backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: translate(-50%, -50%) translateZ(-2000px); }
   .sc-card .win { border-radius: 10px; overflow: hidden; box-shadow: calc(4px + 6px * var(--d, 0)) calc(4px + 8px * var(--d, 0)) 0 var(--venice); }
-  .sc-card .win-bar b { font-size: 1.2rem; padding-right: 21px; }
+  .sc-card .win-bar b { font-size: var(--fs-sm); padding-right: 21px; }
   .sc-card .win-body { padding: 20px; height: 236px; }
   .sc-card h3 { margin-top: 4px; color: var(--ink); }
   .sc-card p { font-size: .98rem; line-height: 1.5; }
@@ -119,7 +125,7 @@
                   mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); }
   .tech > div { display: flex; width: max-content; will-change: transform; }
   /* margin instead of flex gap, so the row is exactly two equal halves and the wrap has no seam */
-  .tech .chip { flex: none; margin-right: 12px; font-size: 1.25rem; padding: 6px 18px; white-space: nowrap; cursor: inherit; transition: background .15s, color .15s; }
+  .tech .chip { flex: none; margin-right: 12px; font-size: var(--fs-sm); padding: 6px 18px; white-space: nowrap; cursor: inherit; transition: background .15s, color .15s; }
   .tech .logo { flex: none; width: 44px; height: 44px; margin-right: 44px; fill: var(--venice); }
   .sc-stage.drag, .tech.drag { cursor: grabbing; }
   /* desktop: the cards run along the inside of a wide curve, so the side cards bend toward the viewer and fill the screen edges.
@@ -142,7 +148,7 @@
   .proj small { opacity: .75; font-weight: 600; }
   .tags span { font-size: .8rem; font-weight: 600; padding: 2px 10px; border: 2px solid var(--venice); border-radius: 999px; }
   .next { border-style: dashed; box-shadow: none; display: grid; place-items: center; text-align: center; min-height: 260px; }
-  .next p { font-size: 1.7rem; color: var(--venice); }
+  .next p { font-size: var(--fs-lg); color: var(--venice); }
 
   .how { background: var(--venice); color: var(--merino); border-block: 3px solid var(--ink); }
   .timeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
@@ -150,8 +156,8 @@
   .step { position: relative; padding-top: 44px; }
   .step::before { content: ""; position: absolute; top: 4px; left: 0; width: 20px; height: 20px; border-radius: 50%;
                   background: var(--merino); border: 3px solid var(--rock); }
-  .step b { font-family: "Bebas Neue"; font-size: 1.1rem; letter-spacing: .1em; font-weight: 400; }
-  .step h3 { font-family: "Bebas Neue"; font-weight: 400; font-size: 1.9rem; letter-spacing: .04em; }
+  .step b { font-family: "Bebas Neue"; font-size: var(--fs-xs); letter-spacing: .1em; font-weight: 400; }
+  .step h3 { font-family: "Bebas Neue"; font-weight: 400; font-size: var(--fs-lg); letter-spacing: .04em; }
 
 
   /* requirements form */
@@ -165,7 +171,7 @@
   .contact .win-body { display: grid; gap: 16px; }
   .contact a.line { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.1rem; text-decoration: none; }
   .contact a.line:hover { text-decoration: underline; }
-  .contact .big { font-size: 2.4rem; color: var(--merino); line-height: 1.1; }
+  .contact .big { font-size: var(--fs-xl); color: var(--merino); line-height: 1.1; }
   .bcard { perspective: 1400px; display: grid; gap: 14px; }
   .bcard-flip { position: relative; width: 100%; min-height: 250px; cursor: pointer;
     transform-style: preserve-3d; will-change: transform; }   /* cardTilt.js drives the transform every frame */
@@ -178,11 +184,11 @@
   .bc-qr { width: 120px; height: 120px; border-radius: 4px; }
   .bc-save { display: grid; gap: 8px; min-width: 0; }
   .bc-save .bc-big.sm, .bc-save .bc-role { text-align: left; }
-  .bc-big.sm { font-size: 1.5rem; }
+  .bc-big.sm { font-size: var(--fs-md); }
   .bc-links { display: grid; gap: 10px; justify-items: start; }
   .bc-top, .bc-bot { position: absolute; left: 22px; right: 22px; display: flex; justify-content: space-between; gap: 8px; font: 400 1.05rem "Bebas Neue"; letter-spacing: .08em; }
   .bc-top { top: 16px; } .bc-bot { bottom: 16px; font: 500 .95rem "Barlow"; letter-spacing: 0; }   /* an email in all-caps Bebas is hard to read */
-  .bc-big { font-size: 2.4rem; line-height: 1.1; color: var(--venice); text-align: center; }
+  .bc-big { font-size: var(--fs-xl); line-height: 1.1; color: var(--venice); text-align: center; }
   .bc-role { font-size: 1rem; text-align: center; }
   .bcard a.line { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.05rem; text-decoration: none; color: #1c1c1c; }
   .bc-links a.line, .bc-links .duo { color: var(--venice); }
