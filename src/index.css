@@ -170,10 +170,10 @@
   .bc-save .bc-big.sm, .bc-save .bc-role { text-align: left; }
   .bc-big.sm { font-size: 1.5rem; }
   .bc-links { display: grid; gap: 10px; justify-items: start; }
-  .bc-top, .bc-bot { position: absolute; left: 22px; right: 22px; display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; font-family: Georgia, serif; }
-  .bc-top { top: 16px; } .bc-bot { bottom: 16px; }
+  .bc-top, .bc-bot { position: absolute; left: 22px; right: 22px; display: flex; justify-content: space-between; gap: 8px; font: 400 1.05rem "Bebas Neue"; letter-spacing: .08em; }
+  .bc-top { top: 16px; } .bc-bot { bottom: 16px; font: 500 .95rem "Barlow"; letter-spacing: 0; }   /* an email in all-caps Bebas is hard to read */
   .bc-big { font-size: 2.4rem; line-height: 1.1; color: var(--venice); text-align: center; }
-  .bc-role { font-family: Georgia, serif; font-style: italic; font-size: .9rem; text-align: center; }
+  .bc-role { font-size: 1rem; text-align: center; }
   .bcard a.line { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.05rem; text-decoration: none; color: #1c1c1c; }
   .bc-links a.line, .bc-links .duo { color: var(--venice); }
   .bcard .duo { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.05rem; }
