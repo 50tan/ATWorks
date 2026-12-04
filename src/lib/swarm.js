@@ -1,6 +1,6 @@
 /* ~20k grains. On first load they form "AT" on a full-screen layer above the opaque cover and hold until the page has loaded,
    then the very same grains are handed to the hero and dissolve into a curl-noise flow field. Reduced motion: a still monogram. */
-import { cover, loaded, leave } from './boot.js';
+import { cover, loaded, leave, COVER_MS } from './boot.js';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function initSwarm(cv) {
@@ -110,7 +110,7 @@ export default function initSwarm(cv) {
     raf = requestAnimationFrame(step);
     const dt = Math.min(2.5, last ? (now - last) / 16.67 : 1); last = now;
     if (!t0) t0 = now;
-    if (tRelease === Infinity && ready && now - t0 > FORM + HOLD) setRelease(now);   // the AT is always fully formed before it lets go
+    if (ready && now - t0 > FORM + HOLD) startLeave();   // the AT is always fully formed before anything moves
     const w = tRelease === Infinity ? 1 : Math.max(0, 1 - (now - tRelease) / BLEND), fw = 1 - w;
     if (fw > 0 && (frame++ & 1) === 0) field(now);
     const mx = mouse && fw > 0 ? mouse.x : -1e9, my = mouse ? mouse.y : -1e9, R = 120, R2 = R * R;
@@ -143,14 +143,18 @@ export default function initSwarm(cv) {
   }
 
   const local = e => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  function setRelease(now) {
-    if (tRelease !== Infinity) return;
-    tRelease = now; leave(); handOff();
+  // 1. the cover fades while the AT stays formed on top. 2. the canvas drops behind the hero's content. 3. the grains scatter.
+  // Dropping behind the content while still an AT looks better than the grains vanishing behind it mid-scatter.
+  let leaving = false;
+  function startLeave() {
+    if (leaving || !booting) return;
+    leaving = true; leave(); handOff();
+    setTimeout(() => { if (dead) return; cv.classList.remove('lifted'); tRelease = performance.now(); }, COVER_MS);
   }
   // the canvas drops from the full-screen layer into the hero. Grains and targets keep the spot they have on screen, so nothing jumps.
   function handOff() {
     const a = cv.getBoundingClientRect();
-    booting = false; cv.classList.replace('booting', 'lifted'); setTimeout(() => cv.classList.remove('lifted'), 1900);   // same moment boot.js removes the cover
+    booting = false; cv.classList.replace('booting', 'lifted');
     const b = hero.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
     size();
     for (let i = 0; i < N; i++) { px[i] += dx; py[i] += dy; tx[i] += dx; ty[i] += dy; }

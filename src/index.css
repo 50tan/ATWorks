@@ -70,10 +70,10 @@
   /* loading screen: opaque until boot.js lets go. The background and canvas live in this file so CSP (style-src 'self') allows them.
      Without JS, public/noscript.css hides it; if the script dies, the animation hides it after 10s. */
   #boot { position: fixed; inset: 0; z-index: 100; background: var(--rock); animation: boot-fallback .01s 10s forwards;
-          transition: background .9s ease, opacity .7s ease 1.1s; }
-  #swarm.booting, #swarm.lifted { z-index: 101; }   /* the swarm sits above the cover while it forms the AT and for as long as the cover fades */
+          transition: background .9s ease; }
+  #swarm.booting, #swarm.lifted { z-index: 101; }   /* the swarm sits above the cover while it forms the AT and while the cover fades, then drops behind the hero's content */
   #swarm.booting { position: fixed; }
-  #boot.leaving { background: transparent; opacity: 0; pointer-events: none; }
+  #boot.leaving { background: transparent; pointer-events: none; }
   @keyframes boot-fallback { to { visibility: hidden; } }
   .hero > .wrap { position: relative; flex: 1; display: flex; flex-direction: column; width: 100%; }
   .hero-grid { flex: 1; align-content: center; }   /* hero fills the first screen; content sits in the middle of it */

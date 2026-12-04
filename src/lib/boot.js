@@ -1,5 +1,6 @@
 /* loading screen state, shared with swarm.js: the opaque cover (#boot, in index.html) and when the page counts as loaded.
-   The swarm forms the AT above the cover, and on release calls leave() so the cover fades while the same grains scatter. */
+   The swarm forms the AT above the cover and calls leave(): the cover fades with the AT still formed, and only once it is gone
+   does the swarm drop behind the hero's content and scatter. */
 import { reduce } from './util.js';
 
 const MAX_WAIT = 12000;   // a slow image or font never holds the page hostage
@@ -8,7 +9,8 @@ export const loaded = Promise.race([
   Promise.all([document.readyState === 'complete' || new Promise(r => addEventListener('load', r, { once: true })), document.fonts?.ready]),
   new Promise(r => setTimeout(r, MAX_WAIT)),
 ]);
-export const leave = () => { cover?.classList.add('leaving'); setTimeout(() => cover?.remove(), 1900); };   // CSS fades it over ~1.8s
+export const COVER_MS = 1000;   // a little longer than the .9s background fade in index.css
+export const leave = () => { cover?.classList.add('leaving'); setTimeout(() => cover?.remove(), COVER_MS); };
 
 if (cover) {
   setTimeout(() => cover.remove(), MAX_WAIT + 5000);   // last resort if the swarm never gets going
