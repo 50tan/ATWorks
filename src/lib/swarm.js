@@ -150,7 +150,7 @@ export default function initSwarm(cv) {
   // the canvas drops from the full-screen layer into the hero. Grains and targets keep the spot they have on screen, so nothing jumps.
   function handOff() {
     const a = cv.getBoundingClientRect();
-    booting = false; cv.classList.remove('booting');
+    booting = false; cv.classList.replace('booting', 'lifted'); setTimeout(() => cv.classList.remove('lifted'), 1900);   // same moment boot.js removes the cover
     const b = hero.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
     size();
     for (let i = 0; i < N; i++) { px[i] += dx; py[i] += dy; tx[i] += dx; ty[i] += dy; }
