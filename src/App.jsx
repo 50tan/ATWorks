@@ -69,8 +69,8 @@ export default function App() {
         <CtaBanner />
         <Testimonials />
         <How />
-        <Faq />
         <Start plan={plan} onPlanChange={setPlan} />
+        <Faq />
       </main>
       <Footer />
       <ProjectDialog project={project} onClose={() => setProject(null)} />

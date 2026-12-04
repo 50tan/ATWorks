@@ -19,8 +19,8 @@ export default function Nav() {
         </a>
         <ul className="flex list-none gap-7 font-semibold max-[861px]:hidden">
           <li><a href="#services" className="no-underline">Services</a></li>
-          <li><a href="#work" className="no-underline">Work</a></li>
           <li><a href="#pricing" className="no-underline">Pricing</a></li>
+          <li><a href="#work" className="no-underline">Work</a></li>
           <li><a href="#how" className="no-underline">Process</a></li>
         </ul>
         <a href="#start" className="btn alt">Start a project</a>
