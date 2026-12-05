@@ -47,6 +47,24 @@
         ],
         "createdAt": "2026-12-02T19:06:53.549Z",
         "reason": "user request: hero terminal converted to glassmorphism from a supplied reference image showing a white inner rim glow; the glow is neutral white glass lighting, not a chromatic halo"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "terms/index.html"
+        ],
+        "createdAt": "2026-12-03T23:31:12.712Z",
+        "reason": "user confirmed: asked to keep the ATWorks retro palette (--merino cream is the brand background)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "privacy/index.html"
+        ],
+        "createdAt": "2026-12-03T23:31:12.826Z",
+        "reason": "user confirmed: asked to keep the ATWorks retro palette (--merino cream is the brand background)"
       }
     ]
   }
