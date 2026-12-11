@@ -33,7 +33,7 @@ const staticContent = () => ({
 <h2>Services</h2>
 <ul>${D.services.map(s => `<li><strong>${esc(s.title)}</strong>: ${esc(s.text)}</li>`).join('')}</ul>
 <h2>Pricing</h2>
-<ul>${D.pricing.tiers.map(t => `<li><strong>${esc(t.name)}</strong>: ${esc(t.launch)} (regular ${esc(t.regular)}). ${esc(t.includes.join(', '))}</li>`).join('')}</ul>
+<ul>${D.pricing.tiers.map(t => `<li><strong>${esc(t.name)}</strong>: ${esc(t.price)}. ${esc(t.includes.join(', '))}</li>`).join('')}${D.pricing.search.map(s => `<li><strong>${esc(s.name)}</strong>: ${esc(s.price)} ${esc(s.priceNote)}. ${esc(s.text)}</li>`).join('')}</ul>
 ${faq.length ? '<h2>Questions</h2>\n' + faq.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('') : ''}
 <p>Contact: <a href="mailto:${esc(D.publicEmail)}">${esc(D.publicEmail)}</a></p>
 </div>`),
@@ -42,7 +42,8 @@ ${faq.length ? '<h2>Questions</h2>\n' + faq.map(f => `<h3>${esc(f.q)}</h3><p>${e
     this.emitFile({ type: 'asset', fileName: 'llms.txt', source: [
       '# ATWorks', '', '> ' + ld[0].description, '', '## Services',
       ...D.services.map(s => `- ${s.title}: ${s.text}`), '', '## Pricing',
-      ...D.pricing.tiers.map(t => `- ${t.name}: ${t.launch} (regular ${t.regular}). ${t.includes.join(', ')}`),
+      ...D.pricing.tiers.map(t => `- ${t.name}: ${t.price}. ${t.includes.join(', ')}`),
+      ...D.pricing.search.map(s => `- ${s.name}: ${s.price} ${s.priceNote}. ${s.text}`),
       ...D.pricing.terms.map(t => `- ${t}`), '', ...(faq.length ? ['## Questions', ...faq.flatMap(f => ['', '### ' + f.q, f.a])] : []),
       '', '## Contact', `- Email: ${D.publicEmail}`, `- Site: ${D.siteUrl}/`, ''].join('\n') });
   },

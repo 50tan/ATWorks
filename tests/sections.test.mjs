@@ -88,9 +88,10 @@ test('footer: legal and section links', async () => {
 
 test('pricing: agreed figures, one recommended tier, add-on and terms', async () => {
   const html = await render('/src/components/Pricing.jsx');
-  for (const text of ['₹6,000', '₹12,000', '₹22,000', 'from ₹30,000', '₹60,000', '₹1,000', '₹2,000', 'up to 3 hours per month',
-    '50% advance', '2 revision rounds', 'domain, hosting and paid APIs', 'first 3 clients', 'Quoted after written scope'])
+  for (const text of ['₹12,000', '₹22,000', 'from ₹60,000', '₹2,000', 'up to 3 hours per month', '₹6,000', '₹8,000', '₹10,000', 'AEO', 'GEO',
+    '50% advance', '2 revision rounds', 'domain, hosting and paid APIs', 'cannot guarantee rankings', 'Quoted after written scope'])
     assert.ok(html.includes(text), text);
+  for (const text of ['first 3 clients', 'launch price', 'Regular from']) assert.ok(!html.includes(text), text);
   assert.equal(html.match(/>Recommended</g).length, 1);
 });
 
@@ -122,5 +123,5 @@ test('form: the plan reaches the email body', async () => {
 
 test('faq: cost answer follows the configured price', async () => {
   const [, D] = await load('/src/data.js');
-  assert.ok(D.faq.find(f => f.q === 'How much does it cost?').a.includes(D.pricing.tiers[0].launch));
+  assert.ok(D.faq.find(f => f.q === 'How much does it cost?').a.includes(D.pricing.tiers[0].price));
 });

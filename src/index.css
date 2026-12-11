@@ -270,7 +270,6 @@
   .plan .btn { text-align: center; }
   .price { margin-top: 20px; }
   .price b { font: 400 2.4rem/1 "Bebas Neue"; letter-spacing: .04em; margin-right: 4px; }
-  .was { font-size: .9rem; opacity: .8; }
   .feats { list-style: none; display: grid; gap: 10px; margin: 20px 0 28px; }
   .feats li { display: flex; gap: 10px; align-items: center; }
   .feats svg { flex: none; }

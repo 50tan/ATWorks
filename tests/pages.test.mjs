@@ -47,7 +47,8 @@ test('no-JS crawlers: static h1, services, prices and FAQ in the HTML, plus llms
   const html = page('index.html'), root = html.slice(html.indexOf('<div id="root">'), html.indexOf('</div>', html.indexOf('<div id="root">')));
   assert.match(root, /<h1>/);
   for (const s of D.services) assert.ok(root.includes(s.title.replace('&', '&amp;')), s.title);
-  for (const t of D.pricing.tiers) assert.ok(root.includes(t.launch), t.launch);
+  for (const t of D.pricing.tiers) assert.ok(root.includes(t.price), t.price);
+  for (const s of D.pricing.search) assert.ok(root.includes(s.price), s.name);
   for (const f of D.faq) assert.ok(root.includes(f.a), f.q);
   const llms = page('llms.txt');
   for (const f of D.faq) assert.ok(llms.includes(f.q) && llms.includes(f.a), f.q);

@@ -12,25 +12,33 @@
 // ---- prices (INR): change them here and the whole site follows ----
 const pricing = {
   tiers: [
-    { id: "portfolio", name: "Portfolio / Landing Page", launch: "₹6,000", regular: "₹12,000",
+    { id: "portfolio", name: "Portfolio / Landing Page", price: "₹12,000",
       headline: "One page, online", text: "A single page that shows who you are.",
       includes: ["1 page"] },
-    { id: "business", name: "Business Website", launch: "₹12,000", regular: "₹22,000", recommended: true,
+    { id: "business", name: "Business Website", price: "₹22,000", recommended: true,
       headline: "Your business, online", text: "Room for your services and enquiries.",
       includes: ["Up to 5 pages", "Contact form"] },
-    { id: "webapp", name: "Web App", launch: "from ₹30,000", regular: "₹60,000",
+    { id: "webapp", name: "Web App", price: "from ₹60,000",
       headline: "Software that works", text: "For when users need to log in and get things done.",
       includes: ["Login", "Database", "One core workflow"], note: "Quoted after written scope." }
   ],
   // listed on every plan card, after its own items
   shared: ["2 revision rounds", "30 days of bug fixes"],
-  addon: { name: "Maintenance", price: "₹1,000/month", priceNote: "for the first 3 clients, then ₹2,000/month",
-           text: "Small edits, up to 3 hours per month." },
+  addon: { name: "Maintenance", price: "₹2,000/month", text: "Small edits, up to 3 hours per month." },
+  // search visibility: one-time setup, priced for small businesses (not a plan, so not in the form's dropdown)
+  search: [
+    { id: "seo", name: "SEO", price: "₹6,000", priceNote: "one-time setup",
+      text: "Be found on Google: page titles, descriptions, sitemap, Search Console, speed fixes and your Google Business listing. Ongoing monthly work is ₹10,000/month, optional." },
+    { id: "aeo", name: "AEO (answer engines)", price: "₹8,000", priceNote: "one-time setup",
+      text: "Get quoted in Google AI Overviews and voice answers: question-and-answer content and structured data written for direct answers." },
+    { id: "geo", name: "GEO (AI search)", price: "₹10,000", priceNote: "one-time setup",
+      text: "Get cited by ChatGPT, Perplexity and Claude: clear business facts, an llms.txt file, citation-ready pages and a check of what the AI tools say about you." }
+  ],
   terms: [
     "50% advance, 50% before going live.",
     "2 revision rounds and 30 days of bug fixes included. New features cost extra.",
     "Client pays for domain, hosting and paid APIs.",
-    "Launch prices are for the first 3 clients, in exchange for a testimonial and permission to showcase the work."
+    "SEO, AEO and GEO improve how easily you can be found. We cannot guarantee rankings or that an AI tool will mention you."
   ]
 };
 
@@ -85,12 +93,12 @@ export default {
 
   faq: [
     { q: "How do we start?", a: "Fill in the requirements form on this page or message us on WhatsApp. Tell us what you need, pick a plan and your timeline. We ask a few follow-up questions, then agree on the scope and a quote." },
-    { q: "How much does it cost?", a: `Launch prices start at ${pricing.tiers[0].launch} for a one page site (regular price ${pricing.tiers[0].regular}). A business website of up to 5 pages with a contact form is ${pricing.tiers[1].launch}. A web app with login and a database is ${pricing.tiers[2].launch}, quoted after a written scope. You pay 50% in advance and 50% before going live, and you pay for your own domain, hosting and any paid APIs. Launch prices are for the first 3 clients.` },
+    { q: "How much does it cost?", a: `Prices start at ${pricing.tiers[0].price} for a one page site. A business website of up to 5 pages with a contact form is ${pricing.tiers[1].price}. A web app with login and a database is ${pricing.tiers[2].price}, quoted after a written scope. SEO setup is ${pricing.search[0].price}, AEO ${pricing.search[1].price} and GEO ${pricing.search[2].price}, each one-time. You pay 50% in advance and 50% before going live, and you pay for your own domain, hosting and any paid APIs.` },
     { q: "How long does it take?", a: "It depends on the size of the project. Pick your timeline in the requirements form (as soon as possible, 2 to 4 weeks, 1 to 2 months, or flexible) and we confirm what is realistic when we send the quote." },
     { q: "Can I see it before it goes live?", a: "Yes. You get preview links while we build, so you can see the site before it goes live and tell us what to change. Every plan includes 2 revision rounds." },
     { q: "Will it work on phones?", a: "Yes. Every website we build is made to work on phones, tablets and desktops, and working on phones is part of what each website service includes." },
     { q: "Do you handle domain and hosting?", a: "Yes. We connect your domain, set up hosting and SSL, and keep the site online. You pay for the domain and hosting yourself; the setup is done by us." },
-    { q: "What happens after launch?", a: `Every plan includes 30 days of bug fixes after launch. After that you can add ${pricing.addon.name} at ${pricing.addon.price} ${pricing.addon.priceNote}: ${pricing.addon.text.toLowerCase()} New features are quoted separately.` }
+    { q: "What happens after launch?", a: `Every plan includes 30 days of bug fixes after launch. After that you can add ${pricing.addon.name} at ${pricing.addon.price}:${pricing.addon.text.toLowerCase()} New features are quoted separately.` }
   ],
 
   timelines: ["ASAP (under 2 weeks)", "2 – 4 weeks", "1 – 2 months", "Flexible"]
